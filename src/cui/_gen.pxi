@@ -591,7 +591,12 @@ ICON_RADIO = '\ue142'
 ICON_AUDIO_LINES = '\ue55a'
 
 
+ApiEndpoint = _record("ApiEndpoint", ['method', 'path', 'summary', 'tag', 'deprecated', 'params'])
+ApiExplorerResult = _record("ApiExplorerResult", ['selected', 'try_it'])
+ApiParam = _record("ApiParam", ['name', 'in_', 'type', 'required', 'description'])
 Aspect = _record("Aspect", ['w', 'h', 'label'])
+BlameCommit = _record("BlameCommit", ['hash', 'author', 'summary', 'time'])
+BlameResult = _record("BlameResult", ['clicked', 'hovered'])
 CalEvent = _record("CalEvent", ['title', 'detail', 'day', 'start', 'end', 'tone'])
 Candle = _record("Candle", ['open', 'high', 'low', 'close', 'volume'])
 ChartAnnotation = _record("ChartAnnotation", ['kind', 'x', 'y', 'label', 'detail', 'accent', 'color'])
@@ -599,17 +604,28 @@ CheckStep = _record("CheckStep", ['title', 'description', 'action', 'done'])
 Choice = _record("Choice", ['title', 'description', 'icon', 'badge'])
 CodeEditorResult = _record("CodeEditorResult", ['changed', 'refused', 'focused', 'cursor', 'anchor', 'line', 'column', 'line_count', 'length', 'bracket', 'bracket_match', 'find_matches', 'find_index'])
 Command = _record("Command", ['title', 'icon', 'group', 'shortcut'])
+Commit = _record("Commit", ['hash', 'message', 'author', 'date', 'refs', 'parent'])
+CommitGraphResult = _record("CommitGraphResult", ['clicked', 'activated', 'hovered'])
 CoverageFile = _record("CoverageFile", ['path', 'lines', 'lines_hit', 'branches', 'branches_hit', 'functions', 'functions_hit'])
 CoverageResult = _record("CoverageResult", ['activated', 'lines'])
 CurveKey = _record("CurveKey", ['x', 'y', 'in_dx', 'in_dy', 'out_dx', 'out_dy', 'mode'])
 CurveResult = _record("CurveResult", ['changed', 'added', 'removed', 'selected', 'hovered', 'hover_x', 'hover_y'])
 DateRange = _record("DateRange", ['start', 'end'])
 Diagnostic = _record("Diagnostic", ['severity', 'message', 'file', 'line', 'column', 'source', 'code'])
+DiffHunk = _record("DiffHunk", ['old_start', 'old_count', 'new_start', 'new_count'])
+DiffRange = _record("DiffRange", ['start', 'length'])
 DiffResult = _record("DiffResult", ['added', 'removed', 'changes', 'current', 'current_changed', 'mode', 'folds', 'hidden', 'recomputed', 'approximate'])
+DiffRow = _record("DiffRow", ['kind', 'old_line', 'new_line', 'change', 'hidden'])
+DiffStats = _record("DiffStats", ['added', 'removed', 'hunks', 'old_lines', 'new_lines', 'approximate'])
 DocTab = _record("DocTab", ['title', 'icon', 'tooltip', 'dirty'])
 DocTabsResult = _record("DocTabsResult", ['changed', 'close', 'move_from', 'move_to'])
+DotChartResult = _record("DotChartResult", ['hovered', 'x', 'value', 'clicked'])
+DotSeries = _record("DotSeries", ['values', 'name', 'accent'])
 EventTrackResult = _record("EventTrackResult", ['changed', 'added', 'removed', 'selected', 'dragging'])
+FeatureFlag = _record("FeatureFlag", ['key', 'description', 'on', 'rollout'])
+FeatureFlagsResult = _record("FeatureFlagsResult", ['flag', 'env'])
 FileBrowserResult = _record("FileBrowserResult", ['picked', 'selected', 'navigated', 'error'])
+FileEntry = _record("FileEntry", ['name', 'dir', 'size', 'modified'])
 FilterField = _record("FilterField", ['name', 'icon', 'options'])
 FlameResult = _record("FlameResult", ['selection_changed', 'view_changed', 'hovered', 'zoomed'])
 FlameSpan = _record("FlameSpan", ['name', 'start', 'end', 'depth', 'color_key'])
@@ -622,17 +638,22 @@ GraphEdge = _record("GraphEdge", ['from_', 'to'])
 GraphNode = _record("GraphNode", ['label', 'detail', 'tone'])
 GraphResult = _record("GraphResult", ['clicked', 'activated', 'hovered'])
 GridColumn = _record("GridColumn", ['title', 'width', 'align', 'sortable', 'fixed', 'priority'])
+HexResult = _record("HexResult", ['selection', 'selection_changed', 'edited', 'edit_offset', 'edit_length', 'hovered', 'copied'])
+HexSelection = _record("HexSelection", ['start', 'length', 'cursor'])
+HistogramSeries = _record("HistogramSeries", ['name', 'counts', 'tone'])
 ImageView = _record("ImageView", ['zoom', 'cx', 'cy'])
 KanbanMove = _record("KanbanMove", ['card', 'from_column', 'to_column', 'to_index'])
 KeyCombo = _record("KeyCombo", ['mods', 'key'])
 KeymapBinding = _record("KeymapBinding", ['combo', 'action', 'category'])
 KeymapResult = _record("KeymapResult", ['clicked', 'conflicts'])
+KvPair = _record("KvPair", ['key', 'value', 'enabled', 'secret'])
 LiveUser = _record("LiveUser", ['name', 'color', 'tone', 'x', 'y', 'says', 'speaking', 'away', 'avatar'])
 MarkdownResult = _record("MarkdownResult", ['link', 'hovered_link', 'task_offset', 'task_line', 'task_checked', 'height'])
 MeterPart = _record("MeterPart", ['name', 'value', 'color', 'density'])
 Model = _record("Model", ['name', 'detail', 'badge', 'icon'])
 MonthEvent = _record("MonthEvent", ['title', 'start', 'end', 'time', 'all_day', 'tone'])
 MonthResult = _record("MonthResult", ['event', 'day_clicked', 'day_activated', 'month_changed'])
+NetRequest = _record("NetRequest", ['name', 'method', 'status', 'type', 'size', 'start', 'timing'])
 NodeView = _record("NodeView", ['x', 'y', 'zoom'])
 NowPlaying = _record("NowPlaying", ['title', 'artist', 'art', 'art_color', 'position', 'duration', 'playing'])
 PathBarResult = _record("PathBarResult", ['clicked', 'submitted', 'editing'])
@@ -642,7 +663,10 @@ PlanStep = _record("PlanStep", ['title', 'detail', 'status'])
 PresenceUser = _record("PresenceUser", ['name', 'color', 'avatar', 'idle'])
 ProblemsResult = _record("ProblemsResult", ['selected', 'activated', 'shown'])
 PromptSuggestion = _record("PromptSuggestion", ['icon', 'title', 'detail'])
+QueryField = _record("QueryField", ['name', 'type', 'choices'])
+QueryNode = _record("QueryNode", ['depth', 'group', 'any', 'field', 'op', 'value'])
 Reaction = _record("Reaction", ['icon', 'count', 'active'])
+RegexMatch = _record("RegexMatch", ['start', 'end', 'groups', 'group_start', 'group_end', 'group_name'])
 RegexTesterResult = _record("RegexTesterResult", ['valid', 'matches', 'error'])
 RequestBarResult = _record("RequestBarResult", ['send', 'cancel', 'changed'])
 SankeyLink = _record("SankeyLink", ['from_', 'to', 'value'])
@@ -650,10 +674,12 @@ ScatterSeries = _record("ScatterSeries", ['name', 'points', 'sizes', 'color'])
 ScheduleResult = _record("ScheduleResult", ['changed', 'valid', 'next'])
 SelectionAction = _record("SelectionAction", ['icon', 'label', 'tone'])
 Series = _record("Series", ['name', 'values', 'color'])
+Shadow = _record("Shadow", ['y', 'blur', 'spread', 'alpha'])
 Source = _record("Source", ['title', 'url', 'snippet'])
 SpeedAction = _record("SpeedAction", ['icon', 'label'])
 StackFrame = _record("StackFrame", ['function', 'file', 'line', 'column', 'external', 'source', 'source_first'])
 StackTraceResult = _record("StackTraceResult", ['clicked'])
+Strings = _record("Strings", ['month', 'month_short', 'weekday', 'weekday_short', 'weekday_min', 'today'])
 SwipeAction = _record("SwipeAction", ['icon', 'label', 'tone'])
 TabBarItem = _record("TabBarItem", ['icon', 'label', 'badge'])
 TableColumn = _record("TableColumn", ['title', 'width', 'align', 'sortable'])
@@ -665,7 +691,12 @@ TextFormat = _record("TextFormat", ['color', 'bold', 'underline', 'link', 'style
 TextMark = _record("TextMark", ['start', 'end', 'color'])
 TextMetrics = _record("TextMetrics", ['width', 'height', 'ascent', 'descent', 'line_height'])
 TextStyle = _record("TextStyle", ['name', 'size', 'preview_size', 'font'])
+Theme = _record("Theme", ['colors', 'tone_sky', 'tone_teal', 'tone_green', 'tone_amber', 'tone_rose', 'tone_orchid', 'tone_violet', 'radius_control', 'radius_panel', 'radius_surface', 'control_sm', 'control_md', 'control_lg', 'text_xs', 'text_sm', 'text_body', 'text_lg', 'heading', 'shadow_resting', 'shadow_raised', 'shadow_floating', 'motion', 'font_scale'])
 TickerItem = _record("TickerItem", ['label', 'value', 'delta', 'lower_is_better'])
+TimeHistogramResult = _record("TimeHistogramResult", ['selection_changed', 'hovered'])
+TimelineClip = _record("TimelineClip", ['start', 'end', 'offset', 'name', 'selected'])
+TimelineEditorResult = _record("TimelineEditorResult", ['changed', 'time_changed', 'scrubbing', 'play_toggled', 'selection_changed', 'view_changed', 'keys_moved', 'added_track', 'added_key', 'removed_keys', 'removed_clips', 'clip_track', 'clip', 'toggled', 'current_track', 'current_key', 'hovered_track', 'hovered_key'])
+TimelineTrack = _record("TimelineTrack", ['name', 'icon', 'depth', 'collapsed', 'muted', 'locked', 'color', 'keys', 'key_capacity', 'key_selected', 'clips'])
 TocItem = _record("TocItem", ['title', 'anchor', 'level'])
 TourStep = _record("TourStep", ['target', 'title', 'body', 'placement'])
 TraceLink = _record("TraceLink", ['from_', 'to', 'tone', 'width', 'dashed'])
@@ -680,13 +711,48 @@ UptimeResult = _record("UptimeResult", ['service', 'day'])
 UptimeService = _record("UptimeService", ['name', 'days'])
 VizItem = _record("VizItem", ['label', 'value', 'color'])
 VoiceNote = _record("VoiceNote", ['levels', 'position', 'duration', 'speed', 'playing'])
+WaterfallResult = _record("WaterfallResult", ['clicked', 'activated', 'hovered'])
 
+
+cdef int _fill_cui_api_endpoint(cui_api_endpoint *v, object o, list keep) except -1:
+    cdef _Mem a5
+    t = _record_tuple(o, ('method', 'path', 'summary', 'tag', 'deprecated', 'params'), "ApiEndpoint")
+    if t[0] is not None: v.method = _cstr(keep, t[0])
+    if t[1] is not None: v.path = _cstr(keep, t[1])
+    if t[2] is not None: v.summary = _cstr(keep, t[2])
+    if t[3] is not None: v.tag = _cstr(keep, t[3])
+    if t[4] is not None: v.deprecated = <cbool>bool(t[4])
+    if t[5] is not None:
+        a5 = _arr_cui_api_param(t[5], keep)
+        pass
+        if v.param_count and v.param_count != a5.n:
+            raise ValueError("cui_api_endpoint.params and the other arrays need the same length")
+        v.params = <const cui_api_param *>a5.ptr
+        v.param_count = <int>a5.n
+    return 0
+
+cdef int _fill_cui_api_param(cui_api_param *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('name', 'in_', 'type', 'required', 'description'), "ApiParam")
+    if t[0] is not None: v.name = _cstr(keep, t[0])
+    if t[1] is not None: v.in_ = _cstr(keep, t[1])
+    if t[2] is not None: v.type = _cstr(keep, t[2])
+    if t[3] is not None: v.required = <cbool>bool(t[3])
+    if t[4] is not None: v.description = _cstr(keep, t[4])
+    return 0
 
 cdef int _fill_cui_aspect(cui_aspect *v, object o, list keep) except -1:
     t = _record_tuple(o, ('w', 'h', 'label'), "Aspect")
     if t[0] is not None: v.w = <int>t[0]
     if t[1] is not None: v.h = <int>t[1]
     if t[2] is not None: v.label = _cstr(keep, t[2])
+    return 0
+
+cdef int _fill_cui_blame_commit(cui_blame_commit *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('hash', 'author', 'summary', 'time'), "BlameCommit")
+    if t[0] is not None: v.hash = _cstr(keep, t[0])
+    if t[1] is not None: v.author = _cstr(keep, t[1])
+    if t[2] is not None: v.summary = _cstr(keep, t[2])
+    if t[3] is not None: v.time = <int64_t>t[3]
     return 0
 
 cdef int _fill_cui_cal_event(cui_cal_event *v, object o, list keep) except -1:
@@ -749,6 +815,21 @@ cdef int _fill_cui_command(cui_command *v, object o, list keep) except -1:
     if t[3] is not None: v.shortcut = _cstr(keep, t[3])
     return 0
 
+cdef int _fill_cui_commit(cui_commit *v, object o, list keep) except -1:
+    cdef Py_ssize_t j
+    t = _record_tuple(o, ('hash', 'message', 'author', 'date', 'refs', 'parent'), "Commit")
+    if t[0] is not None: v.hash = _cstr(keep, t[0])
+    if t[1] is not None: v.message = _cstr(keep, t[1])
+    if t[2] is not None: v.author = _cstr(keep, t[2])
+    if t[3] is not None: v.date = _cstr(keep, t[3])
+    if t[4] is not None: v.refs = _cstr(keep, t[4])
+    if t[5] is not None:
+        s5 = list(t[5])
+        if len(s5) > 2:
+            raise ValueError("Commit.parent takes at most 2 values")
+        for j in range(len(s5)): v.parent[j] = <int>s5[j]
+    return 0
+
 cdef int _fill_cui_coverage_file(cui_coverage_file *v, object o, list keep) except -1:
     t = _record_tuple(o, ('path', 'lines', 'lines_hit', 'branches', 'branches_hit', 'functions', 'functions_hit'), "CoverageFile")
     if t[0] is not None: v.path = _cstr(keep, t[0])
@@ -800,12 +881,92 @@ cdef int _fill_cui_diagnostic(cui_diagnostic *v, object o, list keep) except -1:
     if t[6] is not None: v.code = _cstr(keep, t[6])
     return 0
 
+cdef int _fill_cui_diff_hunk(cui_diff_hunk *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('old_start', 'old_count', 'new_start', 'new_count'), "DiffHunk")
+    if t[0] is not None: v.old_start = <int>t[0]
+    if t[1] is not None: v.old_count = <int>t[1]
+    if t[2] is not None: v.new_start = <int>t[2]
+    if t[3] is not None: v.new_count = <int>t[3]
+    return 0
+
+cdef cui_diff_hunk _to_cui_diff_hunk(object o) except *:
+    cdef cui_diff_hunk v
+    memset(&v, 0, sizeof(v))
+    _fill_cui_diff_hunk(&v, o, None)
+    return v
+
+cdef int _fill_cui_diff_range(cui_diff_range *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('start', 'length'), "DiffRange")
+    if t[0] is not None: v.start = <int>t[0]
+    if t[1] is not None: v.length = <int>t[1]
+    return 0
+
+cdef cui_diff_range _to_cui_diff_range(object o) except *:
+    cdef cui_diff_range v
+    memset(&v, 0, sizeof(v))
+    _fill_cui_diff_range(&v, o, None)
+    return v
+
+cdef int _fill_cui_diff_row(cui_diff_row *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('kind', 'old_line', 'new_line', 'change', 'hidden'), "DiffRow")
+    if t[0] is not None: v.kind = <cui_diff_row_kind><int>t[0]
+    if t[1] is not None: v.old_line = <int>t[1]
+    if t[2] is not None: v.new_line = <int>t[2]
+    if t[3] is not None: v.change = <int>t[3]
+    if t[4] is not None: v.hidden = <int>t[4]
+    return 0
+
+cdef cui_diff_row _to_cui_diff_row(object o) except *:
+    cdef cui_diff_row v
+    memset(&v, 0, sizeof(v))
+    _fill_cui_diff_row(&v, o, None)
+    return v
+
 cdef int _fill_cui_doc_tab(cui_doc_tab *v, object o, list keep) except -1:
     t = _record_tuple(o, ('title', 'icon', 'tooltip', 'dirty'), "DocTab")
     if t[0] is not None: v.title = _cstr(keep, t[0])
     if t[1] is not None: v.icon = _cstr(keep, t[1])
     if t[2] is not None: v.tooltip = _cstr(keep, t[2])
     if t[3] is not None: v.dirty = <cbool>bool(t[3])
+    return 0
+
+cdef int _fill_cui_dot_series(cui_dot_series *v, object o, list keep, Py_ssize_t n=-1) except -1:
+    cdef _FloatArray a0
+    t = _record_tuple(o, ('values', 'name', 'accent'), "DotSeries")
+    if t[0] is not None:
+        a0 = _FloatArray(t[0])
+        keep.append(a0)
+        if a0.n != n:
+            raise ValueError(f"DotSeries.values needs {n} items, got {a0.n}")
+        v.values = a0.ptr
+    else: raise ValueError("DotSeries.values is required")
+    if t[1] is not None: v.name = _cstr(keep, t[1])
+    if t[2] is not None: v.accent = <cbool>bool(t[2])
+    return 0
+
+cdef int _fill_cui_feature_flag(cui_feature_flag *v, object o, list keep) except -1:
+    cdef Py_ssize_t j
+    t = _record_tuple(o, ('key', 'description', 'on', 'rollout'), "FeatureFlag")
+    if t[0] is not None: v.key = _cstr(keep, t[0])
+    if t[1] is not None: v.description = _cstr(keep, t[1])
+    if t[2] is not None:
+        s2 = list(t[2])
+        if len(s2) > 8:
+            raise ValueError("FeatureFlag.on takes at most 8 values")
+        for j in range(len(s2)): v.on[j] = <cbool>bool(s2[j])
+    if t[3] is not None:
+        s3 = list(t[3])
+        if len(s3) > 8:
+            raise ValueError("FeatureFlag.rollout takes at most 8 values")
+        for j in range(len(s3)): v.rollout[j] = <int>s3[j]
+    return 0
+
+cdef int _fill_cui_file_entry(cui_file_entry *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('name', 'dir', 'size', 'modified'), "FileEntry")
+    if t[0] is not None: v.name = _cstr(keep, t[0])
+    if t[1] is not None: v.dir = <cbool>bool(t[1])
+    if t[2] is not None: v.size = <uint64_t>t[2]
+    if t[3] is not None: v.modified = <int64_t>t[3]
     return 0
 
 cdef int _fill_cui_filter_field(cui_filter_field *v, object o, list keep) except -1:
@@ -905,6 +1066,32 @@ cdef int _fill_cui_grid_column(cui_grid_column *v, object o, list keep) except -
     if t[5] is not None: v.priority = <int>t[5]
     return 0
 
+cdef int _fill_cui_hex_selection(cui_hex_selection *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('start', 'length', 'cursor'), "HexSelection")
+    if t[0] is not None: v.start = <size_t>t[0]
+    if t[1] is not None: v.length = <size_t>t[1]
+    if t[2] is not None: v.cursor = <size_t>t[2]
+    return 0
+
+cdef cui_hex_selection _to_cui_hex_selection(object o) except *:
+    cdef cui_hex_selection v
+    memset(&v, 0, sizeof(v))
+    _fill_cui_hex_selection(&v, o, None)
+    return v
+
+cdef int _fill_cui_histogram_series(cui_histogram_series *v, object o, list keep, Py_ssize_t n=-1) except -1:
+    cdef _FloatArray a1
+    t = _record_tuple(o, ('name', 'counts', 'tone'), "HistogramSeries")
+    if t[0] is not None: v.name = _cstr(keep, t[0])
+    if t[1] is not None:
+        a1 = _FloatArray(t[1])
+        keep.append(a1)
+        if a1.n != n:
+            raise ValueError(f"HistogramSeries.counts needs {n} items, got {a1.n}")
+        v.counts = a1.ptr
+    if t[2] is not None: v.tone = <cui_tone><int>t[2]
+    return 0
+
 cdef int _fill_cui_image_view(cui_image_view *v, object o, list keep) except -1:
     t = _record_tuple(o, ('zoom', 'cx', 'cy'), "ImageView")
     if t[0] is not None: v.zoom = <float>t[0]
@@ -937,6 +1124,14 @@ cdef int _fill_cui_keymap_binding(cui_keymap_binding *v, object o, list keep) ex
     if t[2] is not None: v.category = <int>t[2]
     return 0
 
+cdef int _fill_cui_kv_pair(cui_kv_pair *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('key', 'value', 'enabled', 'secret'), "KvPair")
+    if t[0] is not None: _fill_chars(v.key, 64, t[0])
+    if t[1] is not None: _fill_chars(v.value, 256, t[1])
+    if t[2] is not None: v.enabled = <cbool>bool(t[2])
+    if t[3] is not None: v.secret = <cbool>bool(t[3])
+    return 0
+
 cdef int _fill_cui_live_user(cui_live_user *v, object o, list keep) except -1:
     t = _record_tuple(o, ('name', 'color', 'tone', 'x', 'y', 'says', 'speaking', 'away', 'avatar'), "LiveUser")
     if t[0] is not None: v.name = _cstr(keep, t[0])
@@ -948,6 +1143,16 @@ cdef int _fill_cui_live_user(cui_live_user *v, object o, list keep) except -1:
     if t[6] is not None: v.speaking = <cbool>bool(t[6])
     if t[7] is not None: v.away = <cbool>bool(t[7])
     if t[8] is not None: v.avatar = <cui_texture>t[8]
+    return 0
+
+cdef int _fill_cui_markdown_result(cui_markdown_result *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('link', 'hovered_link', 'task_offset', 'task_line', 'task_checked', 'height'), "MarkdownResult")
+    if t[0] is not None: v.link = _cstr(keep, t[0])
+    if t[1] is not None: v.hovered_link = _cstr(keep, t[1])
+    if t[2] is not None: v.task_offset = <int>t[2]
+    if t[3] is not None: v.task_line = <int>t[3]
+    if t[4] is not None: v.task_checked = <cbool>bool(t[4])
+    if t[5] is not None: v.height = <float>t[5]
     return 0
 
 cdef int _fill_cui_meter_part(cui_meter_part *v, object o, list keep) except -1:
@@ -974,6 +1179,22 @@ cdef int _fill_cui_month_event(cui_month_event *v, object o, list keep) except -
     if t[3] is not None: v.time = <float>t[3]
     if t[4] is not None: v.all_day = <cbool>bool(t[4])
     if t[5] is not None: v.tone = <cui_tone><int>t[5]
+    return 0
+
+cdef int _fill_cui_net_request(cui_net_request *v, object o, list keep) except -1:
+    cdef Py_ssize_t j
+    t = _record_tuple(o, ('name', 'method', 'status', 'type', 'size', 'start', 'timing'), "NetRequest")
+    if t[0] is not None: v.name = _cstr(keep, t[0])
+    if t[1] is not None: v.method = _cstr(keep, t[1])
+    if t[2] is not None: v.status = <int>t[2]
+    if t[3] is not None: v.type = _cstr(keep, t[3])
+    if t[4] is not None: v.size = <double>t[4]
+    if t[5] is not None: v.start = <double>t[5]
+    if t[6] is not None:
+        s6 = list(t[6])
+        if len(s6) > 6:
+            raise ValueError("NetRequest.timing takes at most 6 values")
+        for j in range(len(s6)): v.timing[j] = <float>s6[j]
     return 0
 
 cdef int _fill_cui_node_view(cui_node_view *v, object o, list keep) except -1:
@@ -1029,6 +1250,30 @@ cdef int _fill_cui_prompt_suggestion(cui_prompt_suggestion *v, object o, list ke
     if t[0] is not None: v.icon = _cstr(keep, t[0])
     if t[1] is not None: v.title = _cstr(keep, t[1])
     if t[2] is not None: v.detail = _cstr(keep, t[2])
+    return 0
+
+cdef int _fill_cui_query_field(cui_query_field *v, object o, list keep) except -1:
+    cdef _StrArray a2
+    t = _record_tuple(o, ('name', 'type', 'choices'), "QueryField")
+    if t[0] is not None: v.name = _cstr(keep, t[0])
+    if t[1] is not None: v.type = <cui_query_type><int>t[1]
+    if t[2] is not None:
+        a2 = _StrArray(t[2])
+        keep.append(a2)
+        if v.choice_count and v.choice_count != a2.n:
+            raise ValueError("cui_query_field.choices and the other arrays need the same length")
+        v.choices = a2.ptr
+        v.choice_count = <int>a2.n
+    return 0
+
+cdef int _fill_cui_query_node(cui_query_node *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('depth', 'group', 'any', 'field', 'op', 'value'), "QueryNode")
+    if t[0] is not None: v.depth = <int>t[0]
+    if t[1] is not None: v.group = <cbool>bool(t[1])
+    if t[2] is not None: v.any = <cbool>bool(t[2])
+    if t[3] is not None: v.field = <int>t[3]
+    if t[4] is not None: v.op = <int>t[4]
+    if t[5] is not None: _fill_chars(v.value, 64, t[5])
     return 0
 
 cdef int _fill_cui_reaction(cui_reaction *v, object o, list keep) except -1:
@@ -1094,6 +1339,20 @@ cdef int _fill_cui_series(cui_series *v, object o, list keep) except -1:
     if t[2] is not None: v.color = _to_cui_color(t[2])
     return 0
 
+cdef int _fill_cui_shadow(cui_shadow *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('y', 'blur', 'spread', 'alpha'), "Shadow")
+    if t[0] is not None: v.y = <float>t[0]
+    if t[1] is not None: v.blur = <float>t[1]
+    if t[2] is not None: v.spread = <float>t[2]
+    if t[3] is not None: v.alpha = <float>t[3]
+    return 0
+
+cdef cui_shadow _to_cui_shadow(object o) except *:
+    cdef cui_shadow v
+    memset(&v, 0, sizeof(v))
+    _fill_cui_shadow(&v, o, None)
+    return v
+
 cdef int _fill_cui_source(cui_source *v, object o, list keep) except -1:
     t = _record_tuple(o, ('title', 'url', 'snippet'), "Source")
     if t[0] is not None: v.title = _cstr(keep, t[0])
@@ -1123,6 +1382,37 @@ cdef int _fill_cui_stack_frame(cui_stack_frame *v, object o, list keep) except -
         v.source = a5.ptr
         v.source_count = <int>a5.n
     if t[6] is not None: v.source_first = <int>t[6]
+    return 0
+
+cdef int _fill_cui_strings(cui_strings *v, object o, list keep) except -1:
+    cdef Py_ssize_t j
+    t = _record_tuple(o, ('month', 'month_short', 'weekday', 'weekday_short', 'weekday_min', 'today'), "Strings")
+    if t[0] is not None:
+        s0 = list(t[0])
+        if len(s0) > 12:
+            raise ValueError("Strings.month takes at most 12 values")
+        for j in range(len(s0)): v.month[j] = _cstr(keep, s0[j]) if s0[j] is not None else NULL
+    if t[1] is not None:
+        s1 = list(t[1])
+        if len(s1) > 12:
+            raise ValueError("Strings.month_short takes at most 12 values")
+        for j in range(len(s1)): v.month_short[j] = _cstr(keep, s1[j]) if s1[j] is not None else NULL
+    if t[2] is not None:
+        s2 = list(t[2])
+        if len(s2) > 7:
+            raise ValueError("Strings.weekday takes at most 7 values")
+        for j in range(len(s2)): v.weekday[j] = _cstr(keep, s2[j]) if s2[j] is not None else NULL
+    if t[3] is not None:
+        s3 = list(t[3])
+        if len(s3) > 7:
+            raise ValueError("Strings.weekday_short takes at most 7 values")
+        for j in range(len(s3)): v.weekday_short[j] = _cstr(keep, s3[j]) if s3[j] is not None else NULL
+    if t[4] is not None:
+        s4 = list(t[4])
+        if len(s4) > 7:
+            raise ValueError("Strings.weekday_min takes at most 7 values")
+        for j in range(len(s4)): v.weekday_min[j] = _cstr(keep, s4[j]) if s4[j] is not None else NULL
+    if t[5] is not None: v.today = _cstr(keep, t[5])
     return 0
 
 cdef int _fill_cui_swipe_action(cui_swipe_action *v, object o, list keep) except -1:
@@ -1207,12 +1497,108 @@ cdef int _fill_cui_text_style(cui_text_style *v, object o, list keep) except -1:
     if t[3] is not None: v.font = <cui_font>t[3]
     return 0
 
+cdef int _fill_cui_theme(cui_theme *v, object o, list keep) except -1:
+    cdef Py_ssize_t j
+    t = _record_tuple(o, ('colors', 'tone_sky', 'tone_teal', 'tone_green', 'tone_amber', 'tone_rose', 'tone_orchid', 'tone_violet', 'radius_control', 'radius_panel', 'radius_surface', 'control_sm', 'control_md', 'control_lg', 'text_xs', 'text_sm', 'text_body', 'text_lg', 'heading', 'shadow_resting', 'shadow_raised', 'shadow_floating', 'motion', 'font_scale'), "Theme")
+    if t[0] is not None:
+        s0 = list(t[0])
+        if len(s0) > 35:
+            raise ValueError("Theme.colors takes at most 35 values")
+        for j in range(len(s0)): v.colors[j] = _to_cui_color(s0[j])
+    if t[1] is not None: v.tone_sky = _to_cui_color(t[1])
+    if t[2] is not None: v.tone_teal = _to_cui_color(t[2])
+    if t[3] is not None: v.tone_green = _to_cui_color(t[3])
+    if t[4] is not None: v.tone_amber = _to_cui_color(t[4])
+    if t[5] is not None: v.tone_rose = _to_cui_color(t[5])
+    if t[6] is not None: v.tone_orchid = _to_cui_color(t[6])
+    if t[7] is not None: v.tone_violet = _to_cui_color(t[7])
+    if t[8] is not None: v.radius_control = <float>t[8]
+    if t[9] is not None: v.radius_panel = <float>t[9]
+    if t[10] is not None: v.radius_surface = <float>t[10]
+    if t[11] is not None: v.control_sm = <float>t[11]
+    if t[12] is not None: v.control_md = <float>t[12]
+    if t[13] is not None: v.control_lg = <float>t[13]
+    if t[14] is not None: v.text_xs = <float>t[14]
+    if t[15] is not None: v.text_sm = <float>t[15]
+    if t[16] is not None: v.text_body = <float>t[16]
+    if t[17] is not None: v.text_lg = <float>t[17]
+    if t[18] is not None:
+        s18 = list(t[18])
+        if len(s18) > 4:
+            raise ValueError("Theme.heading takes at most 4 values")
+        for j in range(len(s18)): v.heading[j] = <float>s18[j]
+    if t[19] is not None:
+        s19 = list(t[19])
+        if len(s19) > 2:
+            raise ValueError("Theme.shadow_resting takes at most 2 values")
+        for j in range(len(s19)): v.shadow_resting[j] = _to_cui_shadow(s19[j])
+    if t[20] is not None:
+        s20 = list(t[20])
+        if len(s20) > 2:
+            raise ValueError("Theme.shadow_raised takes at most 2 values")
+        for j in range(len(s20)): v.shadow_raised[j] = _to_cui_shadow(s20[j])
+    if t[21] is not None:
+        s21 = list(t[21])
+        if len(s21) > 2:
+            raise ValueError("Theme.shadow_floating takes at most 2 values")
+        for j in range(len(s21)): v.shadow_floating[j] = _to_cui_shadow(s21[j])
+    if t[22] is not None: v.motion = <float>t[22]
+    if t[23] is not None: v.font_scale = <float>t[23]
+    return 0
+
 cdef int _fill_cui_ticker_item(cui_ticker_item *v, object o, list keep) except -1:
     t = _record_tuple(o, ('label', 'value', 'delta', 'lower_is_better'), "TickerItem")
     if t[0] is not None: v.label = _cstr(keep, t[0])
     if t[1] is not None: v.value = _cstr(keep, t[1])
     if t[2] is not None: v.delta = <float>t[2]
     if t[3] is not None: v.lower_is_better = <cbool>bool(t[3])
+    return 0
+
+cdef int _fill_cui_timeline_clip(cui_timeline_clip *v, object o, list keep) except -1:
+    t = _record_tuple(o, ('start', 'end', 'offset', 'name', 'selected'), "TimelineClip")
+    if t[0] is not None: v.start = <float>t[0]
+    if t[1] is not None: v.end = <float>t[1]
+    if t[2] is not None: v.offset = <float>t[2]
+    if t[3] is not None: v.name = _cstr(keep, t[3])
+    if t[4] is not None: v.selected = <cbool>bool(t[4])
+    return 0
+
+cdef int _fill_cui_timeline_track(cui_timeline_track *v, object o, list keep) except -1:
+    cdef _Mem a7
+    cdef Py_ssize_t c7 = 0
+    cdef _Mem a10
+    cdef Py_ssize_t c10 = 0
+    cdef _ScalarArray b9
+    t = _record_tuple(o, ('name', 'icon', 'depth', 'collapsed', 'muted', 'locked', 'color', 'keys', 'key_capacity', 'key_selected', 'clips'), "TimelineTrack")
+    if t[0] is not None: v.name = _cstr(keep, t[0])
+    if t[1] is not None: v.icon = _cstr(keep, t[1])
+    if t[2] is not None: v.depth = <int>t[2]
+    if t[3] is not None: v.collapsed = <cbool>bool(t[3])
+    if t[4] is not None: v.muted = <cbool>bool(t[4])
+    if t[5] is not None: v.locked = <cbool>bool(t[5])
+    if t[6] is not None: v.color = <uint8_t>t[6]
+    if t[8] is not None: v.key_capacity = <int>t[8]
+    if t[7] is not None or t[8] is not None:
+        s7 = list(t[7]) if t[7] is not None else []
+        c7 = len(s7)
+        if t[8] is not None and t[8] > c7: c7 = t[8]
+        a7 = _arr_cui_curve_key(s7 + [{}] * (c7 - len(s7)), keep)
+        v.keys = <cui_curve_key *>a7.ptr
+        v.key_count = <int>len(s7)
+        v.key_capacity = <int>c7
+    if t[10] is not None:
+        s10 = list(t[10]) if t[10] is not None else []
+        c10 = len(s10)
+        a10 = _arr_cui_timeline_clip(s10 + [{}] * (c10 - len(s10)), keep)
+        v.clips = <cui_timeline_clip *>a10.ptr
+        v.clip_count = <int>len(s10)
+    if t[9] is not None:
+        s9 = list(t[9])
+        if len(s9) > c7:
+            raise ValueError("TimelineTrack.key_selected has more items than keys has room for")
+        b9 = _ScalarArray(s9 + [False] * (c7 - len(s9)), "?")
+        keep.append(b9)
+        v.key_selected = <cbool *>b9.ptr
     return 0
 
 cdef int _fill_cui_toc_item(cui_toc_item *v, object o, list keep) except -1:
@@ -1333,6 +1719,18 @@ cdef int _fill_cui_voice_note(cui_voice_note *v, object o, list keep) except -1:
     if t[4] is not None: v.playing = <cbool>bool(t[4])
     return 0
 
+cdef object _from_cui_api_explorer_result(cui_api_explorer_result v):
+    return ApiExplorerResult(
+        v.selected,
+        v.try_it,
+    )
+
+cdef object _from_cui_blame_result(cui_blame_result v):
+    return BlameResult(
+        v.clicked,
+        v.hovered,
+    )
+
 cdef object _from_cui_cal_event(cui_cal_event v):
     return CalEvent(
         _str_or_none(v.title),
@@ -1366,6 +1764,13 @@ cdef object _from_cui_code_editor_result(cui_code_editor_result v):
         v.bracket_match,
         v.find_matches,
         v.find_index,
+    )
+
+cdef object _from_cui_commit_graph_result(cui_commit_graph_result v):
+    return CommitGraphResult(
+        v.clicked,
+        v.activated,
+        v.hovered,
     )
 
 cdef object _from_cui_coverage_result(cui_coverage_result v):
@@ -1402,6 +1807,20 @@ cdef object _from_cui_date_range(cui_date_range v):
         _from_cui_date(v.end),
     )
 
+cdef object _from_cui_diff_hunk(cui_diff_hunk v):
+    return DiffHunk(
+        v.old_start,
+        v.old_count,
+        v.new_start,
+        v.new_count,
+    )
+
+cdef object _from_cui_diff_range(cui_diff_range v):
+    return DiffRange(
+        v.start,
+        v.length,
+    )
+
 cdef object _from_cui_diff_result(cui_diff_result v):
     return DiffResult(
         v.added,
@@ -1416,12 +1835,39 @@ cdef object _from_cui_diff_result(cui_diff_result v):
         v.approximate,
     )
 
+cdef object _from_cui_diff_row(cui_diff_row v):
+    return DiffRow(
+        v.kind,
+        v.old_line,
+        v.new_line,
+        v.change,
+        v.hidden,
+    )
+
+cdef object _from_cui_diff_stats(cui_diff_stats v):
+    return DiffStats(
+        v.added,
+        v.removed,
+        v.hunks,
+        v.old_lines,
+        v.new_lines,
+        v.approximate,
+    )
+
 cdef object _from_cui_doc_tabs_result(cui_doc_tabs_result v):
     return DocTabsResult(
         v.changed,
         v.close,
         v.move_from,
         v.move_to,
+    )
+
+cdef object _from_cui_dot_chart_result(cui_dot_chart_result v):
+    return DotChartResult(
+        v.hovered,
+        v.x,
+        v.value,
+        v.clicked,
     )
 
 cdef object _from_cui_event_track_result(cui_event_track_result v):
@@ -1433,12 +1879,34 @@ cdef object _from_cui_event_track_result(cui_event_track_result v):
         v.dragging,
     )
 
+cdef object _from_cui_feature_flag(cui_feature_flag v):
+    return FeatureFlag(
+        _str_or_none(v.key),
+        _str_or_none(v.description),
+        [bool(v.on[j]) for j in range(8)],
+        [v.rollout[j] for j in range(8)],
+    )
+
+cdef object _from_cui_feature_flags_result(cui_feature_flags_result v):
+    return FeatureFlagsResult(
+        v.flag,
+        v.env,
+    )
+
 cdef object _from_cui_file_browser_result(cui_file_browser_result v):
     return FileBrowserResult(
         _str_or_none(v.picked),
         _str_or_none(v.selected),
         v.navigated,
         v.error,
+    )
+
+cdef object _from_cui_file_entry(cui_file_entry v):
+    return FileEntry(
+        _str_or_none(v.name),
+        v.dir,
+        v.size,
+        v.modified,
     )
 
 cdef object _from_cui_flame_result(cui_flame_result v):
@@ -1499,6 +1967,24 @@ cdef object _from_cui_graph_result(cui_graph_result v):
         v.hovered,
     )
 
+cdef object _from_cui_hex_result(cui_hex_result v):
+    return HexResult(
+        _from_cui_hex_selection(v.selection),
+        v.selection_changed,
+        v.edited,
+        v.edit_offset,
+        v.edit_length,
+        v.hovered,
+        v.copied,
+    )
+
+cdef object _from_cui_hex_selection(cui_hex_selection v):
+    return HexSelection(
+        v.start,
+        v.length,
+        v.cursor,
+    )
+
 cdef object _from_cui_image_view(cui_image_view v):
     return ImageView(
         v.zoom,
@@ -1524,6 +2010,14 @@ cdef object _from_cui_keymap_result(cui_keymap_result v):
     return KeymapResult(
         v.clicked,
         v.conflicts,
+    )
+
+cdef object _from_cui_kv_pair(cui_kv_pair v):
+    return KvPair(
+        _str_or_none(v.key),
+        _str_or_none(v.value),
+        v.enabled,
+        v.secret,
     )
 
 cdef object _from_cui_markdown_result(cui_markdown_result v):
@@ -1582,11 +2076,31 @@ cdef object _from_cui_problems_result(cui_problems_result v):
         v.shown,
     )
 
+cdef object _from_cui_query_node(cui_query_node v):
+    return QueryNode(
+        v.depth,
+        v.group,
+        v.any,
+        v.field,
+        v.op,
+        _str_or_none(v.value),
+    )
+
 cdef object _from_cui_reaction(cui_reaction v):
     return Reaction(
         _str_or_none(v.icon),
         v.count,
         v.active,
+    )
+
+cdef object _from_cui_regex_match(cui_regex_match v):
+    return RegexMatch(
+        v.start,
+        v.end,
+        v.groups,
+        [v.group_start[j] for j in range(10)],
+        [v.group_end[j] for j in range(10)],
+        [_str_or_none(&v.group_name[j][0]) for j in range(10)],
     )
 
 cdef object _from_cui_regex_tester_result(cui_regex_tester_result v):
@@ -1610,9 +2124,27 @@ cdef object _from_cui_schedule_result(cui_schedule_result v):
         v.next,
     )
 
+cdef object _from_cui_shadow(cui_shadow v):
+    return Shadow(
+        v.y,
+        v.blur,
+        v.spread,
+        v.alpha,
+    )
+
 cdef object _from_cui_stack_trace_result(cui_stack_trace_result v):
     return StackTraceResult(
         v.clicked,
+    )
+
+cdef object _from_cui_strings(cui_strings v):
+    return Strings(
+        [_str_or_none(v.month[j]) for j in range(12)],
+        [_str_or_none(v.month_short[j]) for j in range(12)],
+        [_str_or_none(v.weekday[j]) for j in range(7)],
+        [_str_or_none(v.weekday_short[j]) for j in range(7)],
+        [_str_or_none(v.weekday_min[j]) for j in range(7)],
+        _str_or_none(v.today),
     )
 
 cdef object _from_cui_table_sort(cui_table_sort v):
@@ -1658,6 +2190,86 @@ cdef object _from_cui_text_metrics(cui_text_metrics v):
         v.ascent,
         v.descent,
         v.line_height,
+    )
+
+cdef object _from_cui_theme(cui_theme v):
+    return Theme(
+        [_from_cui_color(v.colors[j]) for j in range(35)],
+        _from_cui_color(v.tone_sky),
+        _from_cui_color(v.tone_teal),
+        _from_cui_color(v.tone_green),
+        _from_cui_color(v.tone_amber),
+        _from_cui_color(v.tone_rose),
+        _from_cui_color(v.tone_orchid),
+        _from_cui_color(v.tone_violet),
+        v.radius_control,
+        v.radius_panel,
+        v.radius_surface,
+        v.control_sm,
+        v.control_md,
+        v.control_lg,
+        v.text_xs,
+        v.text_sm,
+        v.text_body,
+        v.text_lg,
+        [v.heading[j] for j in range(4)],
+        [_from_cui_shadow(v.shadow_resting[j]) for j in range(2)],
+        [_from_cui_shadow(v.shadow_raised[j]) for j in range(2)],
+        [_from_cui_shadow(v.shadow_floating[j]) for j in range(2)],
+        v.motion,
+        v.font_scale,
+    )
+
+cdef object _from_cui_time_histogram_result(cui_time_histogram_result v):
+    return TimeHistogramResult(
+        v.selection_changed,
+        v.hovered,
+    )
+
+cdef object _from_cui_timeline_clip(cui_timeline_clip v):
+    return TimelineClip(
+        v.start,
+        v.end,
+        v.offset,
+        _str_or_none(v.name),
+        v.selected,
+    )
+
+cdef object _from_cui_timeline_editor_result(cui_timeline_editor_result v):
+    return TimelineEditorResult(
+        v.changed,
+        v.time_changed,
+        v.scrubbing,
+        v.play_toggled,
+        v.selection_changed,
+        v.view_changed,
+        v.keys_moved,
+        v.added_track,
+        v.added_key,
+        v.removed_keys,
+        v.removed_clips,
+        v.clip_track,
+        v.clip,
+        v.toggled,
+        v.current_track,
+        v.current_key,
+        v.hovered_track,
+        v.hovered_key,
+    )
+
+cdef object _from_cui_timeline_track(cui_timeline_track v):
+    return TimelineTrack(
+        _str_or_none(v.name),
+        _str_or_none(v.icon),
+        v.depth,
+        v.collapsed,
+        v.muted,
+        v.locked,
+        v.color,
+        ([_from_cui_curve_key(v.keys[i]) for i in range(v.key_count)] if v.keys != NULL else None),
+        v.key_capacity,
+        ([bool(v.key_selected[j]) for j in range(v.key_count)] if v.key_selected != NULL else None),
+        ([_from_cui_timeline_clip(v.clips[i]) for i in range(v.clip_count)] if v.clips != NULL else None),
     )
 
 cdef object _from_cui_trace_result(cui_trace_result v):
@@ -1729,6 +2341,33 @@ cdef object _from_cui_voice_note(cui_voice_note v):
         v.playing,
     )
 
+cdef object _from_cui_waterfall_result(cui_waterfall_result v):
+    return WaterfallResult(
+        v.clicked,
+        v.activated,
+        v.hovered,
+    )
+
+cdef _Mem _arr_cui_api_endpoint(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_api_endpoint))
+    keep.append(m)
+    cdef cui_api_endpoint *a = <cui_api_endpoint *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_api_endpoint(&a[i], seq[i], keep)
+    return m
+
+cdef _Mem _arr_cui_api_param(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_api_param))
+    keep.append(m)
+    cdef cui_api_param *a = <cui_api_param *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_api_param(&a[i], seq[i], keep)
+    return m
+
 cdef _Mem _arr_cui_aspect(object seq, list keep):
     seq = list(seq)
     cdef _Mem m = _Mem(len(seq), sizeof(cui_aspect))
@@ -1737,6 +2376,16 @@ cdef _Mem _arr_cui_aspect(object seq, list keep):
     cdef Py_ssize_t i
     for i in range(m.n):
         _fill_cui_aspect(&a[i], seq[i], keep)
+    return m
+
+cdef _Mem _arr_cui_blame_commit(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_blame_commit))
+    keep.append(m)
+    cdef cui_blame_commit *a = <cui_blame_commit *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_blame_commit(&a[i], seq[i], keep)
     return m
 
 cdef _Mem _arr_cui_cal_event(object seq, list keep):
@@ -1821,6 +2470,16 @@ cdef _Mem _arr_cui_command(object seq, list keep):
         _fill_cui_command(&a[i], seq[i], keep)
     return m
 
+cdef _Mem _arr_cui_commit(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_commit))
+    keep.append(m)
+    cdef cui_commit *a = <cui_commit *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_commit(&a[i], seq[i], keep)
+    return m
+
 cdef _Mem _arr_cui_coverage_file(object seq, list keep):
     seq = list(seq)
     cdef _Mem m = _Mem(len(seq), sizeof(cui_coverage_file))
@@ -1855,6 +2514,48 @@ cdef _Mem _arr_cui_diagnostic(object seq, list keep):
         _fill_cui_diagnostic(&a[i], seq[i], keep)
     return m
 
+cdef _Mem _arr_cui_diff_hunk(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_diff_hunk))
+    keep.append(m)
+    cdef cui_diff_hunk *a = <cui_diff_hunk *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_diff_hunk(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_diff_hunk(_Mem m):
+    cdef cui_diff_hunk *a = <cui_diff_hunk *>m.ptr
+    return [_from_cui_diff_hunk(a[i]) for i in range(m.n)]
+
+cdef _Mem _arr_cui_diff_range(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_diff_range))
+    keep.append(m)
+    cdef cui_diff_range *a = <cui_diff_range *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_diff_range(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_diff_range(_Mem m):
+    cdef cui_diff_range *a = <cui_diff_range *>m.ptr
+    return [_from_cui_diff_range(a[i]) for i in range(m.n)]
+
+cdef _Mem _arr_cui_diff_row(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_diff_row))
+    keep.append(m)
+    cdef cui_diff_row *a = <cui_diff_row *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_diff_row(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_diff_row(_Mem m):
+    cdef cui_diff_row *a = <cui_diff_row *>m.ptr
+    return [_from_cui_diff_row(a[i]) for i in range(m.n)]
+
 cdef _Mem _arr_cui_doc_tab(object seq, list keep):
     seq = list(seq)
     cdef _Mem m = _Mem(len(seq), sizeof(cui_doc_tab))
@@ -1864,6 +2565,44 @@ cdef _Mem _arr_cui_doc_tab(object seq, list keep):
     for i in range(m.n):
         _fill_cui_doc_tab(&a[i], seq[i], keep)
     return m
+
+cdef _Mem _arr_cui_dot_series(object seq, list keep, Py_ssize_t n=-1):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_dot_series))
+    keep.append(m)
+    cdef cui_dot_series *a = <cui_dot_series *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_dot_series(&a[i], seq[i], keep, n)
+    return m
+
+cdef _Mem _arr_cui_feature_flag(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_feature_flag))
+    keep.append(m)
+    cdef cui_feature_flag *a = <cui_feature_flag *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_feature_flag(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_feature_flag(_Mem m):
+    cdef cui_feature_flag *a = <cui_feature_flag *>m.ptr
+    return [_from_cui_feature_flag(a[i]) for i in range(m.n)]
+
+cdef _Mem _arr_cui_file_entry(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_file_entry))
+    keep.append(m)
+    cdef cui_file_entry *a = <cui_file_entry *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_file_entry(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_file_entry(_Mem m):
+    cdef cui_file_entry *a = <cui_file_entry *>m.ptr
+    return [_from_cui_file_entry(a[i]) for i in range(m.n)]
 
 cdef _Mem _arr_cui_filter_field(object seq, list keep):
     seq = list(seq)
@@ -1957,6 +2696,16 @@ cdef _Mem _arr_cui_grid_column(object seq, list keep):
         _fill_cui_grid_column(&a[i], seq[i], keep)
     return m
 
+cdef _Mem _arr_cui_histogram_series(object seq, list keep, Py_ssize_t n=-1):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_histogram_series))
+    keep.append(m)
+    cdef cui_histogram_series *a = <cui_histogram_series *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_histogram_series(&a[i], seq[i], keep, n)
+    return m
+
 cdef _Mem _arr_cui_keymap_binding(object seq, list keep):
     seq = list(seq)
     cdef _Mem m = _Mem(len(seq), sizeof(cui_keymap_binding))
@@ -1967,6 +2716,20 @@ cdef _Mem _arr_cui_keymap_binding(object seq, list keep):
         _fill_cui_keymap_binding(&a[i], seq[i], keep)
     return m
 
+cdef _Mem _arr_cui_kv_pair(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_kv_pair))
+    keep.append(m)
+    cdef cui_kv_pair *a = <cui_kv_pair *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_kv_pair(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_kv_pair(_Mem m):
+    cdef cui_kv_pair *a = <cui_kv_pair *>m.ptr
+    return [_from_cui_kv_pair(a[i]) for i in range(m.n)]
+
 cdef _Mem _arr_cui_live_user(object seq, list keep):
     seq = list(seq)
     cdef _Mem m = _Mem(len(seq), sizeof(cui_live_user))
@@ -1976,6 +2739,20 @@ cdef _Mem _arr_cui_live_user(object seq, list keep):
     for i in range(m.n):
         _fill_cui_live_user(&a[i], seq[i], keep)
     return m
+
+cdef _Mem _arr_cui_markdown_result(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_markdown_result))
+    keep.append(m)
+    cdef cui_markdown_result *a = <cui_markdown_result *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_markdown_result(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_markdown_result(_Mem m):
+    cdef cui_markdown_result *a = <cui_markdown_result *>m.ptr
+    return [_from_cui_markdown_result(a[i]) for i in range(m.n)]
 
 cdef _Mem _arr_cui_meter_part(object seq, list keep):
     seq = list(seq)
@@ -2005,6 +2782,16 @@ cdef _Mem _arr_cui_month_event(object seq, list keep):
     cdef Py_ssize_t i
     for i in range(m.n):
         _fill_cui_month_event(&a[i], seq[i], keep)
+    return m
+
+cdef _Mem _arr_cui_net_request(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_net_request))
+    keep.append(m)
+    cdef cui_net_request *a = <cui_net_request *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_net_request(&a[i], seq[i], keep)
     return m
 
 cdef _Mem _arr_cui_node_view(object seq, list keep):
@@ -2074,6 +2861,30 @@ cdef _Mem _arr_cui_prompt_suggestion(object seq, list keep):
     for i in range(m.n):
         _fill_cui_prompt_suggestion(&a[i], seq[i], keep)
     return m
+
+cdef _Mem _arr_cui_query_field(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_query_field))
+    keep.append(m)
+    cdef cui_query_field *a = <cui_query_field *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_query_field(&a[i], seq[i], keep)
+    return m
+
+cdef _Mem _arr_cui_query_node(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_query_node))
+    keep.append(m)
+    cdef cui_query_node *a = <cui_query_node *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_query_node(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_query_node(_Mem m):
+    cdef cui_query_node *a = <cui_query_node *>m.ptr
+    return [_from_cui_query_node(a[i]) for i in range(m.n)]
 
 cdef _Mem _arr_cui_reaction(object seq, list keep):
     seq = list(seq)
@@ -2228,6 +3039,34 @@ cdef _Mem _arr_cui_ticker_item(object seq, list keep):
     for i in range(m.n):
         _fill_cui_ticker_item(&a[i], seq[i], keep)
     return m
+
+cdef _Mem _arr_cui_timeline_clip(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_timeline_clip))
+    keep.append(m)
+    cdef cui_timeline_clip *a = <cui_timeline_clip *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_timeline_clip(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_timeline_clip(_Mem m):
+    cdef cui_timeline_clip *a = <cui_timeline_clip *>m.ptr
+    return [_from_cui_timeline_clip(a[i]) for i in range(m.n)]
+
+cdef _Mem _arr_cui_timeline_track(object seq, list keep):
+    seq = list(seq)
+    cdef _Mem m = _Mem(len(seq), sizeof(cui_timeline_track))
+    keep.append(m)
+    cdef cui_timeline_track *a = <cui_timeline_track *>m.ptr
+    cdef Py_ssize_t i
+    for i in range(m.n):
+        _fill_cui_timeline_track(&a[i], seq[i], keep)
+    return m
+
+cdef list _list_cui_timeline_track(_Mem m):
+    cdef cui_timeline_track *a = <cui_timeline_track *>m.ptr
+    return [_from_cui_timeline_track(a[i]) for i in range(m.n)]
 
 cdef _Mem _arr_cui_toc_item(object seq, list keep):
     seq = list(seq)
@@ -6197,6 +7036,22 @@ or -1. Open it with a shortcut: if (cui_shortcut(ui, CUI_MOD_PRIMARY, CUI_KEY_K)
         cdef cbool r = cui_tag_input_ex(self.ui, c_id, b_buf.data, b_buf.cap, &c_opts)
         return r
 
+    def otp_input(self, str id not None, TextBuffer code not None, length):
+        """One time code input: `length` boxes; code must hold length + 1 bytes.
+Returns true when all boxes are filled, including when a paste replaces
+one complete code with a different complete code."""
+        self._need_frame()
+        cdef const char * c_id
+        cdef TextBuffer b_code
+        cdef int c_length
+        c_id = _cstr(self._keep, id)
+        b_code = code
+        self._keep.append(code)
+        c_length = <int>length
+        if b_code.cap < (<long long>c_length) + 1: raise ValueError(f"code needs a capacity of {(<long long>c_length) + 1} bytes, got {b_code.cap}")
+        cdef cbool r = cui_otp_input(self.ui, c_id, b_code.data, c_length)
+        return r
+
     def copy_button(self, str id not None, str text not None):
         """Icon button that copies text to the clipboard and confirms with a check.
 Keyboard focus stays on the button when the check appears or disappears."""
@@ -6686,6 +7541,20 @@ focus the editor and scroll there. Call from the same id scope."""
         cdef cui_diff_result r = cui_diff_view_ex(self.ui, c_id, c_old_text, c_new_text, &c_opts)
         return _from_cui_diff_result(r)
 
+    def diff_view_rows(self, str id not None, first, cap):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_rows
+        cdef int c_first
+        cdef int c_cap
+        c_id = _cstr(self._keep, id)
+        c_first = <int>first
+        c_cap = <int>cap
+        if c_cap < 0: raise ValueError("cap must not be negative")
+        c_rows = _Mem(c_cap, sizeof(cui_diff_row))
+        cdef int r = cui_diff_view_rows(self.ui, c_id, <cui_diff_row *>c_rows.ptr, c_first, c_cap)
+        return (r, _list_cui_diff_row(c_rows)[:_clamp_count(r - (<long long>c_first), c_rows.n)])
+
     def chat_message(self, str text not None, *, mine=None, author=None, time=None, status=None, grouped=None, last_in_group=None, avatar=None, markdown=None):
         self._need_frame()
         cdef const char * c_text
@@ -6795,6 +7664,29 @@ focus the editor and scroll there. Call from the same id scope."""
         if height is not None: c_opts.height = <float>height
         c_count = <int>c_items.n
         cui_ticker_ex(self.ui, c_id, <cui_ticker_item *>c_items.ptr, c_count, &c_opts)
+
+    def heatmap(self, str id not None, values, rows, cols, *, cell=None, min=None, max=None, color=None, format=None, width=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _FloatArray c_values
+        cdef int c_rows
+        cdef int c_cols
+        cdef cui_heatmap_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_values = _FloatArray(values)
+        self._keep.append(c_values)
+        c_rows = <int>rows
+        c_cols = <int>cols
+        memset(&c_opts, 0, sizeof(c_opts))
+        if cell is not None: c_opts.cell = <float>cell
+        if min is not None: c_opts.min = <float>min
+        if max is not None: c_opts.max = <float>max
+        if color is not None: c_opts.color = _to_cui_color(color)
+        if format is not None: c_opts.format = _cstr(self._keep, format)
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if c_values.n != (<long long>c_rows) * (<long long>c_cols): raise ValueError(f"values needs {(<long long>c_rows) * (<long long>c_cols)} items, got {c_values.n}")
+        cdef int r = cui_heatmap_ex(self.ui, c_id, c_values.ptr, c_rows, c_cols, &c_opts)
+        return r
 
     def calendar_heatmap(self, str id not None, start, values, *, cell=None, color=None, format=None, unit=None):
         self._need_frame()
@@ -7918,6 +8810,19 @@ A drag ends when the task list shrinks, the chart is disabled or
         cdef cbool r = cui_signature_pad_ex(self.ui, c_id, &c_opts)
         return r
 
+    def signature_points(self, str id not None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef const cui_vec2 * c_points
+        cdef const int * c_stroke_ends
+        cdef int c_stroke_count
+        c_id = _cstr(self._keep, id)
+        c_points = NULL
+        c_stroke_ends = NULL
+        c_stroke_count = 0
+        cdef int r = cui_signature_points(self.ui, c_id, &c_points, &c_stroke_ends, &c_stroke_count)
+        return (r, ([_from_cui_vec2(c_points[j]) for j in range(_clamp_count(r, r))] if c_points != NULL else []), ([c_stroke_ends[j] for j in range(_clamp_count((<long long>c_stroke_count), (<long long>c_stroke_count)))] if c_stroke_ends != NULL else []))
+
     def signature_clear(self, str id not None):
         self._need_frame()
         cdef const char * c_id
@@ -8547,6 +9452,31 @@ one texture and reused."""
         cdef const char * r = cui_emoji_picker_ex(self.ui, c_id, &c_opts)
         return _str_or_none(r)
 
+    def hex_view(self, str id not None, data, sel, *, width=None, height=None, base=None, bytes_per_row=None, range_count=None, no_ascii=None, no_header=None, size_=None):
+        """sel may be NULL: the view then keeps the selection itself."""
+        self._need_frame()
+        cdef const char * c_id
+        cdef bytes c_data
+        cdef size_t c_size
+        cdef cui_hex_selection c_sel
+        cdef cui_hex_view_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_data = bytes(memoryview(data))
+        self._keep.append(c_data)
+        c_sel = _to_cui_hex_selection(sel)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        if base is not None: c_opts.base = <uint64_t>base
+        if bytes_per_row is not None: c_opts.bytes_per_row = <int>bytes_per_row
+        if range_count is not None: c_opts.range_count = <int>range_count
+        if no_ascii is not None: c_opts.no_ascii = <cbool>bool(no_ascii)
+        if no_header is not None: c_opts.no_header = <cbool>bool(no_header)
+        if size_ is not None: c_opts.size = <float>size_
+        c_size = <size_t>len(c_data)
+        cdef cui_hex_result r = cui_hex_view_ex(self.ui, c_id, <const uint8_t *><const char *>c_data, c_size, &c_sel, &c_opts)
+        return (_from_cui_hex_result(r), _from_cui_hex_selection(c_sel))
+
     def hex_view_goto(self, str id not None, offset):
         """Go to offset: on the view's next frame its cursor moves to offset, that byte
 becomes the selection and it scrolls into view (to the middle when it was
@@ -8732,6 +9662,27 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         cdef int r = cui_step_slider_ex(self.ui, c_label, &c_value, c_min, c_max, &c_opts)
         return (r, c_value)
 
+    def palette_strip(self, str label not None, colors, locked, *, value=None, no_shuffle=None, height=None, plain=None):
+        self._need_frame()
+        cdef const char * c_label
+        cdef _Mem c_colors
+        cdef _ScalarArray c_locked
+        cdef int c_count
+        cdef cui_palette_strip_opts c_opts
+        c_label = _cstr(self._keep, label)
+        c_colors = _arr_cui_color(colors, self._keep)
+        c_locked = _ScalarArray(locked, "?")
+        self._keep.append(c_locked)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if value is not None: c_opts.value = _cstr(self._keep, value)
+        if no_shuffle is not None: c_opts.no_shuffle = <cbool>bool(no_shuffle)
+        if height is not None: c_opts.height = <float>height
+        if plain is not None: c_opts.plain = <cbool>bool(plain)
+        c_count = <int>c_colors.n
+        if c_locked.n != c_colors.n: raise ValueError("locked and colors must have the same length")
+        cdef int r = cui_palette_strip_ex(self.ui, c_label, <cui_color *>c_colors.ptr, <cbool *>c_locked.ptr, c_count, &c_opts)
+        return (r, _list_cui_color(c_colors), c_locked.tolist())
+
     def aspect_picker(self, str label not None, index, *, ratios=None, custom=None, custom_label=None, base=None, value=None, plain=None):
         self._need_frame()
         cdef const char * c_label
@@ -8792,6 +9743,54 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         cdef int r = cui_seed_field_ex(self.ui, c_label, &c_seed, &c_locked, &c_opts)
         return (r, c_seed, c_locked)
 
+    def timeline_editor(self, str id not None, tracks, time, *, start=None, end=None, fps=None, ruler=None, width=None, height=None, row_height=None, track_width=None, toggles=None, free_drag=None):
+        """time: the playhead in seconds (may be NULL)."""
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_tracks
+        cdef int c_count
+        cdef float c_time
+        cdef cui_timeline_editor_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_tracks = _arr_cui_timeline_track(tracks, self._keep)
+        c_time = <float>time
+        memset(&c_opts, 0, sizeof(c_opts))
+        if start is not None: c_opts.start = <float>start
+        if end is not None: c_opts.end = <float>end
+        if fps is not None: c_opts.fps = <float>fps
+        if ruler is not None: c_opts.ruler = <int>ruler
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        if row_height is not None: c_opts.row_height = <float>row_height
+        if track_width is not None: c_opts.track_width = <float>track_width
+        if toggles is not None: c_opts.toggles = <cbool>bool(toggles)
+        if free_drag is not None: c_opts.free_drag = <cbool>bool(free_drag)
+        c_count = <int>c_tracks.n
+        cdef cui_timeline_editor_result r = cui_timeline_editor_ex(self.ui, c_id, <cui_timeline_track *>c_tracks.ptr, c_count, &c_time, &c_opts)
+        return (_from_cui_timeline_editor_result(r), _list_cui_timeline_track(c_tracks), c_time)
+
+    def kv_editor(self, str id not None, pairs, capacity, *, key_placeholder=None, value_placeholder=None, no_toggles=None, no_secrets=None, read_only=None, width=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_pairs
+        cdef int c_count
+        cdef int c_capacity
+        cdef cui_kv_editor_opts c_opts
+        c_id = _cstr(self._keep, id)
+        if len(pairs) > capacity: raise ValueError("pairs has more than capacity items")
+        c_pairs = _arr_cui_kv_pair(list(pairs) + [{}] * (capacity - len(pairs)), self._keep)
+        c_count = <int>len(pairs)
+        c_capacity = <int>capacity
+        memset(&c_opts, 0, sizeof(c_opts))
+        if key_placeholder is not None: c_opts.key_placeholder = _cstr(self._keep, key_placeholder)
+        if value_placeholder is not None: c_opts.value_placeholder = _cstr(self._keep, value_placeholder)
+        if no_toggles is not None: c_opts.no_toggles = <cbool>bool(no_toggles)
+        if no_secrets is not None: c_opts.no_secrets = <cbool>bool(no_secrets)
+        if read_only is not None: c_opts.read_only = <cbool>bool(read_only)
+        if width is not None: c_opts.width = _to_cui_size(width)
+        cdef cbool r = cui_kv_editor_ex(self.ui, c_id, <cui_kv_pair *>c_pairs.ptr, &c_count, c_capacity, &c_opts)
+        return (r, _list_cui_kv_pair(c_pairs)[:_clamp_count(c_count, c_pairs.n)])
+
     def problems(self, str id not None, diags, *, width=None, height=None, no_toolbar=None):
         self._need_frame()
         cdef const char * c_id
@@ -8827,6 +9826,30 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         c_job_count = <int>c_jobs.n
         cdef cui_pipeline_result r = cui_pipeline_ex(self.ui, c_id, c_stages.ptr, c_stage_count, <cui_pipeline_job *>c_jobs.ptr, c_job_count, &c_opts)
         return _from_cui_pipeline_result(r)
+
+    def query_builder(self, str id not None, fields, nodes, capacity, *, width=None, max_depth=None, read_only=None):
+        """Read-only and disabled builders preserve the input rules and count."""
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_fields
+        cdef int c_field_count
+        cdef _Mem c_nodes
+        cdef int c_count
+        cdef int c_capacity
+        cdef cui_query_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_fields = _arr_cui_query_field(fields, self._keep)
+        if len(nodes) > capacity: raise ValueError("nodes has more than capacity items")
+        c_nodes = _arr_cui_query_node(list(nodes) + [{}] * (capacity - len(nodes)), self._keep)
+        c_count = <int>len(nodes)
+        c_capacity = <int>capacity
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if max_depth is not None: c_opts.max_depth = <int>max_depth
+        if read_only is not None: c_opts.read_only = <cbool>bool(read_only)
+        c_field_count = <int>c_fields.n
+        cdef cbool r = cui_query_builder_ex(self.ui, c_id, <cui_query_field *>c_fields.ptr, c_field_count, <cui_query_node *>c_nodes.ptr, &c_count, c_capacity, &c_opts)
+        return (r, _list_cui_query_node(c_nodes)[:_clamp_count(c_count, c_nodes.n)])
 
     def schedule_picker(self, str id not None, TextBuffer cron not None, *, width=None, now=None, utc=None, next_count=None):
         self._need_frame()
@@ -8873,6 +9896,21 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         cdef cui_keymap_result r = cui_keymap_ex(self.ui, c_id, <cui_keymap_binding *>c_bindings.ptr, c_count, &c_opts)
         return _from_cui_keymap_result(r)
 
+    def commit_graph(self, str id not None, commits, *, width=None, height=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_commits
+        cdef int c_count
+        cdef cui_commit_graph_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_commits = _arr_cui_commit(commits, self._keep)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        c_count = <int>c_commits.n
+        cdef cui_commit_graph_result r = cui_commit_graph_ex(self.ui, c_id, <cui_commit *>c_commits.ptr, c_count, &c_opts)
+        return _from_cui_commit_graph_result(r)
+
     def graph_view(self, str id not None, nodes, edges, *, width=None, height=None, top_down=None, selected=None):
         self._need_frame()
         cdef const char * c_id
@@ -8893,6 +9931,23 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         c_edge_count = <int>c_edges.n
         cdef cui_graph_result r = cui_graph_view_ex(self.ui, c_id, <cui_graph_node *>c_nodes.ptr, c_node_count, <cui_graph_edge *>c_edges.ptr, c_edge_count, &c_opts)
         return _from_cui_graph_result(r)
+
+    def waterfall(self, str id not None, requests, *, width=None, height=None, dom_loaded=None, loaded=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_requests
+        cdef int c_count
+        cdef cui_waterfall_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_requests = _arr_cui_net_request(requests, self._keep)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        if dom_loaded is not None: c_opts.dom_loaded = <double>dom_loaded
+        if loaded is not None: c_opts.loaded = <double>loaded
+        c_count = <int>c_requests.n
+        cdef cui_waterfall_result r = cui_waterfall_ex(self.ui, c_id, <cui_net_request *>c_requests.ptr, c_count, &c_opts)
+        return _from_cui_waterfall_result(r)
 
     def trace_view(self, str id not None, tracks, spans, view, selected, *, width=None, height=None, row_height=None, markers=None, links=None):
         self._need_frame()
@@ -9035,6 +10090,32 @@ it, until the next frame begins."""
         cdef cui_uptime_result r = cui_uptime_ex(self.ui, c_id, <cui_uptime_service *>c_services.ptr, c_count, &c_opts)
         return _from_cui_uptime_result(r)
 
+    def time_histogram(self, str id not None, start, bucket_seconds, buckets, series, sel_start, sel_end, *, width=None, height=None, utc=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef double c_start
+        cdef double c_bucket_seconds
+        cdef int c_buckets
+        cdef _Mem c_series
+        cdef int c_series_count
+        cdef double c_sel_start
+        cdef double c_sel_end
+        cdef cui_time_histogram_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_start = <double>start
+        c_bucket_seconds = <double>bucket_seconds
+        c_buckets = <int>buckets
+        c_sel_start = <double>sel_start
+        c_sel_end = <double>sel_end
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        if utc is not None: c_opts.utc = <cbool>bool(utc)
+        c_series = _arr_cui_histogram_series(series, self._keep, c_buckets)
+        c_series_count = <int>c_series.n
+        cdef cui_time_histogram_result r = cui_time_histogram_ex(self.ui, c_id, c_start, c_bucket_seconds, c_buckets, <cui_histogram_series *>c_series.ptr, c_series_count, &c_sel_start, &c_sel_end, &c_opts)
+        return (_from_cui_time_histogram_result(r), c_sel_start, c_sel_end)
+
     def coverage(self, str id not None, files, *, width=None, height=None, low=None, high=None):
         self._need_frame()
         cdef const char * c_id
@@ -9051,6 +10132,99 @@ it, until the next frame begins."""
         c_count = <int>c_files.n
         cdef cui_coverage_result r = cui_coverage_ex(self.ui, c_id, <cui_coverage_file *>c_files.ptr, c_count, &c_opts)
         return _from_cui_coverage_result(r)
+
+    def blame(self, str id not None, lines, line_commit, commits, *, width=None, height=None, lang=None, now=None, first_line=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _StrArray c_lines
+        cdef _ScalarArray c_line_commit
+        cdef int c_line_count
+        cdef _Mem c_commits
+        cdef int c_commit_count
+        cdef cui_blame_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_lines = _StrArray(lines)
+        self._keep.append(c_lines)
+        c_line_commit = _ScalarArray(line_commit, "i")
+        self._keep.append(c_line_commit)
+        c_commits = _arr_cui_blame_commit(commits, self._keep)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        if lang is not None: c_opts.lang = _cstr(self._keep, lang)
+        if now is not None: c_opts.now = <int64_t>now
+        if first_line is not None: c_opts.first_line = <int>first_line
+        c_line_count = <int>c_lines.n
+        if c_line_commit.n != c_lines.n: raise ValueError("line_commit and lines must have the same length")
+        c_commit_count = <int>c_commits.n
+        cdef cui_blame_result r = cui_blame_ex(self.ui, c_id, c_lines.ptr, <const int *>c_line_commit.ptr, c_line_count, <cui_blame_commit *>c_commits.ptr, c_commit_count, &c_opts)
+        return _from_cui_blame_result(r)
+
+    def feature_flags(self, str id not None, flags, envs, *, width=None, height=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_flags
+        cdef int c_count
+        cdef _StrArray c_envs
+        cdef int c_env_count
+        cdef cui_feature_flags_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_flags = _arr_cui_feature_flag(flags, self._keep)
+        c_envs = _StrArray(envs)
+        self._keep.append(c_envs)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        c_count = <int>c_flags.n
+        c_env_count = <int>c_envs.n
+        cdef cui_feature_flags_result r = cui_feature_flags_ex(self.ui, c_id, <cui_feature_flag *>c_flags.ptr, c_count, c_envs.ptr, c_env_count, &c_opts)
+        return (_from_cui_feature_flags_result(r), _list_cui_feature_flag(c_flags))
+
+    def api_explorer(self, str id not None, endpoints, *, width=None, height=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_endpoints
+        cdef int c_count
+        cdef cui_api_explorer_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_endpoints = _arr_cui_api_endpoint(endpoints, self._keep)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        c_count = <int>c_endpoints.n
+        cdef cui_api_explorer_result r = cui_api_explorer_ex(self.ui, c_id, <cui_api_endpoint *>c_endpoints.ptr, c_count, &c_opts)
+        return _from_cui_api_explorer_result(r)
+
+    def dot_chart(self, str id not None, series, count, *, width=None, height=None, x_min=None, x_max=None, x_units=None, x_format=None, x_step=None, min=None, max=None, format=None, unit=None, pitch=None, no_grid=None, no_axis=None, no_readout=None, annotation_count=None):
+        self._need_frame()
+        cdef const char * c_id
+        cdef _Mem c_series
+        cdef int c_series_count
+        cdef int c_count
+        cdef cui_dot_chart_opts c_opts
+        c_id = _cstr(self._keep, id)
+        c_count = <int>count
+        memset(&c_opts, 0, sizeof(c_opts))
+        if width is not None: c_opts.width = _to_cui_size(width)
+        if height is not None: c_opts.height = <float>height
+        if x_min is not None: c_opts.x_min = <double>x_min
+        if x_max is not None: c_opts.x_max = <double>x_max
+        if x_units is not None: c_opts.x_units = <cui_axis_units><int>x_units
+        if x_format is not None: c_opts.x_format = _cstr(self._keep, x_format)
+        if x_step is not None: c_opts.x_step = <double>x_step
+        if min is not None: c_opts.min = <float>min
+        if max is not None: c_opts.max = <float>max
+        if format is not None: c_opts.format = _cstr(self._keep, format)
+        if unit is not None: c_opts.unit = _cstr(self._keep, unit)
+        if pitch is not None: c_opts.pitch = <float>pitch
+        if no_grid is not None: c_opts.no_grid = <cbool>bool(no_grid)
+        if no_axis is not None: c_opts.no_axis = <cbool>bool(no_axis)
+        if no_readout is not None: c_opts.no_readout = <cbool>bool(no_readout)
+        if annotation_count is not None: c_opts.annotation_count = <int>annotation_count
+        c_series = _arr_cui_dot_series(series, self._keep, c_count)
+        c_series_count = <int>c_series.n
+        cdef cui_dot_chart_result r = cui_dot_chart_ex(self.ui, c_id, <cui_dot_series *>c_series.ptr, c_series_count, c_count, &c_opts)
+        return _from_cui_dot_chart_result(r)
 
     def event_track(self, str id not None, times, capacity, min, max, *, width=None, step=None, units=None, format=None, label_step=None, selected=None, no_add=None, no_remove=None, no_axis=None):
         self._need_frame()
@@ -9548,22 +10722,122 @@ def date_today():
     cdef cui_date r = cui_date_today()
     return _from_cui_date(r)
 
-def voice_resample(levels, out, columns):
+def tree_move(nodes, root, move, target, where):
+    """Moves nodes, each with its subtree, before, into (after the last child) or
+after target, keeping their order, and relinks the nodes. Returns the new
+first top level node. A target that is one of the nodes or inside one,
+or a node listed twice, moves nothing. Flags stay as they are: open the target yourself if you
+want the moved nodes in view."""
+    cdef list keep = []
+    cdef _Mem c_nodes
+    cdef int c_node_count
+    cdef int c_root
+    cdef _ScalarArray c_move
+    cdef int c_move_count
+    cdef int c_target
+    cdef int c_where
+    c_nodes = _arr_cui_tree_node(nodes, keep)
+    c_root = <int>root
+    c_move = _ScalarArray(move, "i")
+    keep.append(c_move)
+    c_target = <int>target
+    c_where = <int>where
+    c_node_count = <int>c_nodes.n
+    c_move_count = <int>c_move.n
+    cdef int r = cui_tree_move(<cui_tree_node *>c_nodes.ptr, c_node_count, c_root, <const int *>c_move.ptr, c_move_count, c_target, c_where)
+    return (r, _list_cui_tree_node(c_nodes))
+
+def fs_list(str path not None, cap, hidden):
+    cdef list keep = []
+    cdef const char * c_path
+    cdef _Mem c_out
+    cdef int c_cap
+    cdef _Mem c_names
+    cdef cbool c_hidden
+    c_path = _cstr(keep, path)
+    c_cap = <int>cap
+    c_hidden = <cbool>bool(hidden)
+    if c_cap < 0: raise ValueError("cap must not be negative")
+    c_out = _Mem(c_cap, sizeof(cui_file_entry))
+    c_names = _Mem((<long long>c_cap) * 1024, 1)
+    cdef int r = cui_fs_list(NULL, c_path, <cui_file_entry *>c_out.ptr, c_cap, <char *>c_names.ptr, <size_t>c_names.n, c_hidden)
+    return (r, _list_cui_file_entry(c_out)[:_clamp_count(r, c_out.n)])
+
+def markdown_apply_task(str text not None, result):
+    """Writes a reported task toggle into text ('x' or ' ' between the brackets).
+Returns false when nothing was toggled or text no longer has a box there."""
+    cdef list keep = []
+    cdef TextBuffer c_text
+    cdef _Mem c_result
+    c_text = TextBuffer(_cstr_len(keep, text) + 1, text)
+    c_result = _arr_cui_markdown_result((result,), keep)
+    cdef cbool r = cui_markdown_apply_task(c_text.data, <cui_markdown_result *>c_result.ptr)
+    return (r, c_text.value)
+
+def diff_compute(str old_text not None, str new_text not None, flags, cap):
+    cdef list keep = []
+    cdef const char * c_old_text
+    cdef size_t c_old_len
+    cdef const char * c_new_text
+    cdef size_t c_new_len
+    cdef unsigned int c_flags
+    cdef _Mem c_hunks
+    cdef int c_cap
+    cdef cui_diff_stats c_stats
+    c_old_text = _cstr(keep, old_text)
+    c_old_len = <size_t>_cstr_len(keep, old_text)
+    c_new_text = _cstr(keep, new_text)
+    c_new_len = <size_t>_cstr_len(keep, new_text)
+    c_flags = <unsigned int>flags
+    c_cap = <int>cap
+    memset(&c_stats, 0, sizeof(c_stats))
+    if c_cap < 0: raise ValueError("cap must not be negative")
+    c_hunks = _Mem(c_cap, sizeof(cui_diff_hunk))
+    cdef int r = cui_diff_compute(c_old_text, c_old_len, c_new_text, c_new_len, c_flags, <cui_diff_hunk *>c_hunks.ptr, c_cap, &c_stats)
+    return (r, _list_cui_diff_hunk(c_hunks)[:_clamp_count(r, c_hunks.n)], _from_cui_diff_stats(c_stats))
+
+def diff_words(str old_line not None, str new_line not None, cap):
+    cdef list keep = []
+    cdef const char * c_old_line
+    cdef int c_old_len
+    cdef const char * c_new_line
+    cdef int c_new_len
+    cdef _Mem c_old_ranges
+    cdef int c_old_count
+    cdef _Mem c_new_ranges
+    cdef int c_new_count
+    cdef int c_cap
+    c_old_line = _cstr(keep, old_line)
+    c_old_len = <int>_cstr_len(keep, old_line)
+    c_new_line = _cstr(keep, new_line)
+    c_new_len = <int>_cstr_len(keep, new_line)
+    c_old_count = 0
+    c_new_count = 0
+    c_cap = <int>cap
+    if c_cap < 0: raise ValueError("cap must not be negative")
+    c_old_ranges = _Mem(c_cap, sizeof(cui_diff_range))
+    if c_cap < 0: raise ValueError("cap must not be negative")
+    c_new_ranges = _Mem(c_cap, sizeof(cui_diff_range))
+    cdef cbool r = cui_diff_words(c_old_line, c_old_len, c_new_line, c_new_len, <cui_diff_range *>c_old_ranges.ptr, &c_old_count, <cui_diff_range *>c_new_ranges.ptr, &c_new_count, c_cap)
+    return (r, _list_cui_diff_range(c_old_ranges)[:_clamp_count((<long long>c_old_count), c_old_ranges.n)], _list_cui_diff_range(c_new_ranges)[:_clamp_count((<long long>c_new_count), c_new_ranges.n)])
+
+def voice_resample(levels, out):
     """Resamples a clip to `columns` levels the way the clip strip does (the loudest
 level of each stretch; a stretch with no audio stays CUI_VOICE_SILENT), for
 keeping a short waveform with a message. Returns the number written."""
     cdef list keep = []
     cdef _FloatArray c_levels
     cdef int c_count
-    cdef float c_out
+    cdef _ScalarArray c_out
     cdef int c_columns
     c_levels = _FloatArray(levels)
     keep.append(c_levels)
-    c_out = <float>out
-    c_columns = <int>columns
+    c_out = _ScalarArray(out, "f")
+    keep.append(c_out)
     c_count = <int>c_levels.n
-    cdef int r = cui_voice_resample(c_levels.ptr, c_count, &c_out, c_columns)
-    return (r, c_out)
+    c_columns = <int>c_out.n
+    cdef int r = cui_voice_resample(c_levels.ptr, c_count, <float *>c_out.ptr, c_columns)
+    return (r, c_out.tolist())
 
 def date_to_days(d):
     cdef list keep = []
@@ -9644,6 +10918,40 @@ def query_op_name(type, op):
     cdef const char * r = cui_query_op_name(c_type, c_op)
     return _str_or_none(r)
 
+def query_text(fields, nodes, TextBuffer out not None):
+    cdef list keep = []
+    cdef _Mem c_fields
+    cdef int c_field_count
+    cdef _Mem c_nodes
+    cdef int c_count
+    cdef TextBuffer b_out
+    c_fields = _arr_cui_query_field(fields, keep)
+    c_nodes = _arr_cui_query_node(nodes, keep)
+    b_out = out
+    keep.append(out)
+    c_field_count = <int>c_fields.n
+    c_count = <int>c_nodes.n
+    cdef size_t r = cui_query_text(<cui_query_field *>c_fields.ptr, c_field_count, <cui_query_node *>c_nodes.ptr, c_count, b_out.data, b_out.cap)
+    return r
+
+def query_match(fields, nodes, values):
+    """values[i] is the record's value for field i, as text ("1", "true", "open")."""
+    cdef list keep = []
+    cdef _Mem c_fields
+    cdef int c_field_count
+    cdef _Mem c_nodes
+    cdef int c_count
+    cdef _StrArray c_values
+    c_fields = _arr_cui_query_field(fields, keep)
+    c_nodes = _arr_cui_query_node(nodes, keep)
+    c_values = _StrArray(values)
+    keep.append(c_values)
+    c_field_count = <int>c_fields.n
+    c_count = <int>c_nodes.n
+    if c_values.n != (<long long>c_field_count): raise ValueError(f"values needs {(<long long>c_field_count)} items, got {c_values.n}")
+    cdef cbool r = cui_query_match(<cui_query_field *>c_fields.ptr, c_field_count, <cui_query_node *>c_nodes.ptr, c_count, c_values.ptr)
+    return r
+
 def cron_next(str cron not None, after, utc_offset):
     """The first time after `after` (Unix seconds) the expression matches, in the
 time zone that is utc_offset minutes east of UTC. Supports *, lists,
@@ -9670,6 +10978,25 @@ def trace_sort(spans):
     cui_trace_sort(<cui_trace_span *>c_spans.ptr, c_count)
     return _list_cui_trace_span(c_spans)
 
+def regex_search(str pattern not None, flags, str text not None, from_):
+    cdef list keep = []
+    cdef const char * c_pattern
+    cdef int c_flags
+    cdef const char * c_text
+    cdef int c_len
+    cdef int c_from
+    cdef cui_regex_match c_m
+    cdef const char * c_error
+    c_pattern = _cstr(keep, pattern)
+    c_flags = <int>flags
+    c_text = _cstr(keep, text)
+    c_len = <int>_cstr_len(keep, text)
+    c_from = <int>from_
+    memset(&c_m, 0, sizeof(c_m))
+    c_error = NULL
+    cdef int r = cui_regex_search(c_pattern, c_flags, c_text, c_len, c_from, &c_m, &c_error)
+    return (r, _from_cui_regex_match(c_m), _str_or_none(c_error))
+
 def http_reason(status):
     cdef list keep = []
     cdef int c_status
@@ -9683,4 +11010,28 @@ def http_method_name(method):
     c_method = <int>method
     cdef const char * r = cui_http_method_name(c_method)
     return _str_or_none(r)
+
+def url_params(str url not None, cap):
+    cdef list keep = []
+    cdef const char * c_url
+    cdef _Mem c_pairs
+    cdef int c_cap
+    c_url = _cstr(keep, url)
+    c_cap = <int>cap
+    if c_cap < 0: raise ValueError("cap must not be negative")
+    c_pairs = _Mem(c_cap, sizeof(cui_kv_pair))
+    cdef int r = cui_url_params(c_url, <cui_kv_pair *>c_pairs.ptr, c_cap)
+    return (r, _list_cui_kv_pair(c_pairs)[:_clamp_count(r, c_pairs.n)])
+
+def url_set_params(TextBuffer url not None, pairs):
+    cdef list keep = []
+    cdef TextBuffer b_url
+    cdef _Mem c_pairs
+    cdef int c_count
+    b_url = url
+    keep.append(url)
+    c_pairs = _arr_cui_kv_pair(pairs, keep)
+    c_count = <int>c_pairs.n
+    cdef cbool r = cui_url_set_params(b_url.data, b_url.cap, <cui_kv_pair *>c_pairs.ptr, c_count)
+    return r
 

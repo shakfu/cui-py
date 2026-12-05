@@ -2849,6 +2849,7 @@ cdef extern from "cui/cui.h" nogil:
         int groups
         int group_start[10]
         int group_end[10]
+        char group_name[10][24]
     int cui_regex_search(const char * pattern, int flags, const char * text, int len, int from_, cui_regex_match * m, const char * * error)
     ctypedef struct cui_regex_tester_opts:
         int _

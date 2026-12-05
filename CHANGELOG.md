@@ -6,7 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0]
+
 ### Added
+
+- Every function in CUI 1.5 is now wrapped or excluded on purpose; 34 were not. The generator wraps 26, among them `diff_compute`, `regex_search`, `fs_list`, `timeline_editor`, `query_builder` and `feature_flags`. `Context.theme_get` / `theme_update` and `set_strings` / `get_strings` are hand-written: CUI edits the theme in place and keeps the strings table across frames, which the frame-scoped storage of generated code cannot hold. The 5 `cui_gpu_*` functions are excluded, as the OpenGL ones are: `Context` owns its renderer.
+
+  Most of them needed a fact the header states only in prose, such as which parameter sizes an array or that a pointer is only written. New tables in `tools/gen_bindings.py` record these (`OUT_ARRAYS`, `BORROWED`, `MUT_FIELDS`, `FIELD_ARRAYS`, and others), so the tables now hold more of the binding's assumptions; `docs/dev/cui-api-json-gaps.md` discusses moving them upstream.
 
 - `examples/notepad.py`: a text editor with a File / Edit / View / Help menu bar, shortcuts for the same actions, native open and save dialogs, and a status bar.
 
@@ -24,6 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - A `CUI_PY_PTY` build of a tagged commit aborted in libghostty-vt's `zig build`. Given no version, ghostty reads `git tag --points-at HEAD`; from under `build/` that finds cui-py's tag, such as `0.2.0`, and panics because it is not `vX.Y.Z`. The build now passes `-Dversion-string=1.0.0`.
 - Pushing a release tag did not start the release workflow: it matched `v*`, but cui-py's tags are bare (`0.2.0`). The workflow and `make release` now use bare tags, matching the existing ones.
+- `Context.month_calendar` with `month=None` raised `ValueError: day 0 must be in range`. CUI fills in only the year and month of a missing month, leaving day 0, which `datetime.date` rejects. A date with day 0 now reads as the 1st; `None` would have dropped the month, and passed back it would reset the calendar to today.
+- `cui.voice_resample` wrote `columns` floats into a single stack `float`. The generator took `float *out` for one inout value, because `columns` is not a name it recognizes as a count. `out` is now a sequence whose length sets `columns`, and the call returns `(written, levels)`: `voice_resample(levels, [0.0] * 40)`. The `columns` argument is gone.
 
 ## [0.2.0]
 

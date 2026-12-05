@@ -33,10 +33,19 @@ VALUES: dict[str, Any] = {
     "CornersLike": 2,
     "DateLike": datetime.date(2026, 1, 1),
     "TextBuffer": None,  # a fresh one per call
+    "bytes": b"\x00\x01\x02\x03",
     "Sequence[str]": ["a", "b"],
     "Sequence[float]": [1.0, 2.0],
     "Sequence[int]": [0, 1],
     "Sequence[bool]": [False, True],
+}
+
+# Arguments whose length rules the generic values break: (method, arg) -> value.
+OVERRIDES: dict[tuple[str, str], Any] = {
+    ("heatmap", "rows"): 1,
+    ("heatmap", "cols"): N,
+    ("dot_chart", "series"): [{"values": [1.0] * N}] * N,
+    ("dot_chart", "count"): N,
 }
 
 
@@ -87,7 +96,11 @@ def main() -> int:
     calls = 0
     for name, anns, ret in methods():
         args = [
-            8 if arg in ("capacity", "cap") else value(a, f"{name}.{i}")
+            OVERRIDES[(name, arg)]
+            if (name, arg) in OVERRIDES
+            else 8
+            if arg in ("capacity", "cap")
+            else value(a, f"{name}.{i}")
             for i, (arg, a) in enumerate(anns)
         ]
         fn = getattr(ctx, name)

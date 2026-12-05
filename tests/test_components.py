@@ -195,3 +195,13 @@ def test_toast(ctx: cui.Context) -> None:
     run(ctx, lambda ui: out.append(ui.toast("Saved", description="All good")))
     assert isinstance(out[0], int)
     run(ctx, lambda ui: None, 3)  # CUI copied the title; our bytes are gone
+
+
+def test_month_calendar_without_a_month_shows_today(ctx: cui.Context) -> None:
+    # CUI fills in the year and month only; day 0 reads as the 1st
+    today = datetime.date(2026, 3, 15)
+    out = []
+    run(ctx, lambda ui: out.append(ui.month_calendar("m", None, [], today=today)))
+    assert out[0][1] == datetime.date(2026, 3, 1)
+    run(ctx, lambda ui: out.append(ui.month_calendar("m", out[0][1], [], today=today)))
+    assert out[1][1] == datetime.date(2026, 3, 1)

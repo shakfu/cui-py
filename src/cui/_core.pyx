@@ -161,7 +161,8 @@ cdef cui_date _to_cui_date(object o) except *:
 cdef object _from_cui_date(cui_date d):
     if d.year == 0:
         return None
-    return _datetime.date(d.year, d.month, d.day)
+    # day 0: a month without a day, as cui_month_calendar fills it in
+    return _datetime.date(d.year, d.month, d.day or 1)
 
 
 def _record(name, fields):
@@ -443,6 +444,17 @@ cdef void *_ref_bind(Ref r, list keep, object ctx, str tag, size_t size,
     r._set = put
     r._frame = frame
     return cell
+
+
+cdef int _fill_chars(char *dst, size_t cap, object s) except -1:
+    """Copies `s` into the fixed `char[cap]` field `dst`, NUL-terminated."""
+    cdef bytes b = _encode(s)
+    cdef size_t n = len(b)
+    if n >= cap:
+        raise ValueError(f"{n} bytes do not fit in a field of {cap - 1}")
+    memcpy(dst, <const char *>b, n)
+    memset(dst + n, 0, cap - n)
+    return 0
 
 
 cdef char _ascii_char(object s) except? 0:
@@ -1026,6 +1038,8 @@ cdef class Context(_GenContext):
     cdef bint _owned
     cdef bint _have_draw
     cdef bytes _clipboard
+    cdef _Mem _strings      # the cui_strings table CUI holds, or None
+    cdef list _strings_keep  # its strings
 
     def __init__(self, float width=800, float height=600, float scale=1.0, *, int theme=0,
                  int accent=0, bint reduced_motion=False, bint default_fonts=True):
@@ -1229,6 +1243,44 @@ cdef class Context(_GenContext):
             if hooked:
                 cui_set_input_hook(self.ui, _input_hook_trampoline, <void *>self)
         self._raise_input_error()
+
+    def theme_get(self):
+        """The active theme, as a copy. Change it with `theme_update`."""
+        self._need_alive()
+        return _from_cui_theme(cui_theme_get(self.ui)[0])
+
+    def theme_update(self, theme not None):
+        """Writes the fields of `theme` that are not None into the active theme.
+
+        `theme` is a `Theme`, a tuple or a dict of fields. Changes apply next frame.
+        """
+        self._need_alive()
+        cdef cui_theme t = cui_theme_get(self.ui)[0]
+        _fill_cui_theme(&t, theme, [])
+        cui_theme_get(self.ui)[0] = t
+
+    def set_strings(self, strings):
+        """Text the components show, for another language; None restores English.
+
+        `strings` is a `Strings`, a tuple or a dict of fields. A field left None
+        falls back to English. The context keeps a copy until the next call.
+        """
+        self._need_alive()
+        cdef list keep = []
+        cdef _Mem m = None
+        if strings is not None:
+            m = _Mem(1, sizeof(cui_strings))
+            _fill_cui_strings(<cui_strings *>m.ptr, strings, keep)
+        cui_set_strings(self.ui, <cui_strings *>m.ptr if m is not None else NULL)
+        # this frame's components may still read the old table until it is painted
+        self._keep.append((self._strings, self._strings_keep))
+        self._strings, self._strings_keep = m, keep
+
+    def get_strings(self):
+        """The table `set_strings` set, as a copy, or None."""
+        self._need_alive()
+        cdef const cui_strings *s = cui_get_strings(self.ui)
+        return None if s == NULL else _from_cui_strings(s[0])
 
     def image_create(self, int width, int height, rgba not None):
         """A texture from RGBA pixels: any C-contiguous buffer of `width * height * 4` bytes."""

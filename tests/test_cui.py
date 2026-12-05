@@ -75,6 +75,15 @@ def test_pure_functions() -> None:
     assert cui.key_name(cui.KEY_ENTER)
 
 
+def test_voice_resample_fills_every_column() -> None:
+    # `out` has `columns` entries; it was once wrapped as a single float.
+    levels = [0.25, 1.0, 0.5, 0.75]
+    assert cui.voice_resample(levels, [0.0] * 2) == (2, [1.0, 0.75])
+    assert cui.voice_resample(levels[:2], [0.0] * 4) == (4, [0.25, 0.25, 1.0, 1.0])
+    assert cui.voice_resample([], [0.0] * 3) == (3, [-1.0] * 3)  # CUI_VOICE_SILENT
+    assert cui.voice_resample(levels, []) == (0, [])
+
+
 def test_app_placement_is_checked_before_the_window_opens() -> None:
     with pytest.raises(ValueError, match="window state"):
         cui.App(hidden=True, placement=cui.WindowPlacement(0, 0, 100, 100, 7, True))

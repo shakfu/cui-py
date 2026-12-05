@@ -64,6 +64,8 @@ OUT_ONLY = {
     ("cui_image_load", "w"),
     ("cui_image_load", "h"),
     ("cui_cron_next", "next"),
+    ("cui_diff_compute", "stats"),
+    ("cui_regex_search", "m"),
 }
 
 # Scalar pointers that are arrays: (function, param) -> name of the length param.
@@ -73,7 +75,64 @@ INOUT_ARRAYS = {
     ("cui_reorder_begin", "order"): "count",
     ("cui_prop_vec_ex", "value"): "components",
     ("cui_filter_bar", "selected"): "count",  # selected[i] is the mask of fields[i]
+    ("cui_voice_resample", "out"): "columns",  # written only; COUNT_RE misses `columns`
+    ("cui_palette_strip_ex", "colors"): "count",
+    ("cui_palette_strip_ex", "locked"): "count",
 }
+
+# Const arrays whose length is an expression over other parameters, which stay arguments.
+PARAM_ARRAYS = {
+    ("cui_heatmap_ex", "values"): "rows * cols",
+    ("cui_query_match", "values"): "field_count",  # one value per field
+}
+
+# Float array fields sized by a parameter of the function the struct is passed to:
+# (struct, field) -> (param, NULL allowed).
+FIELD_ARRAYS = {
+    ("cui_dot_series", "values"): ("count", False),
+    ("cui_histogram_series", "counts"): ("buckets", True),  # NULL counts as zeros
+}
+
+# `char *` buffers without a capacity parameter: (function, param) -> the bytes they need.
+BUF_MIN = {("cui_otp_input", "code"): "length + 1"}
+
+# `char *` edited in place without changing its length: a str in, the new str out.
+STR_INOUT = {("cui_markdown_apply_task", "text")}
+
+# Array fields a component edits in place: (struct, field) -> (count field, capacity
+# field or None). The capacity is at least the items given; read back, the count says
+# how many are left.
+MUT_FIELDS = {
+    ("cui_timeline_track", "keys"): ("key_count", "key_capacity"),
+    ("cui_timeline_track", "clips"): ("clip_count", None),
+}
+# `bool *` fields parallel to a MUT_FIELDS array, sized by its capacity.
+PARALLEL_FIELDS = {("cui_timeline_track", "key_selected"): "keys"}
+
+# Output arrays the caller sizes: (function, param) -> (capacity param, items written).
+# The count is an expression over `r` (the result) and parameters; it is clamped to
+# [0, capacity]. The capacity stays an argument.
+OUT_ARRAYS = {
+    ("cui_diff_compute", "hunks"): ("cap", "r"),
+    ("cui_diff_view_rows", "rows"): ("cap", "r - first"),
+    ("cui_diff_words", "old_ranges"): ("cap", "old_count"),
+    ("cui_diff_words", "new_ranges"): ("cap", "new_count"),
+    ("cui_url_params", "pairs"): ("cap", "r"),
+    ("cui_fs_list", "out"): ("cap", "r"),
+}
+
+# `const T **` set to memory CUI owns, copied out at once: (function, param) -> length.
+BORROWED = {
+    ("cui_signature_points", "points"): "r",
+    ("cui_signature_points", "stroke_ends"): "stroke_count",
+}
+
+# Parameters passed as NULL: CUI ignores them.
+NULL_PARAMS = {("cui_fs_list", "user")}
+
+# `char *` scratch space followed by its size_t capacity: (function, param) -> bytes.
+# 1024 per entry holds any file name (NAME_MAX 255 bytes; 255 UTF-16 units on Windows).
+SCRATCH = {("cui_fs_list", "names"): "cap * 1024"}
 
 # Option fields that point at one value the component reads and writes: a `cui.Ref`.
 # Listed by hand: a pointer to an array taken for one value would be written past.
@@ -219,7 +278,15 @@ MANUAL = {
     "cui_terminal_init",
     "cui_terminal_write",
     "cui_terminal_clear",
+    # CUI keeps the table across frames; Context owns it
+    "cui_set_strings",
+    "cui_get_strings",
+    # a pointer into the context, edited in place
+    "cui_theme_get",
 }
+
+# Struct converters the hand-written wrappers in _core.pyx use.
+CONVERTERS = {"cui_strings", "cui_theme"}
 
 # Not exposed: function -> reason.
 EXCLUDED = {
@@ -239,6 +306,11 @@ EXCLUDED = {
     "cui_spinner": "`spinner` wraps `cui_spinner_ex`, which takes the same size",
     "cui_frame_alloc": "for C paint data; a Python paint callback keeps its own objects",
     "cui_frame_strdup": "for C paint data; a Python paint callback keeps its own objects",
+    "cui_gpu_create": "Context owns its renderer; the GPU renderer needs a native window",
+    "cui_gpu_destroy": "Context owns its renderer; the GPU renderer needs a native window",
+    "cui_gpu_iface": "Context owns its renderer; the GPU renderer needs a native window",
+    "cui_gpu_render": "Context owns its renderer; the GPU renderer needs a native window",
+    "cui_gpu_render_capture": "Context owns its renderer; the GPU renderer needs a native window",
 }
 
 # Context methods that need no open frame.
@@ -459,7 +531,10 @@ def field_decl(fc: ci.Cursor) -> str:
     pn = pyname(n) if keyword.iskeyword(n) else n
     suffix = f' "{cname}"' if pn != cname else ""
     if t.kind == TK.CONSTANTARRAY:
-        return f"{cy(t.element_type)} {pn}{suffix}[{t.element_count}]"
+        dims, e = "", t
+        while e.kind == TK.CONSTANTARRAY:
+            dims, e = dims + f"[{e.element_count}]", e.element_type
+        return f"{cy(e)} {pn}{suffix}{dims}"
     if is_fnptr(t):
         return fnptr_decl(pn, t) + suffix
     return f"{cy(t)} {pn}{suffix}"
@@ -686,14 +761,39 @@ class Types:
             ]
             arr = None
             if t.kind == TK.CONSTANTARRAY:
-                if (
-                    t.element_type.get_canonical().kind in (TK.CHAR_S, TK.CHAR_U)
+                e = t.element_type
+                if e.get_canonical().kind in (TK.CHAR_S, TK.CHAR_U):
+                    out.append(F(n, "chararray", t))
+                elif is_scalar(e):
+                    out.append(F(n, "fixarr", t))
+                elif is_char_ptr(e, True):
+                    out.append(F(n, "fixstr", t))
+                elif self.is_value(record_name(e)):
+                    out.append(F(n, "fixval", t, elem=record_name(e)))
+                elif (
+                    e.kind == TK.CONSTANTARRAY
+                    and e.element_type.get_canonical().kind in (TK.CHAR_S, TK.CHAR_U)
                     and not strict
                 ):
-                    out.append(F(n, "chararray", t))
-                    continue
-                if strict:
+                    out.append(F(n, "fixchars", t))
+                elif strict:
                     return None
+                continue
+            if (name, n) in MUT_FIELDS:
+                elem = record_name(t.get_pointee())
+                if not (self.is_record(elem) if strict else self.is_result(elem)):
+                    if strict:
+                        return None
+                    continue
+                out.append(F(n, "mutarr", t, count=MUT_FIELDS[(name, n)][0], elem=elem))
+                continue
+            if (name, n) in PARALLEL_FIELDS:
+                out.append(F(n, "parallel", t, elem=PARALLEL_FIELDS[(name, n)]))
+                continue
+            if (name, n) in FIELD_ARRAYS:
+                # a float array sized by a parameter of the function it is passed to;
+                # write-only, since a struct read back does not know that length
+                out.append(F(n, "extarr", t))
                 continue
             if is_scalar(t):
                 out.append(F(n, "scalar", t))
@@ -712,7 +812,11 @@ class Types:
             elif (
                 t.kind == TK.POINTER
                 and t.get_pointee().is_const_qualified()
-                and self.is_value(record_name(t.get_pointee()))
+                and (
+                    self.is_value(record_name(t.get_pointee()))
+                    or (strict and self.is_record(record_name(t.get_pointee())))
+                    or (not strict and self.is_result(record_name(t.get_pointee())))
+                )
             ):
                 arr = "valarr"
             else:
@@ -768,9 +872,30 @@ class Types:
             for f in self.fields(name, True) or []:
                 if f.kind == "value":
                     self.fill(record_name(f.t))
-                elif f.kind == "valarr":
+                elif f.kind in ("valarr", "mutarr"):
                     self.fill(f.elem)
+                elif f.kind == "fixval":
+                    self.to(f.elem)
         return f"_fill_{name}"
+
+    def list_of(self, name: str) -> str:
+        """The helper reading `_Mem` of struct `name` back as a list."""
+        self.arr(name, True)
+        return f"_list_{name}"
+
+    def has_ext(self, name: str) -> bool:
+        return any(f.kind == "extarr" for f in self.fields(name, True) or [])
+
+    def ext_param(self, name: str) -> str | None:
+        """The function parameter that sizes the `extarr` fields of struct `name`."""
+        ps = {
+            FIELD_ARRAYS[(name, f.name)][0]
+            for f in self.fields(name, True) or []
+            if f.kind == "extarr"
+        }
+        if len(ps) > 1:
+            raise Unsupported(f"{name} has arrays sized by different parameters")
+        return ps.pop() if ps else None
 
     def to(self, name: str) -> str:
         self.fill(name)
@@ -782,7 +907,7 @@ class Types:
             for f in self.fields(name, False) or []:
                 if f.kind == "value":
                     self.frm(record_name(f.t))
-                elif f.kind == "valarr":
+                elif f.kind in ("valarr", "fixval", "mutarr"):
                     self.frm(f.elem)
         return f"_from_{name}"
 
@@ -863,6 +988,8 @@ class P:
         default_factory=list
     )  # (cfield, pyname, kind, extra)
     of: str | None = None  # strlen params: the string they measure
+    need: str | None = None  # a length expression over the other params, checked
+    ext: str | None = None  # record arrays: the param sizing their elements' arrays
 
     @property
     def v(self) -> str:
@@ -993,6 +1120,12 @@ class Planner:
             plans[j].arrays.append(n)
             return cnt
 
+        # `int *` params that only report how many items an output array got
+        out_counts = {
+            spec
+            for (f, _), (_, spec) in OUT_ARRAYS.items()
+            if f == fname and spec in names
+        } | {spec for (f, _), spec in BORROWED.items() if f == fname and spec in names}
         for i, a in enumerate(args):
             t, n = a.type, a.spelling
             if not n:
@@ -1020,6 +1153,57 @@ class Planner:
                 ):
                     plans[i + 1] = P("strlen", names[i + 1], cy(args[i + 1].type), of=n)
                 continue
+            if (fname, n) in NULL_PARAMS:
+                plans[i] = P("null", n)
+                continue
+            if (fname, n) in SCRATCH:
+                if not (i + 1 < len(args) and "cap" in names[i + 1]):
+                    raise Unsupported(f"scratch {n} without a capacity after it")
+                plans[i] = P("scratch", n, need=SCRATCH[(fname, n)])
+                plans[i + 1] = P("scratchcap", names[i + 1], of=n)
+                continue
+            if (fname, n) in OUT_ARRAYS:
+                cap, cnt = OUT_ARRAYS[(fname, n)]
+                if not self.ty.is_record(rec_p) or cap not in names:
+                    raise Unsupported(f"output array {n}")
+                plans[i] = P("outarr", n, rec=rec_p, count=cap, need=cnt, t=pointee)
+                continue
+            if (fname, n) in BORROWED:
+                elem = (
+                    pointee.get_pointee()
+                    if pointee and pointee.kind == TK.POINTER
+                    else None
+                )
+                if elem is None or not (
+                    is_scalar(elem) or self.ty.is_result(record_name(elem))
+                ):
+                    raise Unsupported(f"borrowed {n}")
+                plans[i] = P(
+                    "borrowed",
+                    n,
+                    cy(pointee),
+                    t=elem,
+                    rec=record_name(elem),
+                    need=BORROWED[(fname, n)],
+                )
+                continue
+            if n in out_counts and pointee and is_scalar(pointee):
+                plans[i] = P("outcount", n, cy(pointee), t=pointee)
+                continue
+            if (
+                pointee
+                and not pointee.is_const_qualified()
+                and pointee.kind == TK.POINTER
+                and is_char_ptr(pointee, True)
+            ):
+                plans[i] = P("outstr", n)  # const char **: a string CUI owns
+                continue
+            if (fname, n) in STR_INOUT:
+                plans[i] = P("strinout", n)
+                continue
+            if (fname, n) in BUF_MIN:
+                plans[i] = P("buf", n, need=BUF_MIN[(fname, n)])
+                continue
             if is_char_ptr(t, False):
                 if (
                     i + 1 < len(args)
@@ -1035,6 +1219,10 @@ class Planner:
                 plans[i] = P("owned", n, rec=OWNED[rec_p])
                 continue
             if pointee and (fname, n) in INOUT_ARRAYS:
+                if self.ty.is_record(rec_p) and not pointee.is_const_qualified():
+                    cnt = take_count(i, n, INOUT_ARRAYS[(fname, n)])
+                    plans[i] = P("recarray_inout", n, rec=rec_p, count=cnt, t=pointee)
+                    continue
                 if not is_scalar(pointee):
                     raise Unsupported(f"array {n}")
                 cnt = take_count(i, n, INOUT_ARRAYS[(fname, n)])
@@ -1051,10 +1239,43 @@ class Planner:
                 nxt = args[i + 1] if i + 1 < len(args) else None
                 elem_ok = is_scalar(pointee) or self.ty.is_record(rec_p)
                 if is_strlist(t):
-                    plans[i] = P("strlist", n, count=take_count(i, n))
+                    if (fname, n) in PARAM_ARRAYS:
+                        plans[i] = P("strlist", n, need=PARAM_ARRAYS[(fname, n)])
+                    else:
+                        plans[i] = P("strlist", n, count=take_count(i, n))
                     continue
                 if const and pointee.get_canonical().kind == TK.FLOAT:
-                    plans[i] = P("floatlist", n, count=take_count(i, n))
+                    if (fname, n) in PARAM_ARRAYS:
+                        plans[i] = P("floatlist", n, need=PARAM_ARRAYS[(fname, n)])
+                    else:
+                        plans[i] = P("floatlist", n, count=take_count(i, n))
+                    continue
+                # const uint8_t *data, size_t size: bytes
+                if (
+                    const
+                    and pointee.get_canonical().kind == TK.UCHAR
+                    and nxt is not None
+                    and nxt.spelling in ("size", "len", "length")
+                    and is_scalar(nxt.type)
+                ):
+                    plans[i] = P("bytes", n)
+                    plans[i + 1] = P("bytelen", nxt.spelling, cy(nxt.type), of=n)
+                    continue
+                # const int *a, int a_count: a read-only list, its count right after it
+                if (
+                    const
+                    and pointee.get_canonical().kind in ARRAY_CODES
+                    and nxt is not None
+                    and COUNT_RE.match(nxt.spelling)
+                    and is_scalar(nxt.type)
+                ):
+                    plans[i] = P(
+                        "scalarlist",
+                        n,
+                        elem=cy(pointee),
+                        count=take_count(i, n, nxt.spelling),
+                        t=pointee,
+                    )
                     continue
                 # T *items, int *count, int capacity: an array the component may grow
                 if (
@@ -1084,9 +1305,10 @@ class Planner:
                         "scalar", names[i + 2], cy(args[i + 2].type), t=args[i + 2].type
                     )
                     continue
-                # Output arrays sized by the caller (`cap`) need a buffer API, not a list.
+                # Output arrays sized by the caller (`cap`) need an OUT_ARRAYS entry.
                 if (
                     not const
+                    and (fname, n) not in OUT_ONLY
                     and not is_scalar(pointee)
                     and any(
                         nm in ("cap", "capacity") and is_scalar(a.type)
@@ -1119,6 +1341,14 @@ class Planner:
                         t=pointee,
                     )
                     continue
+                if (
+                    not const
+                    and (fname, n) in OUT_ONLY
+                    and not self.ty.is_value(rec_p)
+                    and self.ty.is_result(rec_p)
+                ):
+                    plans[i] = P("out_value", n, rec_p, rec=rec_p, t=pointee)
+                    continue
                 if not const and self.ty.is_value(rec_p):
                     out = (fname, n) in OUT_ONLY or fname.endswith("_end")
                     plans[i] = P(
@@ -1143,6 +1373,11 @@ class Planner:
                 plans[i] = P("value", n, r, rec=r, t=t)
                 continue
             raise Unsupported(f"parameter {cy(t)} {n}")
+        for p in plans:
+            if p is not None and p.kind in ("recarray", "record") and p.rec:
+                p.ext = self.ty.ext_param(p.rec)
+                if p.ext and (p.ext not in names or p.kind == "record"):
+                    raise Unsupported(f"{p.rec} needs a parameter {p.ext}")
         return [p for p in plans if p is not None], skipped_opts
 
 
@@ -1155,6 +1390,12 @@ STORAGE = {
     "str": "const char *",
     "strlist": "_StrArray",
     "floatlist": "_FloatArray",
+    "scalarlist": "_ScalarArray",
+    "bytes": "bytes",
+    "strinout": "TextBuffer",
+    "outarr": "_Mem",
+    "scratch": "_Mem",
+    "outstr": "const char *",
     "growcount": "int",
     "inout_array": "_ScalarArray",
     "recarray": "_Mem",
@@ -1232,6 +1473,15 @@ class Gen:
             elif p.kind == "floatlist":
                 pos.append(pn)
                 spos.append(f"{pn}: Sequence[float]")
+            elif p.kind == "scalarlist":
+                pos.append(pn)
+                spos.append(f"{pn}: Sequence[{py_scalar(p.t)}]")
+            elif p.kind == "bytes":
+                pos.append(pn)
+                spos.append(f"{pn}: bytes")
+            elif p.kind == "strinout":
+                pos.append(f"str {pn} not None")
+                spos.append(f"{pn}: str")
             elif p.kind == "inout_array":
                 pos.append(pn)
                 spos.append(f"{pn}: Sequence[{py_scalar(p.t)}]")
@@ -1286,7 +1536,7 @@ class Gen:
         """(C type, storage name) for every parameter that needs storage."""
         out = []
         for p in plans:
-            if p.kind in ("ui", "cap"):
+            if p.kind in ("ui", "cap", "null", "scratchcap"):
                 continue
             if p.kind == "buf":
                 out.append(("TextBuffer", "b_" + p.name))
@@ -1313,8 +1563,10 @@ class Gen:
                 out.append(f"{v} = <{p.ctype}>_cstr_len({keep}, {pyname(p.of)})")
             elif p.kind in ("scalar", "inout"):
                 out.append(f"{v} = <{p.ctype}>{cast_in(p.t, pn)}")
-            elif p.kind == "out":
+            elif p.kind in ("out", "outcount"):
                 out.append(f"{v} = 0")
+            elif p.kind in ("outstr", "borrowed"):
+                out.append(f"{v} = NULL")
             elif p.kind in ("value", "inout_value"):
                 out.append(f"{v} = {self.ty.to(p.rec)}({pn})")
             elif p.kind == "out_value":
@@ -1331,12 +1583,21 @@ class Gen:
                 out += [f"{v} = _StrArray({pn})", f"{keep}.append({v})"]
             elif p.kind == "floatlist":
                 out += [f"{v} = _FloatArray({pn})", f"{keep}.append({v})"]
+            elif p.kind == "scalarlist":
+                out += [
+                    f'{v} = _ScalarArray({pn}, "{self.array_code(p.t)}")',
+                    f"{keep}.append({v})",
+                ]
+            elif p.kind == "bytes":
+                out += [f"{v} = bytes(memoryview({pn}))", f"{keep}.append({v})"]
+            elif p.kind == "strinout":
+                out.append(f"{v} = TextBuffer(_cstr_len({keep}, {pn}) + 1, {pn})")
             elif p.kind == "inout_array":
                 out += [
                     f'{v} = _ScalarArray({pn}, "{self.array_code(p.t)}")',
                     f"{keep}.append({v})",
                 ]
-            elif p.kind in ("recarray", "recarray_inout"):
+            elif p.kind in ("recarray", "recarray_inout") and not p.ext:
                 out.append(
                     f"{v} = {self.ty.arr(p.rec, p.kind == 'recarray_inout')}({pn}, {keep})"
                 )
@@ -1381,6 +1642,20 @@ class Gen:
                     else:
                         conv = f"<{cy(ft)}>{cast_in(ft, pf)}"
                     out.append(f"if {pf} is not None: {v}.{cfa} = {conv}")
+        params = {q.name: T + q.v for q in plans}
+        for p in plans:  # after the scalars they read
+            if p.kind == "outarr":
+                cap = T + "c_" + p.count
+                out += [
+                    f'if {cap} < 0: raise ValueError("{pyname(p.count)} must not be negative")',
+                    f"{T}{p.v} = _Mem({cap}, sizeof({p.rec}))",
+                ]
+            elif p.kind == "scratch":
+                out.append(f"{T}{p.v} = _Mem({self.len_expr(p.need, params)}, 1)")
+            if p.ext and p.kind == "recarray":
+                out.append(
+                    f"{T}{p.v} = {self.ty.arr(p.rec, False)}({p.py}, {keep}, {T}c_{p.ext})"
+                )
         for p in plans:  # counts last: they read the arrays
             if p.kind == "count":
                 arrs = [q for q in plans if q.name in p.arrays]
@@ -1391,10 +1666,39 @@ class Gen:
                         f"if {T}{q.v}.n != {first}.n: raise ValueError("
                         f'"{q.name} and {arrs[0].name} must have the same length")'
                     )
+        params = {q.name: T + q.v for q in plans}
+        for p in plans:
+            if p.kind == "bytelen":
+                out.append(f"{T}{p.v} = <{p.ctype}>len({T}c_{p.of})")
+            elif p.need and p.kind == "buf":
+                need = self.len_expr(p.need, params)
+                out.append(
+                    f"if {T}b_{p.name}.cap < {need}: raise ValueError("
+                    f'f"{p.py} needs a capacity of {{{need}}} bytes, got {{{T}b_{p.name}.cap}}")'
+                )
+            elif p.need and p.kind in ("floatlist", "strlist", "scalarlist"):
+                need = self.len_expr(p.need, params)
+                out.append(
+                    f"if {T}{p.v}.n != {need}: raise ValueError("
+                    f'f"{p.py} needs {{{need}}} items, got {{{T}{p.v}.n}}")'
+                )
         for p in plans:
             if p.kind == "opts":
                 out += self.opt_arrays(plans, p, T, keep)
         return out
+
+    @staticmethod
+    def len_expr(spec: str, params: dict[str, str]) -> str:
+        """`spec` with each parameter name replaced by its storage, in 64 bits."""
+        return re.sub(
+            r"[A-Za-z_]\w*",
+            lambda mm: (
+                f"(<long long>{params[mm.group(0)]})"
+                if mm.group(0) in params
+                else mm.group(0)
+            ),
+            spec,
+        )
 
     def ref_bind(self, ct: ci.Type, pf: str, n: str, keep: str) -> str:
         """An expression binding the Ref `pf` to a cell of `n` (-1: one) values of type `ct`."""
@@ -1420,15 +1724,7 @@ class Gen:
                 need: str | None = str(spec)
             elif spec.startswith("len:"):
                 # 64-bit, so `max - min + 1` cannot wrap
-                need = re.sub(
-                    r"[A-Za-z_]\w*",
-                    lambda mm: (
-                        f"(<long long>{params[mm.group(0)]})"
-                        if mm.group(0) in params
-                        else mm.group(0)
-                    ),
-                    spec[4:],
-                )
+                need = self.len_expr(spec[4:], params)
             else:
                 need = None
             body = []
@@ -1474,8 +1770,24 @@ class Gen:
             v = T + p.v
             if p.kind == "ui":
                 out.append("self.ctx.ui" if T else "self.ui")
-            elif p.kind in ("str", "strlen", "scalar", "value", "count"):
+            elif p.kind in ("str", "strlen", "scalar", "value", "count", "bytelen"):
                 out.append(v)
+            elif p.kind == "bytes":
+                out.append(f"<const uint8_t *><const char *>{v}")
+            elif p.kind == "null":
+                out.append("NULL")
+            elif p.kind in ("outcount", "outstr", "borrowed"):
+                out.append(f"&{v}")
+            elif p.kind == "outarr":
+                out.append(f"<{p.rec} *>{v}.ptr")
+            elif p.kind == "scratch":
+                out.append(f"<char *>{v}.ptr")
+            elif p.kind == "scratchcap":
+                out.append(f"<size_t>{T}c_{p.of}.n")
+            elif p.kind == "strinout":
+                out.append(f"{v}.data")
+            elif p.kind == "scalarlist":
+                out.append(f"<{p.elem} *>{v}.ptr")
             elif p.kind in (
                 "inout",
                 "out",
@@ -1505,6 +1817,7 @@ class Gen:
     def outputs(self, plans: list[P], T: str) -> list[tuple[str, str, str]]:
         """(name, Python expression, stub type) of every output parameter."""
         out = []
+        params = {q.name: T + q.v for q in plans}
         for p in plans:
             v = T + p.v
             if p.kind in ("inout", "out"):
@@ -1515,6 +1828,29 @@ class Gen:
                 )
             elif p.kind == "inout_array":
                 out.append((p.name, f"{v}.tolist()", f"list[{py_scalar(p.t)}]"))
+            elif p.kind == "strinout":
+                out.append((p.name, f"{v}.value", "str"))
+            elif p.kind == "outstr":
+                out.append((p.name, f"_str_or_none({v})", "str | None"))
+            elif p.kind == "outarr":
+                n = self.len_expr(p.need, params)
+                out.append(
+                    (
+                        p.name,
+                        f"{self.ty.list_of(p.rec)}({v})[:_clamp_count({n}, {v}.n)]",
+                        f"list[{self.ty.pytype_out(p.t)}]",
+                    )
+                )
+            elif p.kind == "borrowed":
+                n = self.len_expr(p.need, params)
+                item = f"{self.ty.frm(p.rec)}({v}[j])" if p.rec else f"{v}[j]"
+                out.append(
+                    (
+                        p.name,
+                        f"([{item} for j in range(_clamp_count({n}, {n}))] if {v} != NULL else [])",
+                        f"list[{self.ty.pytype_out(p.t)}]",
+                    )
+                )
             elif p.kind == "recarray_inout":
                 out.append(
                     (p.name, f"_list_{p.rec}({v})", f"list[{self.ty.pytype_out(p.t)}]")
@@ -1758,8 +2094,88 @@ class Gen:
                     f"        v.{f.c} = {ptr}",
                     f"        v.{cnt.c} = <{cy(cnt.t)}>{a}.n",
                 ]
+            elif f.kind == "chararray":
+                body.append(
+                    f"    if {x} is not None: _fill_chars(v.{f.c}, {f.t.element_count}, {x})"
+                )
+            elif f.kind in ("fixarr", "fixstr", "fixval"):
+                e, N, sq = f.t.element_type, f.t.element_count, f"s{i}"
+                if f.kind == "fixarr":
+                    item = f"<{cy(e)}>{cast_in(e, f'{sq}[j]')}"
+                elif f.kind == "fixstr":
+                    item = f"_cstr(keep, {sq}[j]) if {sq}[j] is not None else NULL"
+                else:
+                    item = f"{self.ty.to(f.elem)}({sq}[j])"
+                if "    cdef Py_ssize_t j" not in locals_:
+                    locals_.append("    cdef Py_ssize_t j")
+                body += [
+                    f"    if {x} is not None:",
+                    f"        {sq} = list({x})",
+                    f"        if len({sq}) > {N}:",
+                    f'            raise ValueError("{camel(name)}.{f.py} takes at most {N} values")',
+                    f"        for j in range(len({sq})): v.{f.c}[j] = {item}",
+                ]
+            elif f.kind == "extarr":
+                a = f"a{i}"
+                locals_.append(f"    cdef _FloatArray {a}")
+                null_ok = FIELD_ARRAYS[(name, f.name)][1]
+                body += [
+                    f"    if {x} is not None:",
+                    f"        {a} = _FloatArray({x})",
+                    f"        keep.append({a})",
+                    f"        if {a}.n != n:",
+                    f'            raise ValueError(f"{camel(name)}.{f.py} needs {{n}} items, got {{{a}.n}}")',
+                    f"        v.{f.c} = {a}.ptr",
+                ]
+                if not null_ok:
+                    body.append(
+                        f'    else: raise ValueError("{camel(name)}.{f.py} is required")'
+                    )
+        # arrays edited in place last: their capacity overrides the field given
+        index = {f.name: i for i, f in enumerate(pys)}
+        for i, f in enumerate(pys):
+            x = f"t[{i}]"
+            if f.kind == "mutarr":
+                cnt_f, cap_f = MUT_FIELDS[(name, f.name)]
+                locals_ += [f"    cdef _Mem a{i}", f"    cdef Py_ssize_t c{i} = 0"]
+                given = f"t[{index[cap_f]}]" if cap_f else None
+                # with a capacity and no items, the array still needs that room
+                cond = f"{x} is not None" + (
+                    f" or {given} is not None" if given else ""
+                )
+                body += [
+                    f"    if {cond}:",
+                    f"        s{i} = list({x}) if {x} is not None else []",
+                    f"        c{i} = len(s{i})",
+                ]
+                if given:
+                    body.append(
+                        f"        if {given} is not None and {given} > c{i}: c{i} = {given}"
+                    )
+                body += [
+                    f"        a{i} = {self.ty.arr(f.elem, False)}(s{i} + [{{}}] * (c{i} - len(s{i})), keep)",
+                    f"        v.{f.c} = <{cy(f.t.get_pointee())} *>a{i}.ptr",
+                    f"        v.{cnt_f} = <int>len(s{i})",
+                ]
+                if cap_f:
+                    body.append(f"        v.{cap_f} = <int>c{i}")
+        for i, f in enumerate(pys):
+            x = f"t[{i}]"
+            if f.kind == "parallel":
+                j = index[f.elem]
+                locals_.append(f"    cdef _ScalarArray b{i}")
+                body += [
+                    f"    if {x} is not None:",
+                    f"        s{i} = list({x})",
+                    f"        if len(s{i}) > c{j}:",
+                    f'            raise ValueError("{camel(name)}.{f.py} has more items than {f.elem} has room for")',
+                    f'        b{i} = _ScalarArray(s{i} + [False] * (c{j} - len(s{i})), "?")',
+                    f"        keep.append(b{i})",
+                    f"        v.{f.c} = <cbool *>b{i}.ptr",
+                ]
+        extra = ", Py_ssize_t n=-1" if self.ty.has_ext(name) else ""
         head = [
-            f"cdef int _fill_{name}({name} *v, object o, list keep) except -1:"
+            f"cdef int _fill_{name}({name} *v, object o, list keep{extra}) except -1:"
         ] + locals_
         head.append(f'    t = _record_tuple(o, {names!r}, "{camel(name)}")')
         return "\n".join(head + body + ["    return 0"])
@@ -1783,6 +2199,22 @@ class Gen:
                 e = f"_str_or_none(v.{f.c})"
             elif f.kind == "value":
                 e = f"{self.ty.frm(record_name(f.t))}(v.{f.c})"
+            elif f.kind in ("fixarr", "fixstr", "fixval", "fixchars"):
+                c = f"v.{f.c}[j]"
+                if f.kind == "fixarr":
+                    item = f"bool({c})" if py_scalar(f.t.element_type) == "bool" else c
+                elif f.kind == "fixval":
+                    item = f"{self.ty.frm(f.elem)}({c})"
+                elif f.kind == "fixchars":
+                    item = f"_str_or_none(&{c}[0])"
+                else:
+                    item = f"_str_or_none({c})"
+                e = f"[{item} for j in range({f.t.element_count})]"
+            elif f.kind == "extarr":
+                e = "None"
+            elif f.kind == "parallel":
+                cnt_f = MUT_FIELDS[(name, f.elem)][0]
+                e = f"([bool(v.{f.c}[j]) for j in range(v.{cnt_f})] if v.{f.c} != NULL else None)"
             else:
                 cnt = next(g for g in fs if g.name == f.count)
                 if f.kind == "strarr":
@@ -1797,12 +2229,13 @@ class Gen:
         return "\n".join(lines)
 
     def arr_code(self, name: str) -> str:
+        ext = self.ty.has_ext(name)
         if name in SPECIAL_VALUES:
             fill = f"        a[i] = _to_{name}(seq[i])"
         else:
-            fill = f"        _fill_{name}(&a[i], seq[i], keep)"
+            fill = f"        _fill_{name}(&a[i], seq[i], keep{', n' if ext else ''})"
         code = [
-            f"cdef _Mem _arr_{name}(object seq, list keep):",
+            f"cdef _Mem _arr_{name}(object seq, list keep{', Py_ssize_t n=-1' if ext else ''}):",
             "    seq = list(seq)",
             f"    cdef _Mem m = _Mem(len(seq), sizeof({name}))",
             "    keep.append(m)",
@@ -1867,8 +2300,14 @@ class Gen:
                     ann = self.ty.pytype_out(f.t)
                 elif f.kind == "strarr":
                     ann = "Sequence[str] | None"
-                elif f.kind == "floatarr":
+                elif f.kind in ("floatarr", "extarr"):
                     ann = "Sequence[float] | None"
+                elif f.kind == "fixarr":
+                    ann = f"Sequence[{py_scalar(f.t.element_type)}] | None"
+                elif f.kind in ("fixstr", "fixchars"):
+                    ann = "Sequence[str | None] | None"
+                elif f.kind == "parallel":
+                    ann = "Sequence[bool] | None"
                 else:
                     ann = f"Sequence[{SPECIAL_PYTYPE.get(f.elem, (camel(f.elem),))[0]}] | None"
                 clash = (
@@ -1981,6 +2420,9 @@ def main() -> None:
     if dup:
         sys.exit(f"duplicate Python names: {sorted(dup)}")
 
+    for n in sorted(CONVERTERS):
+        g.ty.fill(n)
+        g.ty.frm(n)
     consts, cstubs = g.constants()
     conv, rcode, rstubs = g.converters()
 
