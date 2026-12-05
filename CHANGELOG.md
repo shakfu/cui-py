@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The release workflow, now named `Build`, builds and checks the wheels and sdist but no longer publishes them. Upload the `all-dist` artifact to PyPI or TestPyPI by hand.
+
 ### Fixed
 
 - `examples/ide.py` on Linux: after File > Open, Ctrl+R, Ctrl+S and the other shortcuts reached the shell. The terminal takes focus when first shown and kept it, and on Linux a focused terminal takes Ctrl keys. A newly opened editor now takes focus. The 0.3.0 Linux wheel build failed on this test, so 0.3.0 was not published.
