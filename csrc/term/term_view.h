@@ -1,7 +1,7 @@
 /* term_view.h - a CUI widget that draws a session's screen and sends it keys,
    text, pastes, wheel scrolls, mouse and focus reports. Single-threaded: it pumps the pty each frame. */
-#ifndef CUI_REPL_TERM_VIEW_H
-#define CUI_REPL_TERM_VIEW_H
+#ifndef CUIPY_TERM_TERM_VIEW_H
+#define CUIPY_TERM_TERM_VIEW_H
 
 #include "cui.h"
 #include "session.h"

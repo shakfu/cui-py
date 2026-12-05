@@ -1,4 +1,4 @@
-/* cuipy_pty.c - cuipy_pty.h over cui-repl's session and term_view. */
+/* cuipy_pty.c - cuipy_pty.h over csrc/term's session and term_view. */
 #include "cuipy_pty.h"
 
 #include "session.h"

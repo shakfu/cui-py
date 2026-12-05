@@ -22,7 +22,7 @@ def frame(ui: cui.Context) -> None:
 cui.App("Hello", 420, 300).run(frame)
 ```
 
-`examples/` has `hello.py`, `todo.py` (a port of CUI's tutorial app), `dashboard.py` and `showcase.py` (forms, charts, a node graph, a live Markdown editor and a console; `--png DIR` saves each page headless).
+`examples/` has `hello.py`, `todo.py` (a port of CUI's tutorial app), `dashboard.py`, `notepad.py` (a text editor with a menu bar), `tictactoe.py` (menus and shortcuts from one action table) and `showcase.py` (forms, charts, a node graph, a live Markdown editor and a console; `--png DIR` saves each page headless).
 
 ## Install
 
@@ -115,7 +115,7 @@ The tests use this.
 
 ## Terminal on a pty
 
-`cui.Pty` runs a child process on a pseudo-terminal, and `ui.pty(id, p)` shows it. [libghostty-vt](https://lib.ghostty.org/vt/) 1.0.0 parses the output. The view code comes from [cui-repl](thirdparty/cui-repl/VENDORED). The Linux and macOS wheels include it. Windows has no pty, and `cui.PTY_AVAILABLE` is false there.
+`cui.Pty` runs a child process on a pseudo-terminal, and `ui.pty(id, p)` shows it. [libghostty-vt](https://lib.ghostty.org/vt/) 1.0.0 parses the output. The Linux and macOS wheels include it. Windows has no pty, and `cui.PTY_AVAILABLE` is false there. The terminal code is in `csrc/term/` and its C tests in `tests/c/`; `docs/dev/terminal.md` covers its design.
 
 A source build leaves it off. To turn it on you need [Zig 0.17](https://lib.ghostty.org/vt/installing.html) and CMake 3.19 or later:
 
@@ -138,7 +138,7 @@ with cui.Pty(["python3", "-q"]) as p:
 - `p.write()` sends input, and `p.screen()` reads the screen as text.
 - A Pty works only on the thread that made it.
 
-`examples/term.py` is a terminal window.
+`examples/term.py` is a terminal window. `examples/ide.py` puts one in a panel beside a file tree and editors.
 
 ## Errors instead of crashes
 
@@ -195,8 +195,9 @@ The output is committed. Run `make gen` after updating `thirdparty/cui`. Hand-wr
 | `make test` | headless tests, including one call to every generated method |
 | `make test-window` | also open a hidden window |
 | `make test-asan` | tests under AddressSanitizer (macOS) |
+| `make test-c` | C tests of the terminal code in `csrc/term/` (needs Zig 0.17) |
 | `make qa` | lint, format check, mypy, tests |
 
 ## License
 
-MIT. The vendored CUI is MIT, with its fonts under OFL (Inter, Geist) and ISC (Lucide). See `thirdparty/cui/LICENSE`, `thirdparty/cui/THIRD_PARTY.md` and `thirdparty/cui/assets/fonts/`. A `CUI_PY_PTY` build also links cui-repl and libghostty-vt, both MIT. Their licenses go in `cui/licenses/`.
+MIT. The vendored CUI is MIT, with its fonts under OFL (Inter, Geist) and ISC (Lucide). See `thirdparty/cui/LICENSE`, `thirdparty/cui/THIRD_PARTY.md` and `thirdparty/cui/assets/fonts/`. A `CUI_PY_PTY` build also links libghostty-vt, MIT. Its license goes in `cui/licenses/`.

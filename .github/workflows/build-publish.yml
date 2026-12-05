@@ -3,7 +3,7 @@ name: Build and Publish
 on:
   push:
     tags:
-      - "v*"
+      - "[0-9]*"  # bare versions, as `make release` tags them: 0.2.0
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -166,7 +166,7 @@ jobs:
     name: Publish to TestPyPI
     needs: collect-artifacts
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     environment:
       name: testpypi
       url: https://test.pypi.org/p/cui-py
@@ -189,7 +189,7 @@ jobs:
     name: Publish to PyPI
     needs: [collect-artifacts, publish-testpypi]
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     environment:
       name: pypi
       url: https://pypi.org/p/cui-py

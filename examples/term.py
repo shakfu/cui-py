@@ -1,4 +1,4 @@
-"""A terminal in a window: the Python port of cui-repl's main.c. Needs CUI_PY_PTY=ON.
+"""A terminal in a window: the Python port of the cui-repl app's main.c. Needs CUI_PY_PTY=ON.
 
     python examples/term.py [COMMAND [ARG...]]
 

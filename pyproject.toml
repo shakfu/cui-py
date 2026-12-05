@@ -10,7 +10,6 @@ license-files = [
     "thirdparty/cui/LICENSE",
     "thirdparty/cui/THIRD_PARTY.md",
     "thirdparty/cui/assets/fonts/LICENSE-*.txt",
-    "thirdparty/cui-repl/LICENSE",
 ]
 authors = [
     { name = "Shakeeb Alireza", email = "shakfu@users.noreply.github.com" }
@@ -56,8 +55,8 @@ install.components = ["python"]
 # isolated environment scikit-build-core clears the cache. The Makefile gives pty
 # and asan builds their own dirs, since CMake caches options and flags.
 build-dir = "build/{wheel_tag}"
-# The generator and its stub templates are dev tools; thirdparty/ builds the extension.
-sdist.include = ["thirdparty/cui", "thirdparty/cui-repl", "csrc"]
+# The generator and its stub templates are dev tools; thirdparty/ and csrc/ build the extension.
+sdist.include = ["thirdparty/cui", "csrc"]
 cmake.args = []
 cmake.define = {}
 cmake.build-type = "Release"

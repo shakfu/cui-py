@@ -7,7 +7,7 @@
 .PHONY: all sync build build-pty rebuild test lint lint-check format format-check \
         typecheck qa clean distclean wheel sdist dist check publish-test \
         publish upgrade coverage coverage-html docs release help \
-        gen test-window test-asan
+        gen test-window test-asan test-c
 
 # Default target
 all: build
@@ -33,6 +33,11 @@ rebuild: build
 # Run tests
 test:
 	@uv run pytest tests/ -v
+
+# C tests for csrc/term, the terminal component. Needs Zig 0.17 on PATH.
+test-c:
+	@cmake -S tests/c -B build/ctest -DCMAKE_BUILD_TYPE=RelWithDebInfo >/dev/null && \
+		cmake --build build/ctest -j && ctest --test-dir build/ctest --output-on-failure
 
 # Regenerate src/cui/_cui.pxd, _gen.pxi, _core.pyi and docs/dev/coverage.md
 # from thirdparty/cui/include. Needs libclang (fetched by uv) and clang.
@@ -130,8 +135,8 @@ release:
 	sed "s/^version = .*/version = \"$$version\"/" pyproject.toml > pyproject.toml.tmp && mv pyproject.toml.tmp pyproject.toml; \
 	git add pyproject.toml; \
 	git commit -m "Bump version to $$version"; \
-	git tag -a "v$$version" -m "Release $$version"; \
-	echo "Tagged v$$version. Run 'git push && git push --tags' to publish."
+	git tag -a "$$version" -m "Release $$version"; \
+	echo "Tagged $$version. Run 'git push && git push --tags' to publish."
 
 # Clean build artifacts
 clean:
@@ -159,6 +164,7 @@ help:
 	@echo "  test         - Run tests"
 	@echo "  test-window  - Run tests, including those that open a window"
 	@echo "  test-asan    - Run tests and the smoke script under AddressSanitizer (macOS)"
+	@echo "  test-c       - Build and run the C tests of csrc/term (needs Zig 0.17)"
 	@echo "  gen          - Regenerate the Cython layer from the CUI headers"
 	@echo "  lint         - Lint with ruff (applies fixes)"
 	@echo "  lint-check   - Lint with ruff (check only)"

@@ -1,7 +1,7 @@
 /* session.h - a shell on a pty, emulated by libghostty-vt. Knows nothing of CUI,
    so the tests drive it headless. One thread: every call from the same one. */
-#ifndef CUI_REPL_SESSION_H
-#define CUI_REPL_SESSION_H
+#ifndef CUIPY_TERM_SESSION_H
+#define CUIPY_TERM_SESSION_H
 
 #include "pty.h"
 

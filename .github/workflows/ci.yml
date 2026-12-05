@@ -88,6 +88,29 @@ jobs:
           path: dist/*.whl
           retention-days: 7
 
+  test-c:
+    # C tests of the terminal code in csrc/term; Windows has no pty.
+    name: C tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install X11 headers (CUI's Linux backend)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev
+
+      - name: Install Zig 0.17.1
+        run: |
+          sh tools/install-zig.sh "$RUNNER_TEMP/zig"
+          echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+
+      - name: Build and run
+        run: make test-c
+
   collect-artifacts:
     name: Collect all artifacts
     needs: build

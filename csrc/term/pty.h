@@ -1,6 +1,6 @@
 /* pty.h - a child process on a pseudo-terminal. POSIX only; no terminal emulation. */
-#ifndef CUI_REPL_PTY_H
-#define CUI_REPL_PTY_H
+#ifndef CUIPY_TERM_PTY_H
+#define CUIPY_TERM_PTY_H
 
 #include <stdbool.h>
 #include <stddef.h>

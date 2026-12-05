@@ -72,7 +72,7 @@ int session_open(session *s, char *const argv[], const char *cwd, uint16_t cols,
     if (!shell || !*shell) shell = "/bin/sh";
     char *login[] = {(char *)shell, "-l", NULL}; /* a login shell, as macOS terminals start */
     /* xterm-256color, not xterm-ghostty: the ghostty terminfo entry is often not installed */
-    char *env[] = {"TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=cui-repl", NULL};
+    char *env[] = {"TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=cui-py", NULL};
     return pty_spawn(&s->pty, argv ? argv : login, cwd, env, cols, rows);
 }
 

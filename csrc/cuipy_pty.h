@@ -1,5 +1,5 @@
 /* cuipy_pty.h - the api _core.pyx uses for cui.Pty. cuipy_pty.c implements it
-   over thirdparty/cui-repl when CUI_PY_PTY is ON; cuipy_pty_stub.c otherwise. */
+   over csrc/term when CUI_PY_PTY is ON; cuipy_pty_stub.c otherwise. */
 #ifndef CUIPY_PTY_H
 #define CUIPY_PTY_H
 

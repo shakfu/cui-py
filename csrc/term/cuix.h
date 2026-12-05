@@ -1,9 +1,9 @@
 /* cuix.h - CUI internals a terminal widget needs that cui.h does not expose:
-   typed text, keyboard and window focus, Tab, the wheel and the clipboard. cuix.c compiles
-   them into the same unit as cui.c, so a CUI upgrade that renames a field breaks
-   the build here and nowhere else. */
-#ifndef CUI_REPL_CUIX_H
-#define CUI_REPL_CUIX_H
+   typed text, keyboard and window focus, Tab, the wheel and the clipboard. cuix.c reads
+   them from CUI's private cui_internal.h, so a CUI upgrade that renames a field
+   breaks the build there and nowhere else. */
+#ifndef CUIPY_TERM_CUIX_H
+#define CUIPY_TERM_CUIX_H
 
 #include "cui.h"
 

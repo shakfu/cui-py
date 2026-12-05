@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `examples/notepad.py`: a text editor with a File / Edit / View / Help menu bar, shortcuts for the same actions, native open and save dialogs, and a status bar.
+
+- `examples/tictactoe.py`: a game against a minimax player or a second person. One action table builds its menus and checks its shortcuts, so a menu item and its key cannot disagree. `notepad.py` writes them as two lists, which shows each API call directly.
+
+- `examples/ide.py`: a file tree, tabbed code editors, and a shell on a `cui.Pty` in a resizable panel; Run saves the current Python file and runs it there. The panel cannot be hidden. A Pty with no view stalls its child, and a 1 pt view that drains it keeps keyboard focus and runs what is typed unseen.
+
+### Changed
+
+- The terminal code behind `cui.Pty` is part of cui-py, in `csrc/term/`, and no longer a copy of the cui-repl project. Its C tests moved to `tests/c/` (`make test-c`, needs Zig 0.17) and its manual compatibility script to `tools/compat.sh`, which now opens `examples/term.py`. Wheels no longer ship `licenses/cui-repl.txt`; cui-py's license covers the code. `docs/dev/terminal.md` has the design notes and cui-repl's history.
+- Children of a `cui.Pty` see `TERM_PROGRAM=cui-py`, was `cui-repl`.
+- `make test-c` runs in CI on Linux and macOS.
+
+### Fixed
+
+- A `CUI_PY_PTY` build of a tagged commit aborted in libghostty-vt's `zig build`. Given no version, ghostty reads `git tag --points-at HEAD`; from under `build/` that finds cui-py's tag, such as `0.2.0`, and panics because it is not `vX.Y.Z`. The build now passes `-Dversion-string=1.0.0`.
+- Pushing a release tag did not start the release workflow: it matched `v*`, but cui-py's tags are bare (`0.2.0`). The workflow and `make release` now use bare tags, matching the existing ones.
+
 ## [0.2.0]
 
 ### Added
