@@ -248,8 +248,12 @@ def test_ide_tree_tabs_and_save(ctx: cui.Context, tmp_path: Path) -> None:
 def test_ide_runs_file_in_terminal(ctx: cui.Context, tmp_path: Path) -> None:
     ide = load("ide").Ide(ide_project(tmp_path), shell=["/bin/sh"])
     try:
-        ide.open_file(ide.root / "hello.py")
         run(ctx, ide.build, 3)
+        terminal = ctx.focused_id()  # a new terminal view takes focus
+        ide.open_file(ide.root / "hello.py")  # as File > Open does
+        run(ctx, ide.build)
+        # On Linux the focused terminal would take Ctrl+R for the shell.
+        assert ctx.focused_id() != terminal
         assert ide.can_run
         key(ctx, ide.build, cui.KEY_R, cui.MOD_PRIMARY)
         for _ in range(500):

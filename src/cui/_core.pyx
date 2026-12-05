@@ -10,6 +10,7 @@ frame ends, because CUI may read them while it lays out and paints. CUI copies
 what it keeps across frames, so nothing passed in needs to live longer.
 """
 
+cimport cython
 from libc.stdlib cimport calloc, free, malloc
 from libc.string cimport memchr, memcpy, memset
 from cpython.ref cimport PyObject
@@ -878,6 +879,9 @@ cdef class Pty(_Pinned):
 # ---------------------------------------------------------------------------
 
 
+# __dealloc__ ends the frame through _keep and _pinned; the gc's tp_clear
+# would set them to None first when it breaks a cycle through a Context.
+@cython.no_gc_clear
 cdef class _ContextBase:
     cdef cui_ctx *ui
     cdef list _keep

@@ -105,3 +105,21 @@ def test_frames_release_strings(ctx: cui.Context) -> None:
     run(ctx, build, 200)
     gc.collect()
     assert len(gc.get_objects()) - before < 100
+
+
+def test_context_in_a_cycle_is_collected(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The gc breaks the cycle; the Context's dealloc must still end its frame.
+    import gc
+    import sys
+
+    class Ctx(cui.Context):
+        pass
+
+    errors: list[object] = []
+    monkeypatch.setattr(sys, "unraisablehook", errors.append)
+    c = Ctx()
+    c.me = c  # type: ignore[attr-defined]
+    del c
+    gc.collect()
+    assert not any(isinstance(o, Ctx) for o in gc.get_objects())
+    assert errors == []

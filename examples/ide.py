@@ -266,6 +266,7 @@ class Ide:
                 lang=LANGS.get(tab.path.suffix, "text"),
                 width=cui.FILL,
                 height=-1,
+                autofocus=True,  # once per tab: else the terminal keeps Ctrl keys
             )
             self.cursor = (e.line, e.column)
             if e.refused:
