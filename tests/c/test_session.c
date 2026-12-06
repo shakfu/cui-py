@@ -290,18 +290,17 @@ TEST(selection_copies_text) {
 }
 
 TEST(fast_output_is_not_paced_by_frames) {
-    /* 1.3 MB through a ~1 KB pty buffer, pumped once per 60 Hz frame: one drain
-       per frame would take about 20 s, the 8 ms budget well under 5 */
+    /* One drain reads one pty buffer (1 KB on macOS, 4 KB on Linux). A pump that
+       waits for refills within its budget reads many; byte count, not wall time,
+       so a slow runner does not fail it. */
     char *argv[] = {"sh", "-c", "seq 1 200000", NULL};
     session s;
     CHECK(session_open(&s, argv, NULL, 80, 24) == 0);
-    double t0 = now();
-    while (!s.exited && now() - t0 < 30) {
-        session_pump(&s, 1 << 20, 8);
-        usleep(16000);
-    }
+    struct pollfd pfd = {.fd = s.pty.fd, .events = POLLIN};
+    CHECK(poll(&pfd, 1, 5000) == 1); /* the pump returns at once with nothing pending */
+    CHECK(session_pump(&s, 1 << 20, 250) > 64 * 1024);
+    for (double end = now() + 30; !s.exited && now() < end; ) pump_once(&s);
     CHECK(s.exited);
-    CHECK(now() - t0 < 5);
     char *text = session_format(&s, false);
     CHECK_CONTAINS(text, "200000");
     free(text);
