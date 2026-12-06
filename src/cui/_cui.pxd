@@ -1149,6 +1149,7 @@ cdef extern from "cui/cui.h" nogil:
     cui_tree_table_events cui_tree_table_end(cui_ctx * ui)
     cbool cui_tree_table_menu_begin(cui_ctx * ui, const char * id, int * node)
     void cui_tree_table_menu_end(cui_ctx * ui)
+    int cui_tree_sort(cui_tree_node * nodes, int node_count, int root, int (*cmp)(void *, int, int), void * user)
     int cui_tree_move(cui_tree_node * nodes, int node_count, int root, const int * move, int move_count, int target, int where)
     ctypedef struct cui_path_bar_opts:
         int _
@@ -3244,6 +3245,7 @@ cdef extern from "cui/cui.h" nogil:
     void cui_wheel_region(cui_ctx * ui, cui_id id, cui_rect rect)
     cbool cui_wheel_take(cui_ctx * ui, cui_id id, cui_vec2 * delta)
     void * cui_state(cui_ctx * ui, cui_id id, size_t size)
+    void cui_state_on_free(cui_ctx * ui, cui_id id, void (*fn)(cui_ctx *, void *))
     float cui_animate(cui_ctx * ui, cui_id id, float target)
     float cui_animate_spring(cui_ctx * ui, cui_id id, float target, float duration, float bounce)
     enum:
@@ -3359,6 +3361,7 @@ cdef extern from "cui/cui_app.h" nogil:
     void cui_app_destroy(cui_app * app)
     cbool cui_app_frame(cui_app * app)
     cui_ctx * cui_app_ui(cui_app * app)
+    int cui_app_run(const cui_app_desc * desc, void (*frame)(cui_ctx *, void *), void * user)
     void cui_app_quit(cui_app * app)
     void cui_app_set_title(cui_app * app, const char * title)
     void cui_app_set_size(cui_app * app, int width, int height)

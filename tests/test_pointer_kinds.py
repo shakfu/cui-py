@@ -50,6 +50,51 @@ def test_tree_move_relinks_nodes() -> None:
     assert moved[0].next_sibling == -1
 
 
+def _tree() -> list[cui.TreeNode]:
+    # top level 0 -> 1 -> 2; node 1 has children 3 -> 4
+    return [
+        cui.TreeNode(-1, -1, 1, 0),
+        cui.TreeNode(-1, 3, 2, 0),
+        cui.TreeNode(-1, -1, -1, 0),
+        cui.TreeNode(1, -1, 4, 0),
+        cui.TreeNode(1, -1, -1, 0),
+    ]
+
+
+def _siblings(nodes: list[cui.TreeNode], head: int) -> list[int]:
+    out = []
+    while head >= 0:
+        out.append(head)
+        head = nodes[head].next_sibling
+    return out
+
+
+def test_tree_sort_sorts_every_sibling_list() -> None:
+    root, nodes = cui.tree_sort(_tree(), 0, lambda a, b: b - a)
+    assert _siblings(nodes, root) == [2, 1, 0]
+    assert _siblings(nodes, nodes[1].first_child) == [4, 3]
+
+
+def test_tree_sort_is_stable() -> None:
+    root, nodes = cui.tree_sort(_tree(), 0, lambda a, b: 0)
+    assert _siblings(nodes, root) == [0, 1, 2]
+    assert _siblings(nodes, nodes[1].first_child) == [3, 4]
+
+
+def test_tree_sort_raises_the_comparison_error() -> None:
+    calls = []
+
+    def cmp(a: int, b: int) -> int:
+        calls.append((a, b))
+        raise KeyError(a)
+
+    with pytest.raises(KeyError):
+        cui.tree_sort(_tree(), 0, cmp)
+    assert len(calls) == 1
+    with pytest.raises(TypeError, match="callable"):
+        cui.tree_sort(_tree(), 0, None)  # type: ignore[arg-type]  # the error under test
+
+
 def test_hex_view_takes_bytes_and_returns_the_selection(ctx: cui.Context) -> None:
     out: list[Any] = []
 

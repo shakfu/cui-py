@@ -1,0 +1,109 @@
+--- a/include/cui/cui.h
++++ b/include/cui/cui.h
+@@ -5449,7 +5449,8 @@
+  * State not used for about 300 frames is freed (and zeroed again if it comes
+  * back), so it suits what can be rebuilt. For resources held in it, such as
+  * textures, set a function that frees them: it runs when the state goes or
+- * the context is destroyed. */
++ * the context is destroyed. Ask for one size per id: a different size frees
++ * the state (running that function) and returns new zeroed memory. */
+ CUI_API void *cui_state(cui_ctx *ui, cui_id id, size_t size);
+ CUI_API void cui_state_on_free(cui_ctx *ui, cui_id id, void (*fn)(cui_ctx *ui, void *data));
+ 
+--- a/src/cui_core.c
++++ b/src/cui_core.c
+@@ -358,6 +358,16 @@
+     return NULL;
+ }
+ 
++/* Free what an entry's data owns and the data itself. */
++static void cui__state_drop_data(cui_ctx *ui, cui_state_entry *e) {
++    if (e->dtor && e->data) e->dtor(ui, e->data);
++    if (ui->edit && (void *)ui->edit == e->data) ui->edit = NULL;
++    cui__free(ui, e->data);
++    e->data = NULL;
++    e->size = 0;
++    e->dtor = NULL;
++}
++
+ cui_state_entry *cui__state_entry(cui_ctx *ui, cui_id id) {
+     cui_state_entry *e = cui__state_find(ui, id);
+     if (e) { e->last_frame = ui->frame; return e; }
+@@ -399,8 +409,22 @@
+     return *v;
+ }
+ 
++/* Bytes that grow to `size` and keep what they held: for buffers whose size varies. */
++void *cui__state_buf(cui_ctx *ui, cui_id id, size_t size) {
++    cui_state_entry *e = cui__state_entry(ui, id);
++    if (e->size < size) {
++        e->data = cui__realloc(ui, e->data, size);
++        memset((char *)e->data + e->size, 0, size - e->size);
++        e->size = size;
++    }
++    return e->data;
++}
++
++/* A request at another size comes from another component that reuses the id:
++ * reading the old bytes as its struct corrupts memory, so it starts from zero. */
+ void *cui_state(cui_ctx *ui, cui_id id, size_t size) {
+     cui_state_entry *e = cui__state_entry(ui, id);
++    if (e->data && e->size != size) cui__state_drop_data(ui, e);
+     if (e->size < size) {
+         e->data = cui__realloc(ui, e->data, size);
+         memset((char *)e->data + e->size, 0, size - e->size);
+@@ -446,8 +470,7 @@
+         int *link = &ui->state_buckets[b];
+         while (*link >= 0 && *link != i) link = &ui->states[*link].next;
+         if (*link == i) *link = e->next;
+-        if (e->dtor && e->data) e->dtor(ui, e->data);
+-        cui__free(ui, e->data);
++        cui__state_drop_data(ui, e);
+         memset(e, 0, sizeof *e);
+         e->next = ui->state_free;
+         ui->state_free = i;
+--- a/src/cui_internal.h
++++ b/src/cui_internal.h
+@@ -433,6 +433,7 @@
+ bool cui__prev_rtl(cui_ctx *ui, cui_id id);   /* the direction id's node resolved to last frame */
+ #endif
+ float cui__hover_fade(cui_ctx *ui, cui_id id, bool on, float duration);   /* a 0..1 fade that keeps state only while above zero */
++void *cui__state_buf(cui_ctx *ui, cui_id id, size_t size);   /* grows and keeps its bytes; for buffers whose size varies */
+ void *cui__state_lazy(cui_ctx *ui, cui_id id, size_t size, bool want);   /* state only once wanted: NULL while untouched */
+ void cui__state_set_dtor(cui_ctx *ui, cui_id id, void (*dtor)(cui_ctx *ui, void *data));
+ cui_rect cui__prev_rect(cui_ctx *ui, cui_id id);
+--- a/src/cui_code.c
++++ b/src/cui_code.c
+@@ -512,7 +512,7 @@
+ 
+ /** The bitmap of folded objects and arrays, grown to hold `nodes` bits; growing keeps the bits there. */
+ static uint8_t *cui__json_folds(cui_ctx *ui, cui_id id, int nodes) {
+-    return cui_state(ui, id ^ CUI__JSON_FOLDS, (size_t)(nodes + 7) / 8);
++    return cui__state_buf(ui, id ^ CUI__JSON_FOLDS, (size_t)(nodes + 7) / 8);
+ }
+ 
+ 
+@@ -601,7 +601,7 @@
+ /** Copies text into the state entry key, grown to fit, and answers it. */
+ static const char *cui__json_keep(cui_ctx *ui, cui_id key, const char *text) {
+     size_t n = strlen(text);
+-    char *b = cui_state(ui, key, n + 1);
++    char *b = cui__state_buf(ui, key, n + 1);
+     memcpy(b, text, n + 1);
+     return b;
+ }
+@@ -756,12 +756,12 @@
+ const char *cui_json_view_selected_path(cui_ctx *ui, const char *id_str) {
+     cui_id id = cui_make_id(ui, id_str);
+     cui__json_sel *sel = cui_state(ui, id ^ CUI__JSON_SEL, sizeof *sel);
+-    return sel->has ? cui_state(ui, id ^ CUI__JSON_SEL_PATH, 1) : NULL;
++    return sel->has ? cui__state_buf(ui, id ^ CUI__JSON_SEL_PATH, 1) : NULL;
+ }
+ 
+ /** The selected node's value as text, or NULL when nothing is selected; see the header. */
+ const char *cui_json_view_selected_value(cui_ctx *ui, const char *id_str) {
+     cui_id id = cui_make_id(ui, id_str);
+     cui__json_sel *sel = cui_state(ui, id ^ CUI__JSON_SEL, sizeof *sel);
+-    return sel->has ? cui_state(ui, id ^ CUI__JSON_SEL_VALUE, 1) : NULL;
++    return sel->has ? cui__state_buf(ui, id ^ CUI__JSON_SEL_VALUE, 1) : NULL;
+ }

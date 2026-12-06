@@ -94,4 +94,7 @@ class App:
 
 def open_url(url: str) -> bool: ...
 def write_png(path: str | os.PathLike[str], rgba: bytes, width: int, height: int) -> None: ...
+def tree_sort(nodes: Sequence[TreeNode | Collection[Any]], root: int,
+              cmp: Callable[[int, int], float]) -> tuple[int, list[TreeNode]]:
+    """Sorts every sibling list (stable) by `cmp(a, b)`, which compares node indices."""
 

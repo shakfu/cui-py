@@ -1629,3 +1629,34 @@ def write_png(path, bytes rgba not None, int width, int height):
     cdef bytes p = _encode(str(path))
     if not cui_write_png(p, <const char *>rgba, width, height, width * 4):
         raise OSError(f"could not write {path}")
+
+
+# user is a list [cmp, error]; after an error every comparison returns 0.
+cdef int _tree_cmp_trampoline(void *user, int a, int b) noexcept with gil:
+    cdef list st = <list>user
+    if st[1] is not None:
+        return 0
+    try:
+        r = st[0](a, b)
+        return -1 if r < 0 else (1 if r > 0 else 0)
+    except BaseException as e:
+        st[1] = e
+        return 0
+
+
+def tree_sort(nodes, int root, cmp):
+    """Sorts every sibling list (stable) by `cmp(a, b)`, which compares node indices.
+
+    Returns the new first top level node and the relinked nodes. An
+    exception in `cmp` is raised after the sort, and the nodes are discarded.
+    """
+    if not callable(cmp):
+        raise TypeError("cmp must be callable")
+    cdef list keep = []
+    cdef _Mem c_nodes = _arr_cui_tree_node(nodes, keep)
+    cdef list st = [cmp, None]
+    cdef int r = cui_tree_sort(<cui_tree_node *>c_nodes.ptr, <int>c_nodes.n, root,
+                               _tree_cmp_trampoline, <void *>st)
+    if st[1] is not None:
+        raise st[1]
+    return (r, _list_cui_tree_node(c_nodes))

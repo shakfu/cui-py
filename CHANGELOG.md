@@ -6,14 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `cui.tree_sort(nodes, root, cmp)` sorts every sibling list of a tree by `cmp(a, b)` over node indices, for `tree_table` users who sort each level themselves. It returns `(root, nodes)`, as `tree_move` does.
+
 ### Changed
 
-- The release workflow, now named `Build`, builds and checks the wheels and sdist but no longer publishes them. Upload the `all-dist` artifact to PyPI or TestPyPI by hand.
+- `tools/gen_bindings.py` stops when a declared function is in no table, in two, or a table names an undeclared function. Functions taking a callback parameter are now declared in `_cui.pxd`.
 
 ### Fixed
 
-- `examples/ide.py` on Linux: after File > Open, Ctrl+R, Ctrl+S and the other shortcuts reached the shell. The terminal takes focus when first shown and kept it, and on Linux a focused terminal takes Ctrl keys. A newly opened editor now takes focus. The 0.3.0 Linux wheel build failed on this test, so 0.3.0 was not published.
-- A `Context` freed by the cycle collector raised `TypeError` inside its dealloc, reported as an ignored exception. The collector set its attributes to `None` before the dealloc ended the frame through them. They are now exempt from that clearing (`cython.no_gc_clear`).
+- `docs/dev/coverage.md` reported every function as wrapped or excluded, but `cui_tree_sort` and `cui_log_appendv` were in neither. The generator dropped functions it could not declare and reported only the printf-style ones. `cui_log_appendv` is now excluded: it takes a `va_list`.
 
 ## [0.3.0]
 
@@ -34,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The terminal code behind `cui.Pty` is part of cui-py, in `csrc/term/`, and no longer a copy of the cui-repl project. Its C tests moved to `tests/c/` (`make test-c`, needs Zig 0.17) and its manual compatibility script to `tools/compat.sh`, which now opens `examples/term.py`. Wheels no longer ship `licenses/cui-repl.txt`; cui-py's license covers the code. `docs/dev/terminal.md` has the design notes and cui-repl's history.
 - Children of a `cui.Pty` see `TERM_PROGRAM=cui-py`, was `cui-repl`.
 - `make test-c` runs in CI on Linux and macOS.
+- The release workflow, now named `Build`, builds and checks the wheels and sdist but no longer publishes them. Upload the `all-dist` artifact to PyPI or TestPyPI by hand.
 
 ### Fixed
 
@@ -41,6 +45,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Pushing a release tag did not start the release workflow: it matched `v*`, but cui-py's tags are bare (`0.2.0`). The workflow and `make release` now use bare tags, matching the existing ones.
 - `Context.month_calendar` with `month=None` raised `ValueError: day 0 must be in range`. CUI fills in only the year and month of a missing month, leaving day 0, which `datetime.date` rejects. A date with day 0 now reads as the 1st; `None` would have dropped the month, and passed back it would reset the calendar to today.
 - `cui.voice_resample` wrote `columns` floats into a single stack `float`. The generator took `float *out` for one inout value, because `columns` is not a name it recognizes as a count. `out` is now a sequence whose length sets `columns`, and the call returns `(written, levels)`: `voice_resample(levels, [0.0] * 40)`. The `columns` argument is gone.
+- `examples/ide.py` on Linux: after File > Open, Ctrl+R, Ctrl+S and the other shortcuts reached the shell. The terminal takes focus when first shown and kept it, and on Linux a focused terminal takes Ctrl keys. A newly opened editor now takes focus. The first 0.3.0 Linux wheel build failed on this test.
+- A `Context` freed by the cycle collector raised `TypeError` inside its dealloc, reported as an ignored exception. The collector set its attributes to `None` before the dealloc ended the frame through them. They are now exempt from that clearing (`cython.no_gc_clear`).
 
 ## [0.2.0]
 
