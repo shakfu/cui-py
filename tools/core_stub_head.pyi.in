@@ -4,7 +4,7 @@ import os
 from collections.abc import Callable, Collection, Iterator, Sequence
 from typing import Any, Generic, NamedTuple, Self, TypeAlias, TypeVar
 
-from typing_extensions import Buffer
+from typing_extensions import Buffer, deprecated
 
 _T = TypeVar("_T")
 

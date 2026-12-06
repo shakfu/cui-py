@@ -13,7 +13,9 @@ Not filed. Attach `docs/dev/issues/cui-state-reset.patch`, which is against mast
 `docs/architecture.md` calls duplicate ids a caller bug. Here the result is memory corruption rather than a visual glitch, and the trigger is easy to hit:
 
 - ids come from labels, so two components with the same label collide;
+
 - the entry lives about 300 frames, so the two calls need not be in one frame;
+
 - reusing a label after switching views is enough.
 
 ## Reproduction
@@ -80,6 +82,7 @@ void *cui_state(cui_ctx *ui, cui_id id, size_t size) {
 Since 2698f97 (JSON viewer `max_nodes`), the JSON viewer keeps buffers whose size varies on purpose:
 
 - `cui__json_folds` grows a bitmap with the node count and keeps its bits;
+
 - `cui__json_keep` writes the selected path and value at `strlen + 1`, and `cui_json_view_selected_path` / `_value` read them back at size 1.
 
 The size check alone breaks these: 6 of 7481 checks in `cui_tests` fail (`test_main.c:3243`-`3254`, the selected path and value read back empty). The attached patch adds an internal `cui__state_buf` with the old grow-and-keep behavior and uses it at those 4 call sites. It also adds one sentence to the `cui_state` comment in `cui.h`: ask for one size per id.
@@ -95,8 +98,11 @@ A user component that asks for varying sizes would now lose its state on each ch
 Known limits:
 
 - Size is a proxy for type. Two types whose states have the same size still collide. A type tag argument would close that gap, at the cost of an API change.
+
 - Two types alternating on one id within one frame now reset each other every frame. They lose state but no longer corrupt memory.
+
 - A component that keeps a pointer to its state across a child scope would see it freed if a child of another type resolves to the same id. I found no such case. This rests on inference: scopes push an id, so a child's id differs.
+
 - An entry created by `cui__state_buf` and then requested through `cui_state` at another size is reset, which is the intent; the reverse keeps the bytes. The 4 buffer ids are XORed with constants, so a collision needs a component whose id matches one by chance.
 
 A cheaper alternative is a debug-build assertion on a size mismatch. It reports the caller bug but leaves release builds unsafe.

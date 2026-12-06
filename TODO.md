@@ -2,8 +2,6 @@
 
 ## Open
 
-- [ ] Try the window interactions by hand in `examples/showcase.py`: dragging, linking, the dialog, the toast and typing in the terminal. Tests cover these only through injected input.
-
 - [ ] File `docs/dev/issues/cui-state-reset.md` upstream. Drop `thirdparty/patches/cui-state-reset.patch` once CUI fixes it. Past 1.5.0, replace it with `docs/dev/issues/cui-state-reset.patch`: the 1.5.0 patch makes `json_view_selected_path` and `_value` return empty strings.
 
 - [ ] Positional string parameters accept `None` only where CUI documents NULL. Today every positional string rejects `None`.

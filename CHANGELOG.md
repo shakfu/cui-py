@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - `tools/gen_bindings.py` stops when a declared function is in no table, in two, or a table names an undeclared function. Functions taking a callback parameter are now declared in `_cui.pxd`.
+- `Context.voice_orb` is marked `@deprecated` in `_core.pyi`, so type checkers flag its calls. CUI deprecates it in a comment on `cui_voice_orb_opts`; the generator now reads such notes from a function's options struct too.
 
 ### Fixed
 

@@ -467,6 +467,21 @@ def comment(c: ci.Cursor) -> str:
     return text.replace("\\", "\\\\").replace('"""', "'''")
 
 
+def deprecation(fn: ci.Cursor) -> str:
+    """The first sentence of a "Deprecated" note on fn or, failing that, on its options struct."""
+    docs = [comment(fn)]
+    args = list(fn.get_arguments())
+    if args and args[-1].type.kind == TK.POINTER:
+        docs.append(
+            comment(args[-1].type.get_pointee().get_canonical().get_declaration())
+        )
+    for d in docs:
+        if d.startswith("Deprecated"):
+            d = re.sub(r"^Deprecated[:.]?\s*", "", d.replace("\n", " "))
+            return re.split(r"(?<=\.)\s", d, maxsplit=1)[0]
+    return ""
+
+
 # ---------------------------------------------------------------------------
 # Cython spelling of C types
 # ---------------------------------------------------------------------------
@@ -1881,10 +1896,15 @@ class Gen:
         return n.removesuffix("_ex")
 
     @staticmethod
-    def stub(name: str, parts: list[str], ret: str, doc: str, ind: str) -> str:
+    def stub(
+        name: str, parts: list[str], ret: str, doc: str, ind: str, dep: str = ""
+    ) -> str:
         first = doc.split("\n\n")[0].replace("\n", " ").strip() if doc else ""
         d = f'\n{ind}    """{first}"""' if first else ""
-        return f"{ind}def {name}({', '.join(parts)}) -> {ret}:{d if d else ' ...'}"
+        deco = f"{ind}@deprecated({dep!r})\n" if dep else ""
+        return (
+            f"{deco}{ind}def {name}({', '.join(parts)}) -> {ret}:{d if d else ' ...'}"
+        )
 
     # -- methods and functions --------------------------------------------------
 
@@ -1937,14 +1957,15 @@ class Gen:
         if doc:
             lines.append(f'{ind}    """{doc}"""')
         lines += [f"{ind}    {b}" for b in body]
+        dep = deprecation(fn)
         if is_method:
             self.methods.append("\n".join(lines))
             self.stub_methods.append(
-                self.stub(name, ["self"] + sparts, stype, doc, "    ")
+                self.stub(name, ["self"] + sparts, stype, doc, "    ", dep)
             )
         else:
             self.funcs.append("\n".join(lines))
-            self.stub_funcs.append(self.stub(name, sparts, stype, doc, ""))
+            self.stub_funcs.append(self.stub(name, sparts, stype, doc, "", dep))
         self.wrapped.append((fname, ("Context." if is_method else "cui.") + name))
 
     # -- scopes -------------------------------------------------------------------
