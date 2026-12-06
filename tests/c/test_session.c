@@ -290,15 +290,15 @@ TEST(selection_copies_text) {
 }
 
 TEST(fast_output_is_not_paced_by_frames) {
-    /* One drain reads one pty buffer (1 KB on macOS, 4 KB on Linux). A pump that
-       waits for refills within its budget reads many; byte count, not wall time,
-       so a slow runner does not fail it. */
+    /* A pump that stops at the first empty read gets what the kernel buffered:
+       under 1 KB on macOS, 10-40 KB on Linux (measured). One that waits for refills
+       reads to max. Bytes, not wall time, so a slow runner does not fail it. */
     char *argv[] = {"sh", "-c", "seq 1 200000", NULL};
     session s;
     CHECK(session_open(&s, argv, NULL, 80, 24) == 0);
     struct pollfd pfd = {.fd = s.pty.fd, .events = POLLIN};
     CHECK(poll(&pfd, 1, 5000) == 1); /* the pump returns at once with nothing pending */
-    CHECK(session_pump(&s, 1 << 20, 250) > 64 * 1024);
+    CHECK(session_pump(&s, 1 << 20, 1000) > 256 * 1024);
     for (double end = now() + 30; !s.exited && now() < end; ) pump_once(&s);
     CHECK(s.exited);
     char *text = session_format(&s, false);
