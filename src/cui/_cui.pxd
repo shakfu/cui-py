@@ -97,6 +97,7 @@ cdef extern from "cui/cui.h" nogil:
         cui_accent accent
         cbool no_default_fonts
         cui_direction direction
+        cbool load_system_cjk
     cui_ctx * cui_create(const cui_ctx_desc * desc)
     void cui_destroy(cui_ctx * ui)
     void cui_set_renderer(cui_ctx * ui, const cui_renderer_iface * renderer)
@@ -185,6 +186,12 @@ cdef extern from "cui/cui.h" nogil:
         CUI_KEY_F10
         CUI_KEY_F11
         CUI_KEY_F12
+        CUI_KEY_LEFT_BRACKET
+        CUI_KEY_RIGHT_BRACKET
+        CUI_KEY_SEMICOLON
+        CUI_KEY_APOSTROPHE
+        CUI_KEY_BACKSLASH
+        CUI_KEY_GRAVE
         CUI_KEY_COUNT
     ctypedef enum cui_mod:
         CUI_MOD_SHIFT
@@ -247,6 +254,14 @@ cdef extern from "cui/cui.h" nogil:
     int cui_dropped_file_count(cui_ctx * ui)
     const char * cui_dropped_file(cui_ctx * ui, int index)
     cbool cui_file_drag_active(cui_ctx * ui)
+    ctypedef struct cui_window_frame:
+        cbool maximized
+        cbool resizable
+    ctypedef enum cui_window_button:
+        CUI_WINDOW_BUTTON_MINIMIZE
+        CUI_WINDOW_BUTTON_MAXIMIZE
+        CUI_WINDOW_BUTTON_RESTORE
+        CUI_WINDOW_BUTTON_CLOSE
     ctypedef struct cui_platform_iface:
         void * user
         void (*set_clipboard)(void *, const char *)
@@ -254,7 +269,14 @@ cdef extern from "cui/cui.h" nogil:
         void (*set_cursor)(void *, cui_cursor)
         void (*set_text_input_rect)(void *, cui_rect)
         cbool (*draw_emoji)(void *, const char *, int, int, unsigned char *)
+        cbool (*window_frame)(void *, cui_window_frame *)
+        void (*window_button)(void *, cui_window_button)
     void cui_set_platform(cui_ctx * ui, const cui_platform_iface * platform)
+    ctypedef enum cui_title_bar_hit:
+        CUI_TITLE_BAR_NONE
+        CUI_TITLE_BAR_CAPTION
+        CUI_TITLE_BAR_MAXIMIZE
+    cui_title_bar_hit cui_title_bar_hit_test(cui_ctx * ui, float x, float y)
     void cui_set_cursor(cui_ctx * ui, cui_cursor cursor)
     cui_cursor cui_get_cursor(cui_ctx * ui)
     void cui_set_clipboard_text(cui_ctx * ui, const char * text)
@@ -312,6 +334,7 @@ cdef extern from "cui/cui.h" nogil:
         const char * weekday_short[7]
         const char * weekday_min[7]
         const char * today
+        cbool day_first
     void cui_set_strings(cui_ctx * ui, const cui_strings * strings)
     const cui_strings * cui_get_strings(cui_ctx * ui)
     cui_color cui_token_color(cui_ctx * ui, cui_token token)
@@ -330,6 +353,7 @@ cdef extern from "cui/cui.h" nogil:
     cui_font cui_font_load_file(cui_ctx * ui, const char * path)
     void cui_font_set_role(cui_ctx * ui, cui_font role, cui_font font)
     void cui_font_add_fallback(cui_ctx * ui, cui_font font, cui_font fallback)
+    cui_font cui_font_add_system_fallback(cui_ctx * ui)
     ctypedef struct cui_text_metrics:
         float width
         float height
@@ -465,6 +489,10 @@ cdef extern from "cui/cui.h" nogil:
     cbool cui_is_disabled(cui_ctx * ui)
     void cui_push_disabled(cui_ctx * ui, cbool disabled)
     void cui_pop_disabled(cui_ctx * ui)
+    void cui_set_click_on_press(cui_ctx * ui, cbool enabled)
+    cbool cui_is_click_on_press(cui_ctx * ui)
+    void cui_push_click_on_press(cui_ctx * ui, cbool enabled)
+    void cui_pop_click_on_press(cui_ctx * ui)
     void cui_push_focus_scope(cui_ctx * ui, cui_id id, cbool active)
     void cui_pop_focus_scope(cui_ctx * ui)
     ctypedef enum cui_text_align:
@@ -616,6 +644,8 @@ cdef extern from "cui/cui.h" nogil:
         cui_tabs_variant variant
         const char * const * icons
         cbool full_width
+        const char * const * badges
+        cui_control_size size
     cbool cui_tabs_ex(cui_ctx * ui, const char * id, const char * const * items, int count, int * index, const cui_tabs_opts * opts)
     ctypedef struct cui_nav_opts:
         int _
@@ -819,6 +849,7 @@ cdef extern from "cui/cui.h" nogil:
         const char * icon
         cui_size width
         cbool lower_is_better
+        cui_color color
     void cui_metric_ex(cui_ctx * ui, const char * label, const char * value, const cui_metric_opts * opts)
     void cui_meter(cui_ctx * ui, const char * label, float used, float total, const char * unit)
     cbool cui_accordion_begin(cui_ctx * ui, const char * title, cbool * open)
@@ -846,6 +877,7 @@ cdef extern from "cui/cui.h" nogil:
         cui_size width
         cui_text_align align
         cbool sortable
+        cbool descending_first
     ctypedef struct cui_table_sort:
         int column
         cbool descending
@@ -856,8 +888,14 @@ cdef extern from "cui/cui.h" nogil:
         cbool striped
         cbool compact
         cbool selectable
+        cbool plain
     cbool cui_table_begin_ex(cui_ctx * ui, const char * id, const cui_table_column * columns, int column_count, const cui_table_opts * opts)
     cbool cui_table_row(cui_ctx * ui, cbool selected)
+    void cui_table_reveal_row(cui_ctx * ui, int row)
+    ctypedef struct cui_table_group_row_opts:
+        int _
+        cbool disabled
+    cbool cui_table_group_row_ex(cui_ctx * ui, cbool * open, const cui_table_group_row_opts * opts)
     void cui_table_cell(cui_ctx * ui)
     void cui_table_cell_text(cui_ctx * ui, const char * text)
     void cui_table_end(cui_ctx * ui)
@@ -922,6 +960,7 @@ cdef extern from "cui/cui.h" nogil:
     cui_texture cui_image_create(cui_ctx * ui, int w, int h, const void * rgba)
     void cui_image_update(cui_ctx * ui, cui_texture tex, int x, int y, int w, int h, const void * rgba, int stride)
     cui_texture cui_image_load(cui_ctx * ui, const char * path, int * w, int * h)
+    cui_texture cui_image_load_memory(cui_ctx * ui, const void * data, size_t size, int * w, int * h)
     void cui_image_destroy(cui_ctx * ui, cui_texture tex)
     ctypedef struct cui_image_opts:
         int _
@@ -956,6 +995,7 @@ cdef extern from "cui/cui.h" nogil:
         const char * group
         const char * shortcut
     int cui_command_palette(cui_ctx * ui, cbool * open, const cui_command * commands, int count)
+    const char * cui_command_palette_query(cui_ctx * ui)
     ctypedef struct cui_choice:
         const char * title
         const char * description
@@ -1078,6 +1118,7 @@ cdef extern from "cui/cui.h" nogil:
         cbool sortable
         cbool fixed
         int priority
+        cbool descending_first
     ctypedef struct cui_grid_opts:
         int _
         cui_size width
@@ -1220,7 +1261,11 @@ cdef extern from "cui/cui.h" nogil:
         int _
         int expand_depth
         float max_height
+        int max_nodes
+        cbool plain
     cbool cui_json_view_ex(cui_ctx * ui, const char * id, const char * json, const cui_json_opts * opts)
+    const char * cui_json_view_selected_path(cui_ctx * ui, const char * id)
+    const char * cui_json_view_selected_value(cui_ctx * ui, const char * id)
     ctypedef struct cui_markdown_opts:
         int _
         cui_size width
@@ -1854,6 +1899,7 @@ cdef extern from "cui/cui.h" nogil:
         float hour_height
         cui_size height
         cbool read_only
+        cbool plain
     int cui_week_calendar_ex(cui_ctx * ui, const char * id, cui_date week_start, cui_cal_event * events, int count, const cui_week_opts * opts)
     ctypedef struct cui_month_event:
         const char * title
@@ -1899,6 +1945,7 @@ cdef extern from "cui/cui.h" nogil:
         cui_size height
         int today
         cbool read_only
+        cbool plain
     int cui_gantt_ex(cui_ctx * ui, const char * id, cui_gantt_task * tasks, int count, cui_date origin, int days, const cui_gantt_opts * opts)
     ctypedef struct cui_hover_card_opts:
         int _
@@ -2130,6 +2177,7 @@ cdef extern from "cui/cui.h" nogil:
         float max_zoom
         cbool no_grid
         cbool minimap
+        cbool plain
     cbool cui_node_editor_begin_ex(cui_ctx * ui, const char * id, cui_node_view * view, const cui_node_editor_opts * opts)
     void cui_node_editor_end(cui_ctx * ui)
     ctypedef struct cui_node_opts:
@@ -2149,6 +2197,73 @@ cdef extern from "cui/cui.h" nogil:
     cbool cui_node_link_created(cui_ctx * ui, int * from_pin, int * to_pin)
     cbool cui_node_link_removed(cui_ctx * ui, int * link_id)
     cbool cui_node_deleted(cui_ctx * ui, int * node_id)
+    ctypedef enum cui_board_path:
+        CUI_BOARD_CURVE
+        CUI_BOARD_STRAIGHT
+        CUI_BOARD_ELBOW
+    ctypedef enum cui_board_dash:
+        CUI_BOARD_SOLID
+        CUI_BOARD_DASHED
+        CUI_BOARD_DOTTED
+    ctypedef enum cui_board_cap:
+        CUI_BOARD_CAP_NONE
+        CUI_BOARD_CAP_ARROW
+        CUI_BOARD_CAP_DOT
+    ctypedef struct cui_board_opts:
+        int _
+        cui_size width
+        cui_size height
+        float min_zoom
+        float max_zoom
+        float snap
+        cbool no_grid
+        cbool minimap
+        cbool drag_selects
+        cbool read_only
+        cbool no_connect
+    cbool cui_board_begin_ex(cui_ctx * ui, const char * id, cui_node_view * view, const cui_board_opts * opts)
+    void cui_board_end(cui_ctx * ui)
+    ctypedef struct cui_board_item_opts:
+        int _
+        cui_color fill
+        cui_tone tone
+        cui_color border
+        float border_width
+        float radius
+        float pad
+        float min_width
+        float min_height
+        cbool fixed_size
+        cbool locked
+    cbool cui_board_item_begin_ex(cui_ctx * ui, int item_id, cui_rect * rect, const cui_board_item_opts * opts)
+    void cui_board_item_end(cui_ctx * ui)
+    cbool cui_board_selected(cui_ctx * ui, int item_id)
+    ctypedef struct cui_board_link_opts:
+        int _
+        cui_board_path path
+        cui_board_dash dash
+        cui_board_cap start_cap
+        cui_board_cap end_cap
+        const char * label
+        char * label_edit
+        size_t label_cap
+        float width
+        cui_color color
+        cui_tone tone
+    cbool cui_board_link_ex(cui_ctx * ui, int link_id, int from_item, int to_item, const cui_board_link_opts * opts)
+    cbool cui_board_item_deleted(cui_ctx * ui, int * item_id)
+    cbool cui_board_link_removed(cui_ctx * ui, int * link_id)
+    cbool cui_board_label_changed(cui_ctx * ui, int * link_id)
+    cbool cui_board_link_created(cui_ctx * ui, int * from_item, int * to_item)
+    cbool cui_board_link_dropped(cui_ctx * ui, int * from_item, float * x, float * y)
+    cbool cui_board_activated(cui_ctx * ui, int * item_id, float * x, float * y)
+    ctypedef struct cui_board_target:
+        int item
+        int link
+        float x
+        float y
+    cbool cui_board_menu_begin(cui_ctx * ui, const char * id, cui_board_target * target)
+    void cui_board_menu_end(cui_ctx * ui)
     ctypedef struct cui_menu_bar_opts:
         int _
         cbool no_border
@@ -2212,6 +2327,14 @@ cdef extern from "cui/cui.h" nogil:
         cbool indeterminate
         float width
     void cui_status_bar_progress_ex(cui_ctx * ui, float value, const cui_status_progress_opts * opts)
+    ctypedef struct cui_title_bar_opts:
+        int _
+        const char * icon
+        const char * title
+        cbool no_border
+        cbool no_window_buttons
+    void cui_title_bar_begin(cui_ctx * ui, const char * id, const cui_title_bar_opts * opts)
+    void cui_title_bar_end(cui_ctx * ui)
     ctypedef struct cui_doc_tab:
         const char * title
         const char * icon
@@ -2406,11 +2529,17 @@ cdef extern from "cui/cui.h" nogil:
         float height
         float row_height
         double min_range
+        const cui_color * colors
+        int color_count
+        double clock_epoch
+        cbool utc
     ctypedef struct cui_flame_result:
         cbool selection_changed
         cbool view_changed
         int hovered
         int zoomed
+        cbool has_hover_time
+        double hover_time
     cui_flame_result cui_flame_graph_ex(cui_ctx * ui, const char * id, const cui_flame_span * spans, int count, cui_flame_view * view, int * selected, const cui_flame_opts * opts)
     void cui_flame_sort(cui_flame_span * spans, int count)
     cui_rect cui_flame_span_rect(cui_ctx * ui, cui_id flame, const cui_flame_span * span)
@@ -2763,15 +2892,24 @@ cdef extern from "cui/cui.h" nogil:
         const char * label
         const char * detail
         cui_tone tone
+    ctypedef enum cui_graph_edge_style:
+        CUI_GRAPH_EDGE_SOLID
+        CUI_GRAPH_EDGE_DASHED
+        CUI_GRAPH_EDGE_DOTTED
     ctypedef struct cui_graph_edge:
         int from_ "from"
         int to
+        float weight
+        const char * label
+        cui_graph_edge_style style
+        cui_tone tone
     ctypedef struct cui_graph_opts:
         int _
         cui_size width
         float height
         cbool top_down
         int * selected
+        cbool plain
     ctypedef struct cui_graph_result:
         int clicked
         int activated
@@ -2832,11 +2970,19 @@ cdef extern from "cui/cui.h" nogil:
         int marker_count
         const cui_trace_link * links
         int link_count
+        const cui_color * colors
+        int color_count
+        double clock_epoch
+        cbool utc
+        float gutter_width
     ctypedef struct cui_trace_result:
         cbool selection_changed
         cbool view_changed
         int hovered
         int hovered_link
+        int hovered_track
+        cbool has_hover_time
+        double hover_time
     cui_trace_result cui_trace_view_ex(cui_ctx * ui, const char * id, cui_trace_track * tracks, int track_count, const cui_trace_span * spans, int span_count, cui_trace_view * view, int * selected, const cui_trace_opts * opts)
     void cui_trace_sort(cui_trace_span * spans, int count)
     cui_rect cui_trace_span_rect(cui_ctx * ui, cui_id trace, const cui_trace_span * span)
@@ -2962,6 +3108,7 @@ cdef extern from "cui/cui.h" nogil:
         float height
         float low
         float high
+        cbool plain
     ctypedef struct cui_coverage_result:
         int activated
         float lines
@@ -3238,6 +3385,7 @@ cdef extern from "cui/cui.h" nogil:
     void cui_request_component_focus(cui_ctx * ui, cui_id id)
     cbool cui_component_has_input(cui_ctx * ui, cui_id id)
     cui_id cui_focused_id(cui_ctx * ui)
+    void cui_focus_id(cui_ctx * ui, cui_id id)
     cbool cui_window_focused(cui_ctx * ui)
     cbool cui_focus_visible(cui_ctx * ui, cui_id id)
     void * cui_frame_alloc(cui_ctx * ui, size_t size)
@@ -3277,6 +3425,16 @@ cdef extern from "cui/cui.h" nogil:
         cui_texture texture
         uint32_t index_offset
         uint32_t index_count
+    ctypedef struct cui_scroll_blit:
+        cui_id id
+        int x0
+        int y0
+        int x1
+        int y1
+        int dy_px
+        int scroll_y_px
+        int cmd_first
+        int cmd_last
     ctypedef struct cui_draw_data:
         const cui_vertex * vertices
         int vertex_count
@@ -3288,6 +3446,8 @@ cdef extern from "cui/cui.h" nogil:
         int height_px
         cui_color clear_color
         cui_texture font_atlas
+        const cui_scroll_blit * scroll_blits
+        int scroll_blit_count
     const cui_draw_data * cui_get_draw_data(cui_ctx * ui)
 
 cdef extern from "cui/cui_render.h" nogil:
@@ -3317,6 +3477,7 @@ cdef extern from "cui/cui_render.h" nogil:
         unsigned long window
         int width
         int height
+        void * wl_surface
     cui_gpu_renderer * cui_gpu_create(void * window, cbool vsync)
     void cui_gpu_destroy(cui_gpu_renderer * r)
     cui_renderer_iface cui_gpu_iface(cui_gpu_renderer * r)
@@ -3334,6 +3495,15 @@ cdef extern from "cui/cui_app.h" nogil:
         CUI_WINDOW_NORMAL
         CUI_WINDOW_MAXIMIZED
         CUI_WINDOW_MINIMIZED
+        CUI_WINDOW_FULLSCREEN
+    ctypedef enum cui_window_backdrop:
+        CUI_BACKDROP_NONE
+        CUI_BACKDROP_TRANSLUCENT
+        CUI_BACKDROP_BLUR
+        CUI_BACKDROP_BLUR_ALWAYS
+        CUI_BACKDROP_WINDOW
+        CUI_BACKDROP_SIDEBAR
+        CUI_BACKDROP_POPOVER
     ctypedef struct cui_window_placement:
         int x
         int y
@@ -3357,24 +3527,42 @@ cdef extern from "cui/cui_app.h" nogil:
         cbool follow_system_theme
         const char * app_id
         const cui_window_placement * placement
+        cbool custom_title_bar
+        cbool load_system_cjk
+        cbool fullscreen
     cui_app * cui_app_create(const cui_app_desc * desc)
+    cui_app * cui_app_create_with_backdrop(const cui_app_desc * desc, cui_window_backdrop backdrop, uint8_t backdrop_opacity)
     void cui_app_destroy(cui_app * app)
     cbool cui_app_frame(cui_app * app)
     cui_ctx * cui_app_ui(cui_app * app)
+    void cui_app_wake(cui_app * app)
     int cui_app_run(const cui_app_desc * desc, void (*frame)(cui_ctx *, void *), void * user)
+    int cui_app_run_with_backdrop(const cui_app_desc * desc, cui_window_backdrop backdrop, uint8_t backdrop_opacity, void (*frame)(cui_ctx *, void *), void * user)
+    void cui_app_set_live_frame(cui_app * app, void (*frame)(cui_ctx *, void *), void * user)
     void cui_app_quit(cui_app * app)
+    void cui_app_set_intercept_close(cui_app * app, cbool intercept)
+    cbool cui_app_close_requested(cui_app * app)
     void cui_app_set_title(cui_app * app, const char * title)
+    cbool cui_app_set_custom_title_bar(cui_app * app, cbool custom)
+    cbool cui_app_custom_title_bar(cui_app * app)
+    cbool cui_app_set_backdrop(cui_app * app, cui_window_backdrop backdrop)
+    cui_window_backdrop cui_app_backdrop(cui_app * app)
+    void cui_app_set_backdrop_opacity(cui_app * app, uint8_t opacity)
+    uint8_t cui_app_backdrop_opacity(cui_app * app)
     void cui_app_set_size(cui_app * app, int width, int height)
     cui_vec2 cui_app_size(cui_app * app)
     void cui_app_maximize(cui_app * app)
     void cui_app_minimize(cui_app * app)
+    void cui_app_fullscreen(cui_app * app)
     void cui_app_restore(cui_app * app)
     cui_window_state cui_app_window_state(cui_app * app)
     void cui_app_set_position(cui_app * app, int x, int y)
     cbool cui_app_placement(cui_app * app, cui_window_placement * out)
     void cui_app_follow_system_theme(cui_app * app, cbool follow)
     cbool cui_app_is_software(cui_app * app)
+    void cui_app_set_sw_threads(cui_app * app, int threads)
     void * cui_app_native_window(cui_app * app)
+    void * cui_app_native_display(cui_app * app)
     const char * cui_app_backend(cui_app * app)
     ctypedef enum cui_file_dialog_kind:
         CUI_FILE_OPEN

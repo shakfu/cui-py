@@ -1,6 +1,6 @@
 # Known issues
 
-## Two component types with state of equal size can share an id (CUI 1.4.0, 1.5.0)
+## Two component types with state of equal size can share an id (CUI 1.4.0 to 1.6.0)
 
 CUI keeps per-id state that any component can claim. Stock CUI hands an existing entry to whichever component asks next. A second type with the same id then reads the first one's struct and can free its pointers.
 

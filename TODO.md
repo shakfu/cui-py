@@ -2,7 +2,7 @@
 
 ## Open
 
-- [ ] File `docs/dev/issues/cui-state-reset.md` upstream. Drop `thirdparty/patches/cui-state-reset.patch` once CUI fixes it. Past 1.5.0, replace it with `docs/dev/issues/cui-state-reset.patch`: the 1.5.0 patch makes `json_view_selected_path` and `_value` return empty strings.
+- [ ] File `docs/dev/issues/cui-state-reset.md` upstream. Drop `thirdparty/patches/cui-state-reset.patch` once CUI fixes it.
 
 - [ ] Positional string parameters accept `None` only where CUI documents NULL. Today every positional string rejects `None`.
 
@@ -16,16 +16,11 @@ Carried over from cui-repl's TODO; `docs/dev/terminal.md` has the design.
 
 - [ ] Word and line selection: double- and triple-click through `ghostty_selection_gesture_*`. It may replace part of the drag code in `term_view.c`.
 
-- [ ] Cross-thread wake. Replace the 10 Hz idle poll (2.7% of one core) with a reader thread that wakes the event loop.
-  - Preferred: a CUI patch adding a thread-safe `cui_app_wake`.
-  - Fallback: post an `NSEvent` on macOS and an X11 `ClientMessage` on Linux from `cuix.c`.
-  - Keep the 8 ms per-frame read budget; keep `fast_output_is_not_paced_by_frames` passing.
-
 - [ ] Embed in myra-ui as a dock panel, started in myra-ui's `s.cwd`. `csrc/term/CMakeLists.txt` builds `cuiterm` given a `cui` target. Zig stays optional in myra: a `MYRA_UI_TERMINAL` option, off by default. Hang up the child when the panel closes; restart it on reopen.
 
 - [ ] Real bold and italic faces instead of overstrike and upright text.
 
-- [ ] Keys CUI has no code for (`[ ] ; ' \ \``, Insert, keypad), so Ctrl+[ and the like can be sent.
+- [ ] Insert and keypad keys. CUI has no code for them.
 
 - [ ] IME composition, OSC 52 clipboard, hyperlinks.
 

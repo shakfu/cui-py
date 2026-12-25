@@ -1,6 +1,8 @@
 """The native app layer. Opens a hidden window, so it runs only with CUI_WINDOW_TESTS=1."""
 
 import os
+import threading
+import time
 
 import pytest
 
@@ -71,3 +73,70 @@ def test_window_state_and_placement() -> None:
         assert app.placement()[2:4] == (480, 320)  # the placement's size wins
     with pytest.raises(RuntimeError, match="closed"):
         app.placement()
+
+
+def test_wake_ends_the_wait() -> None:
+    with cui.App("test", 200, 100, hidden=True) as app:
+        assert app.frame()
+        for _ in range(5):  # until the window settles
+            app.ui.request_wakeup(0.01)
+            assert app.frame()
+        worker = threading.Timer(0.3, app.wake)
+        worker.start()
+        t = time.monotonic()
+        while worker.is_alive():  # a frame for another event may come first
+            app.ui.request_wakeup(10)
+            assert app.frame()
+        worker.join()
+        assert time.monotonic() - t < 5
+    with pytest.raises(RuntimeError, match="closed"):
+        app.wake()
+
+
+def test_window_options() -> None:
+    with cui.App("test", 200, 100, hidden=True, backdrop=cui.BACKDROP_NONE) as app:
+        assert app.frame()
+        assert app.backdrop() == cui.BACKDROP_NONE
+        assert not app.set_backdrop(99)
+        app.set_backdrop_opacity(128)
+        assert app.backdrop_opacity() == 128
+        with pytest.raises(OverflowError):
+            app.set_backdrop_opacity(256)
+        assert not app.custom_title_bar()
+        app.intercept_close()
+        assert not app.close_requested()
+        app.set_sw_threads(1)
+        assert app.frame()
+
+
+def test_run_calls_the_function_until_quit() -> None:
+    n = 0
+    with cui.App("test", 200, 100, hidden=True) as app:
+
+        def build(ui: cui.Context) -> None:
+            nonlocal n
+            ui.request_redraw()
+            n += 1
+            if n == 3:
+                app.quit()
+
+        app.run(build)
+        assert n == 3
+
+
+def test_app_cannot_be_closed_or_reentered_from_its_paint() -> None:
+    errors: list[str] = []
+
+    with cui.App("test", 200, 100, hidden=True) as app:
+
+        def paint(r: cui.Rect) -> None:
+            for fn in (app.close, app.frame):
+                try:
+                    fn()
+                except RuntimeError as e:
+                    errors.append(str(e))
+
+        assert app.frame()
+        app.ui.canvas("c", 10, 10, paint)
+        assert app.frame()
+    assert errors == ["the app is inside App.frame()"] * 2

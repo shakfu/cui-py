@@ -10,7 +10,7 @@ parameter. `tools/gen_bindings.py` records these facts in hand-written tables.
 
 ## Example: `cui_multi_select_ex`
 
-Vendored CUI v1.5.0, `include/cui/cui.h:2963`:
+CUI v1.5.0, `include/cui/cui.h:2963`:
 
 ```c
 CUI_API bool cui_multi_select_ex(cui_ctx *ui, const char *id,
@@ -78,7 +78,7 @@ cui_texture cui_image_load(cui_ctx *ui, const char *path, int *w, int *h);
 
 ## How much the tables decide
 
-Pointer sites in vendored v1.5.0: 398 parameters and options fields, excluding
+Pointer sites in v1.5.0: 398 parameters and options fields, excluding
 `const char *` and the options pointer. Measured by running the planner of
 `tools/gen_bindings.py` in memory, after every function was wrapped or excluded:
 

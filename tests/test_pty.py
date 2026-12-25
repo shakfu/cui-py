@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import threading
 import time
@@ -144,3 +145,40 @@ def test_missing_program_exits_127(ctx: cui.Context) -> None:
     with cui.Pty(["/nonexistent/program"]) as p:
         until(ctx, p, lambda: p.exited)
         assert p.exit_code == 127
+
+
+needs_window = pytest.mark.skipif(
+    not cui.PTY_AVAILABLE or os.environ.get("CUI_WINDOW_TESTS") != "1",
+    reason="opens a window with a pty; needs CUI_PY_PTY and CUI_WINDOW_TESTS=1",
+)
+
+
+@needs_window
+def test_output_wakes_a_waiting_app() -> None:
+    script = "sleep 1; echo late; exit 3"
+    with (
+        cui.App("test", 400, 300, hidden=True) as app,
+        cui.Pty(["/bin/sh", "-c", script]) as p,
+    ):
+        frames = 0
+        start = time.monotonic()
+        while not p.exited and app.frame():
+            app.ui.pty("t", p)
+            frames += 1
+        assert p.screen() == "late"
+        assert p.exit_code == 3
+        assert time.monotonic() - start < 4
+        assert frames < 40  # polling drew 60 a second
+
+
+@needs_window
+def test_app_and_pty_close_in_either_order(ctx: cui.Context) -> None:
+    script = "while :; do echo x; sleep 0.001; done"
+    with cui.Pty(["/bin/sh", "-c", script]) as p:
+        for _ in range(5):  # one pty, shown by one app after another
+            with cui.App("test", 200, 100, hidden=True) as app:
+                for _ in range(5):
+                    assert app.frame()
+                    app.ui.pty("t", p)
+            p.write("y")  # the app is gone, the pty lives on
+        run(ctx, lambda ui: ui.pty("t", p), 3)

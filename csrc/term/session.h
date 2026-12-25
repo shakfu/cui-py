@@ -26,6 +26,7 @@ typedef struct {
     char title[256];       /* OSC 0/2; empty when unset */
     bool title_changed;    /* set when title changes; the caller clears it */
     bool held;             /* mode 2026: the program asked us not to draw */
+    bool eof;              /* the last pump found the child side of the pty closed */
     bool exited;           /* the child exited and its output was drained */
 } session;
 

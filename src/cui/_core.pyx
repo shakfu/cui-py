@@ -740,9 +740,12 @@ cdef class TerminalBuffer(_Pinned):
 
 cdef extern from "cuipy_pty.h" nogil:
     ctypedef struct cuipy_pty
+    ctypedef struct cuipy_waker
     const cbool cuipy_pty_available
     cuipy_pty *cuipy_pty_open(char *const *argv, const char *cwd, float font_size)
-    void cuipy_pty_frame(cui_ctx *ui, cuipy_pty *p, const char *id)
+    cuipy_waker *cuipy_waker_new(cui_app *app)
+    void cuipy_waker_close(cuipy_waker *k)
+    void cuipy_pty_frame(cui_ctx *ui, cuipy_pty *p, const char *id, cuipy_waker *k)
     void cuipy_pty_send(cuipy_pty *p, const char *data, size_t n)
     char *cuipy_pty_screen(cuipy_pty *p, cbool selection)
     const char *cuipy_pty_title(cuipy_pty *p)
@@ -1041,6 +1044,7 @@ cdef class Context(_GenContext):
     cdef cui_sw_renderer *_sw
     cdef bint _owned
     cdef bint _have_draw
+    cdef cuipy_waker *_waker  # the App's, for a Pty's thread; NULL without a window
     cdef bytes _clipboard
     cdef _Mem _strings      # the cui_strings table CUI holds, or None
     cdef list _strings_keep  # its strings
@@ -1188,7 +1192,7 @@ cdef class Context(_GenContext):
         cdef const char *c_id = _cstr(self._keep, id)
         p._pin()
         self._pinned.append(p)
-        cuipy_pty_frame(self.ui, p.p, c_id)
+        cuipy_pty_frame(self.ui, p.p, c_id, self._waker)
 
     def set_input_hook(self, hook):
         """Calls `hook(InputEvent)` for each input event before CUI applies it; None removes it.
@@ -1315,6 +1319,22 @@ cdef class Context(_GenContext):
             self._images[t] = (w, h)
         return t, w, h
 
+    def image_load_memory(self, data not None):
+        """(texture, width, height) of the bytes of a PNG or JPEG file; texture 0 when it fails."""
+        self._need_alive()
+        cdef int w = 0
+        cdef int h = 0
+        cdef Py_buffer view
+        cdef cui_texture t
+        PyObject_GetBuffer(data, &view, PyBUF_SIMPLE)
+        try:
+            t = cui_image_load_memory(self.ui, view.buf, view.len, &w, &h)
+        finally:
+            PyBuffer_Release(&view)
+        if t:
+            self._images[t] = (w, h)
+        return t, w, h
+
     def image_destroy(self, tex):
         self._need_alive()
         self._images.pop(tex, None)
@@ -1403,6 +1423,27 @@ cdef class Context(_GenContext):
 WindowPlacement = _namedtuple("WindowPlacement", "x y width height state has_position")
 
 
+# Called by CUI inside cui_app_frame while the system holds the loop, as during a resize
+# drag on Windows and macOS. CUI began a frame before this and paints it after.
+cdef void _live_trampoline(cui_ctx *ui, void *user) noexcept with gil:
+    cdef App app = <App>user
+    cdef Context ctx = app._ui
+    ctx._frame_done()
+    if app._live_error is not None:
+        return
+    ctx._in_frame = True
+    try:
+        app._live(ctx)
+        if ctx._open_scopes:
+            raise RuntimeError(f"{ctx._open_scopes} scope(s) are still open")
+    except BaseException as e:
+        app._live_error = e
+    finally:
+        ctx._in_frame = False
+
+
+# __dealloc__ needs _ui to detach the context; see _ContextBase.
+@cython.no_gc_clear
 cdef class App:
     """A native window with an event loop.
 
@@ -1413,11 +1454,16 @@ cdef class App:
     cdef cui_app *app
     cdef Context _ui
     cdef list _strings
+    cdef bint _looping      # inside cui_app_frame
+    cdef object _live       # the live frame function, or None
+    cdef object _live_error
 
     def __init__(self, str title not None="CUI", int width=1080, int height=720, *,
                  int min_width=0, int min_height=0, bint fixed_size=False, bint continuous=False,
                  bint no_vsync=False, bint hidden=False, int renderer=0, int theme=0,
-                 int accent=0, bint follow_system_theme=False, app_id=None, placement=None):
+                 int accent=0, bint follow_system_theme=False, app_id=None, placement=None,
+                 bint custom_title_bar=False, bint fullscreen=False, backdrop=None,
+                 uint8_t backdrop_opacity=0):
         if self.app != NULL:
             raise RuntimeError("App.__init__ called twice")
         self._strings = []
@@ -1445,11 +1491,18 @@ cdef class App:
         d.follow_system_theme = follow_system_theme
         if app_id is not None:
             d.app_id = _cstr(self._strings, app_id)
-        self.app = cui_app_create(&d)
+        d.custom_title_bar = custom_title_bar
+        d.fullscreen = fullscreen
+        if backdrop is None:
+            self.app = cui_app_create(&d)
+        else:  # also for BACKDROP_NONE, which lets a later set_backdrop work on Windows
+            self.app = cui_app_create_with_backdrop(
+                &d, <cui_window_backdrop><int>backdrop, backdrop_opacity)
         if self.app == NULL:
             raise RuntimeError("could not create the window")
         self._ui = Context.__new__(Context)
         self._ui.ui = cui_app_ui(self.app)
+        self._ui._waker = cuipy_waker_new(self.app)
         self._ui._owned = False
 
     def __dealloc__(self):
@@ -1463,6 +1516,8 @@ cdef class App:
                 self._ui.ui = NULL
                 self._ui._in_frame = False
                 self._ui._frame_done()
+                cuipy_waker_close(self._ui._waker)
+                self._ui._waker = NULL
             cui_app_destroy(self.app)
             self.app = NULL
 
@@ -1473,14 +1528,21 @@ cdef class App:
 
     def close(self):
         """Destroys the window."""
+        self._need_idle()
         self._close()
 
     def __enter__(self):
         return self
 
     def __exit__(self, *exc):
+        self._need_idle()
         self._close()
         return False
+
+    cdef int _need_idle(self) except -1:
+        if self._looping:
+            raise RuntimeError("the app is inside App.frame()")
+        return 0
 
     @property
     def ui(self):
@@ -1492,16 +1554,22 @@ cdef class App:
         Returns False once the window is closed.
         """
         self._need_app()
+        self._need_idle()
         cdef Context ctx = self._ui
         if ctx._open_scopes:
             raise RuntimeError(f"{ctx._open_scopes} scope(s) are still open")
         ctx._in_frame = False
         ctx._paint_error = None
         cdef cbool ok
+        self._looping = True
         with nogil:
             ok = cui_app_frame(self.app)
+        self._looping = False
         ctx._frame_done()
         ctx._in_frame = ok
+        e, self._live_error = self._live_error, None
+        if e is not None:
+            raise e
         ctx._raise_paint_error()
         ctx._raise_input_error()
         return ok
@@ -1512,14 +1580,53 @@ cdef class App:
             yield self._ui
 
     def run(self, fn):
-        """Calls `fn(ui)` once per frame until the window closes."""
-        for ui in self.frames():
-            fn(ui)
+        """Calls `fn(ui)` once per frame until the window closes, also while it is resized."""
+        self.set_live_frame(fn)
+        try:
+            for ui in self.frames():
+                fn(ui)
+        finally:
+            if self.app != NULL:
+                self.set_live_frame(None)
+
+    def set_live_frame(self, fn):
+        """Calls `fn(ui)` for each new size while the user drags the window's edge; None stops.
+
+        For a loop over `frames()` on Windows and macOS, where the system holds the
+        loop meanwhile. Pass the function that builds the loop's components. An
+        exception in it is raised by `frame()` when the drag ends.
+        """
+        self._need_app()
+        if fn is not None and not callable(fn):
+            raise TypeError("fn must be callable or None")
+        self._live = fn
+        if fn is None:
+            cui_app_set_live_frame(self.app, NULL, NULL)
+        else:
+            cui_app_set_live_frame(self.app, _live_trampoline, <void *>self)
+
+    def wake(self):
+        """Ends the wait in `frame()`. The one App method another thread may call.
+
+        Join the thread before closing the app: `wake` raises once it is closed.
+        """
+        self._need_app()
+        cui_app_wake(self.app)
 
     def quit(self):
         """Ends the loop after this frame."""
         self._need_app()
         cui_app_quit(self.app)
+
+    def intercept_close(self, bint intercept=True):
+        """Keeps the loop running when the user closes the window; see `close_requested`."""
+        self._need_app()
+        cui_app_set_intercept_close(self.app, intercept)
+
+    def close_requested(self):
+        """True once after the user asked to close an intercepted window. `quit` closes it."""
+        self._need_app()
+        return cui_app_close_requested(self.app)
 
     def set_title(self, str title not None):
         self._need_app()
@@ -1541,13 +1648,18 @@ cdef class App:
         self._need_app()
         cui_app_minimize(self.app)
 
+    def fullscreen(self):
+        """Fills the display with the window's content; `restore` goes back."""
+        self._need_app()
+        cui_app_fullscreen(self.app)
+
     def restore(self):
-        """Undoes a maximize or a minimize."""
+        """Undoes a maximize, a minimize or a fullscreen."""
         self._need_app()
         cui_app_restore(self.app)
 
     def window_state(self):
-        """WINDOW_NORMAL, WINDOW_MAXIMIZED or WINDOW_MINIMIZED, as the system reports it now."""
+        """A WINDOW_* constant, such as WINDOW_FULLSCREEN, as the system reports it now."""
         self._need_app()
         return <int>cui_app_window_state(self.app)
 
@@ -1570,9 +1682,46 @@ cdef class App:
         self._need_app()
         cui_app_follow_system_theme(self.app, follow)
 
+    def set_custom_title_bar(self, bint custom):
+        """Switches between the system's title bar and `ui.title_bar`. False where unsupported.
+
+        Windows only.
+        """
+        self._need_app()
+        return cui_app_set_custom_title_bar(self.app, custom)
+
+    def custom_title_bar(self):
+        """True if the app draws the window's title bar."""
+        self._need_app()
+        return cui_app_custom_title_bar(self.app)
+
+    def set_backdrop(self, int backdrop):
+        """Puts a BACKDROP_* material behind the window. True if it is applied now."""
+        self._need_app()
+        return cui_app_set_backdrop(self.app, <cui_window_backdrop>backdrop)
+
+    def backdrop(self):
+        """The BACKDROP_* in use after any fallback; BACKDROP_NONE where unsupported."""
+        self._need_app()
+        return <int>cui_app_backdrop(self.app)
+
+    def set_backdrop_opacity(self, uint8_t opacity):
+        """Opacity of BACKDROP_TRANSLUCENT, 0 (transparent) to 255."""
+        self._need_app()
+        cui_app_set_backdrop_opacity(self.app, opacity)
+
+    def backdrop_opacity(self):
+        self._need_app()
+        return cui_app_backdrop_opacity(self.app)
+
     def is_software(self):
         self._need_app()
         return cui_app_is_software(self.app)
+
+    def set_sw_threads(self, int threads):
+        """Threads the software renderer draws with, 1 to 32. No effect on a GPU renderer."""
+        self._need_app()
+        cui_app_set_sw_threads(self.app, threads)
 
     def backend(self):
         self._need_app()

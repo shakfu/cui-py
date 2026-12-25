@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import threading
-import time
+from pathlib import Path
 
 import pytest
 
@@ -143,12 +143,14 @@ def test_closing_context_applies_queued_writes() -> None:
 def test_log_append_from_thread_during_frames(ctx: cui.Context) -> None:
     log = cui.LogBuffer(10_000, 1 << 20)
     n = 1000
+    drawn = threading.Event()
 
     def writer() -> None:
         for i in range(n):
             log.append(f"{i}")
-            if i % 50 == 0:
-                time.sleep(0.0005)  # spread the writes over many frames
+            if i % 50 == 49:  # wait for a frame, however slow the machine is
+                drawn.clear()
+                drawn.wait(10)
 
     t = threading.Thread(target=writer)
     frames = 0
@@ -159,8 +161,9 @@ def test_log_append_from_thread_during_frames(ctx: cui.Context) -> None:
         with ctx.frame():
             ctx.log_view("log", log, height=200)
         frames += 1
+        drawn.set()
     t.join()
-    assert frames > 5
+    assert frames >= n // 50
     run(ctx, lambda ui: ui.log_view("log", log, height=200))
     assert lines(log) == [str(i) for i in range(n)]
 
@@ -216,3 +219,13 @@ def test_terminal_ctrl_l_clears_buffer(ctx: cui.Context) -> None:
     click(ctx, build, 400, 100)
     key(ctx, build, cui.KEY_L, cui.MOD_CTRL)
     assert len(term) == 1
+
+
+def test_image_load_memory(ctx: cui.Context, tmp_path: Path) -> None:
+    path = tmp_path / "a.png"
+    cui.write_png(path, bytes(range(24)), 3, 2)
+    tex, w, h = ctx.image_load_memory(memoryview(path.read_bytes()))
+    assert tex and (w, h) == (3, 2)
+    ctx.image_update(tex, 0, 0, 3, 2, bytes(24))  # a texture of this context
+    assert ctx.image_load_memory(b"not an image") == (0, 0, 0)
+    assert ctx.image_load_memory(b"") == (0, 0, 0)

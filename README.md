@@ -1,8 +1,8 @@
 # cui-py
 
-Cython bindings for [CUI](https://github.com/yappologistic/CUI), an immediate-mode UI library in C99 with about 190 components. The distribution is `cui-py`; the import name is `cui`.
+Cython bindings for [CUI](https://github.com/yappologistic/CUI), an immediate-mode UI library in C99 with about 210 components. The distribution is `cui-py`; the import name is `cui`.
 
-CUI 1.5.0 is vendored in `thirdparty/cui` and compiled into the extension, so there are no runtime dependencies. Linux needs the X11 development headers to build (`libx11-dev`).
+CUI 1.6.0 is vendored in `thirdparty/cui` and compiled into the extension, so there are no runtime dependencies. Linux needs the X11 development headers to build (`libx11-dev`).
 
 Status: alpha. Tested on macOS (Cocoa, arm64, CPython 3.14). The CI workflows build macos, Linux and Windows.
 
@@ -77,7 +77,7 @@ make test
       term.write(f"\x1b[32mran\x1b[0m {r.command}\n")
   ```
 
-  A write made after the view in the same frame shows from the next frame. CUI cannot be woken from another thread, so call `ui.request_wakeup(seconds)` while a thread is writing.
+  A write made after the view in the same frame shows from the next frame. The thread calls `app.wake()` after it writes, so a waiting app draws the change.
 
 - **Lists.** A list of strings or floats replaces a C array and its count. A list of records replaces an array of structs. Each record can be a namedtuple (`cui.VizItem(label="a", value=3)`), a tuple, or a dict. Missing fields are zero.
 
@@ -172,7 +172,7 @@ The vendored CUI carries one patch, for state shared by two component types with
 
 ## Coverage
 
-The generator wraps 421 entries: 403 Context methods, including 53 scopes, and 18 module functions. Another 48 functions are wrapped by hand. [docs/dev/coverage.md](docs/dev/coverage.md) lists the 34 functions not wrapped yet and why, and the 12 options that have no keyword argument.
+The generator wraps 469 entries: 441 Context methods, including 58 scopes, and 28 module functions. Another 68 functions are wrapped by hand. [docs/dev/coverage.md](docs/dev/coverage.md) lists the 28 functions left out and why, and the options that have no keyword argument.
 
 ## Development
 

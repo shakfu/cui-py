@@ -10,14 +10,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `cui.tree_sort(nodes, root, cmp)` sorts every sibling list of a tree by `cmp(a, b)` over node indices, for `tree_table` users who sort each level themselves. It returns `(root, nodes)`, as `tree_move` does.
 
+- Bindings for what CUI 1.6 adds:
+  - `ui.board`, `board_item`, `board_link` and `board_menu`: boxes on a canvas that pans and zooms, joined by lines. An editable line label is a `TextBuffer`, passed as `label_edit`.
+  - `ui.title_bar`, `table_group_row`, `table_reveal_row`, `click_on_press_scope`, `focus_id`, `font_add_system_fallback`, `json_view_selected_path` / `_value` and `command_palette_query`.
+  - `ctx.image_load_memory(data)`: `image_load` for a PNG or JPEG file already in memory.
+  - `App.wake()`, the one `App` method another thread may call. It ends the wait in `frame()`, so a worker's result is drawn without polling.
+  - `App.intercept_close()` and `close_requested()`, to ask before the window closes.
+  - `App.set_live_frame(fn)`, which draws each size while the user drags the window's edge. `App.run` sets it for its own function, as `cui_app_run` does.
+  - `App.fullscreen()`, `set_backdrop()`, `set_custom_title_bar()` and `set_sw_threads()`, and the `App` arguments `fullscreen`, `backdrop`, `backdrop_opacity` and `custom_title_bar`. Backdrops and custom title bars work on Windows only.
+
+- `cui.Pty` sends Ctrl with `[ ] ; ' \` and the backquote, which CUI 1.6 gave key codes. Ctrl+[ is Escape, unless the program enabled the Kitty keyboard protocol. ghostty's encoder sends `CSI 91;5u` for it, which a shell's vi mode does not know.
+
 ### Changed
+
+- An idle `cui.Pty` in an `App` draws no frames: a thread waits for the child and wakes the window. It drew 10 a second, at 2.0% of one core on an M-series Mac, now 0.1%. The UI thread still does all reading, so a Pty with no view stalls its child as before. In a bare `Context`, which has no window to wake, the view still asks for frames on a timer.
+
+- CUI 1.6.0 ([release notes](https://github.com/yappologistic/CUI/releases/tag/v1.6.0)). Changes an app may notice:
+  - The wheel scrolls the rows of a flame graph, trace view or timeline editor that do not all fit, where it zoomed. Ctrl/Cmd and the wheel zooms.
+  - `App.window_state()` can return `WINDOW_FULLSCREEN`.
+  - Text events of an input hook no longer carry ASCII control characters; the key events do.
+- `cui-state-reset.patch` keeps the state entries whose size varies on purpose. CUI 1.6 stores the JSON viewer's folds and selection in such entries, and the 1.5.0 patch, which still applies cleanly, would have cleared them.
 
 - `tools/gen_bindings.py` stops when a declared function is in no table, in two, or a table names an undeclared function. Functions taking a callback parameter are now declared in `_cui.pxd`.
 - `Context.voice_orb` is marked `@deprecated` in `_core.pyi`, so type checkers flag its calls. CUI deprecates it in a comment on `cui_voice_orb_opts`; the generator now reads such notes from a function's options struct too.
 
 ### Fixed
 
+- Ctrl+I and Ctrl+M in a `cui.Pty` send Tab and Enter, unless the program enabled the Kitty keyboard protocol. ghostty's encoder sends `CSI 105;5u` and `CSI 109;5u`, which most programs do not know.
 - `docs/dev/coverage.md` reported every function as wrapped or excluded, but `cui_tree_sort` and `cui_log_appendv` were in neither. The generator dropped functions it could not declare and reported only the printf-style ones. `cui_log_appendv` is now excluded: it takes a `va_list`.
+- `App.close()` or `App.frame()` called from a paint callback or input hook raises `RuntimeError`. `close()` freed the window while `cui_app_frame` was still using it.
 
 ## [0.3.0]
 

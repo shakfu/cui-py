@@ -134,6 +134,140 @@ TEST(ctrl_and_special_keys_encode) {
     free(got);
 }
 
+TEST(ctrl_punctuation_encodes) {
+    rig r;
+    open_rig(&r, 7);
+    press(&r, CUI_KEY_LEFT_BRACKET, CUI_MOD_CTRL, NULL);  /* 1b */
+    press(&r, CUI_KEY_BACKSLASH, CUI_MOD_CTRL, NULL);     /* 1c */
+    press(&r, CUI_KEY_RIGHT_BRACKET, CUI_MOD_CTRL, NULL); /* 1d */
+    press(&r, CUI_KEY_LEFT_BRACKET, 0, "[");              /* typed: once, as text */
+    press(&r, CUI_KEY_SEMICOLON, CUI_MOD_SHIFT, ":");
+    press(&r, CUI_KEY_APOSTROPHE, 0, "'");
+    press(&r, CUI_KEY_GRAVE, 0, "`");
+    char *got = close_rig(&r);
+    CHECK_CONTAINS(got, "GOT[1b1c1d5b3a2760]");
+    free(got);
+}
+
+TEST(ctrl_i_and_m_are_tab_and_enter) {
+    rig r;
+    open_rig(&r, 2);
+    press(&r, CUI_KEY_I, CUI_MOD_CTRL, NULL);
+    press(&r, CUI_KEY_M, CUI_MOD_CTRL, NULL);
+    char *got = close_rig(&r);
+    CHECK_CONTAINS(got, "GOT[090d]");
+    free(got);
+}
+
+TEST(kitty_mode_tells_ctrl_keys_from_escape_tab_and_enter) {
+    rig r;
+    open_rig_with(&r, "printf '\\033[>1u'; ", 23);
+    press(&r, CUI_KEY_LEFT_BRACKET, CUI_MOD_CTRL, NULL); /* CSI 91;5u */
+    press(&r, CUI_KEY_I, CUI_MOD_CTRL, NULL);            /* CSI 105;5u */
+    press(&r, CUI_KEY_M, CUI_MOD_CTRL, NULL);            /* CSI 109;5u */
+    char *got = close_rig(&r);
+    CHECK_CONTAINS(got, "GOT[1b5b39313b35751b5b3130353b35751b5b3130393b3575]");
+    free(got);
+}
+
+static void count_wake(void *user) { __atomic_fetch_add((int *)user, 1, __ATOMIC_SEQ_CST); }
+
+/* Frames only on a wake or when CUI asks for one, as an app draws them. */
+static int frames_on_demand(rig *r, int *wakes, double seconds, bool (*done)(rig *)) {
+    int frames = 0, seen = __atomic_load_n(wakes, __ATOMIC_SEQ_CST);
+    double at = now();
+    for (double end = at + seconds; now() < end && !(done && done(r));) {
+        int w = __atomic_load_n(wakes, __ATOMIC_SEQ_CST);
+        float in = cui_next_wakeup(r->ui);
+        if (w == seen && !cui_needs_redraw(r->ui) && !(in >= 0 && now() - at >= in)) {
+            usleep(1000);
+            continue;
+        }
+        seen = w, at = now(), frames++;
+        frame(r);
+    }
+    return frames;
+}
+
+static bool has_exited(rig *r) { return r->s.exited; }
+static bool queue_empty(rig *r) { return !r->s.out_len; }
+
+static void open_watched(rig *r, char *script, int *wakes) {
+    char *argv[] = {"sh", "-c", script, NULL};
+    r->ui = cui_create(&(cui_ctx_desc){.theme = CUI_THEME_DARK});
+    cui_set_viewport(r->ui, 800, 400, 1);
+    CHECK(session_open(&r->s, argv, NULL, 80, 24) == 0);
+    CHECK(term_view_init(&r->v, &r->s, 13) == 0);
+    term_view_set_wake(&r->v, count_wake, wakes);
+    frame(r);
+}
+
+static void close_watched(rig *r) {
+    term_view_free(&r->v);
+    session_close(&r->s);
+    cui_destroy(r->ui);
+}
+
+TEST(watch_draws_output_and_nothing_when_idle) {
+    rig r;
+    int wakes = 0;
+    open_watched(&r, "sleep 1; printf late; sleep 5", &wakes);
+    frames_on_demand(&r, &wakes, 0.4, NULL); /* the size settles */
+    CHECK(frames_on_demand(&r, &wakes, 0.4, NULL) == 0);
+    frames_on_demand(&r, &wakes, 1.0, NULL);
+    char *text = session_format(&r.s, false);
+    CHECK_CONTAINS(text, "late");
+    free(text);
+    close_watched(&r);
+}
+
+TEST(watch_sees_exit_behind_a_background_job) {
+    rig r;
+    int wakes = 0;
+    open_watched(&r, "sleep 4 & sleep 0.2; exit 5", &wakes);
+    double t = now();
+    frames_on_demand(&r, &wakes, 3, has_exited);
+    CHECK(r.s.exited && session_exit_code(&r.s) == 5);
+    CHECK(now() - t < 2);
+    close_watched(&r);
+}
+
+TEST(watch_sees_exit_after_the_child_closes_the_pty) {
+    rig r;
+    int wakes = 0;
+    open_watched(&r, "exec <&- >&- 2>&-; sleep 0.8; exit 6", &wakes);
+    int frames = frames_on_demand(&r, &wakes, 3, has_exited);
+    CHECK(r.s.exited && session_exit_code(&r.s) == 6);
+    CHECK(frames < 100); /* the closed pty is always ready; it must not be watched */
+    close_watched(&r);
+}
+
+TEST(watch_flushes_input_once_the_child_reads) {
+    rig r;
+    int wakes = 0;
+    open_watched(&r, "stty raw -echo; sleep 0.6; cat >/dev/null", &wakes);
+    frames_on_demand(&r, &wakes, 0.3, NULL);
+    static char big[200000];
+    memset(big, 'x', sizeof big);
+    session_send(&r.s, big, sizeof big); /* more than a pty holds */
+    CHECK(r.s.out_len > 0);
+    term_view_watch(&r.v);
+    frames_on_demand(&r, &wakes, 4, queue_empty);
+    CHECK(r.s.out_len == 0);
+    close_watched(&r);
+}
+
+TEST(watch_ends_a_render_hold) {
+    rig r;
+    int wakes = 0;
+    open_watched(&r, "printf '\\033[?2026hheld'; sleep 5", &wakes);
+    frames_on_demand(&r, &wakes, 0.5, NULL);
+    CHECK(r.s.held);
+    float in = cui_next_wakeup(r.ui);
+    CHECK(in > 0 && in <= 1.02f);
+    close_watched(&r);
+}
+
 TEST(paste_shortcut_sends_clipboard) {
     rig r;
     snprintf(clip_in, sizeof clip_in, "hi");

@@ -7,6 +7,7 @@
 #include "cuix.h"
 
 #include <math.h>
+#include <poll.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37,6 +38,8 @@ int term_view_init(term_view *v, session *s, float font_size) {
 }
 
 void term_view_free(term_view *v) {
+    watch_free(v->watch);
+    v->watch = NULL;
     if (v->cells) ghostty_render_state_row_cells_free(v->cells);
     if (v->rows) ghostty_render_state_row_iterator_free(v->rows);
     if (v->rs) ghostty_render_state_free(v->rs);
@@ -45,6 +48,21 @@ void term_view_free(term_view *v) {
     v->paste = NULL;
     v->cells = NULL, v->rows = NULL, v->rs = NULL, v->line = NULL;
     v->line_cap = 0;
+}
+
+void term_view_set_wake(term_view *v, void (*wake)(void *user), void *user) {
+    if (v->wake == wake && v->wake_user == user) return;
+    if (v->watch) watch_disarm(v->watch);
+    v->wake = wake, v->wake_user = user;
+}
+
+/* A closed pty stays ready, so watching it would never sleep; poll until the child exits. */
+static bool watchable(const term_view *v) { return v->wake && v->watch && !v->s->eof && !v->s->exited; }
+
+void term_view_watch(term_view *v) {
+    if (!watchable(v)) return;
+    const session *s = v->s;
+    watch_arm(v->watch, s->pty.fd, (short)(POLLIN | (s->out_len ? POLLOUT : 0)), s->pty.pid, v->wake, v->wake_user);
 }
 
 /* ---- input ---- */
@@ -80,6 +98,12 @@ static GhosttyKey key_of(cui_key k, char *ch) {
     case CUI_KEY_COMMA: return *ch = ',', GHOSTTY_KEY_COMMA;
     case CUI_KEY_PERIOD: return *ch = '.', GHOSTTY_KEY_PERIOD;
     case CUI_KEY_SLASH: return *ch = '/', GHOSTTY_KEY_SLASH;
+    case CUI_KEY_LEFT_BRACKET: return *ch = '[', GHOSTTY_KEY_BRACKET_LEFT;
+    case CUI_KEY_RIGHT_BRACKET: return *ch = ']', GHOSTTY_KEY_BRACKET_RIGHT;
+    case CUI_KEY_SEMICOLON: return *ch = ';', GHOSTTY_KEY_SEMICOLON;
+    case CUI_KEY_APOSTROPHE: return *ch = '\'', GHOSTTY_KEY_QUOTE;
+    case CUI_KEY_BACKSLASH: return *ch = '\\', GHOSTTY_KEY_BACKSLASH;
+    case CUI_KEY_GRAVE: return *ch = '`', GHOSTTY_KEY_BACKQUOTE;
     default: return GHOSTTY_KEY_UNIDENTIFIED;
     }
 }
@@ -454,6 +478,8 @@ static void draw_row(cui_ctx *ui, const term_view *v, int n, float x0, float y, 
 
 static void paint(cui_ctx *ui, cui_rect rect, void *user) {
     term_view *v = *(term_view **)user;
+    /* the build saw last frame's size; resize the grid in the next one */
+    if (rect.w != v->rect.w || rect.h != v->rect.h) cui_request_redraw(ui);
     GhosttyRenderStateColors c = GHOSTTY_INIT_SIZED(GhosttyRenderStateColors);
     GhosttyRenderStateCursor cur = GHOSTTY_INIT_SIZED(GhosttyRenderStateCursor);
     if (ghostty_render_state_get(v->rs, GHOSTTY_RENDER_STATE_DATA_COLORS, &c) != GHOSTTY_SUCCESS) return;
@@ -533,7 +559,16 @@ void term_view_frame(cui_ctx *ui, term_view *v, const char *id) {
     if (!s->held) v->held_since = 0;
     if (!s->held || now - v->held_since > HOLD_MAX) ghostty_render_state_update(v->rs, s->term);
 
-    /* No thread wakes the window when the child writes, so poll: fast while
-       busy, slowly when idle. */
+    if (v->wake && !v->watch) v->watch = watch_new(); /* on failure the view polls */
+    if (watchable(v)) {
+        term_view_watch(v);
+        if (v->held_since) { /* the hold ends by itself, without output */
+            double left = HOLD_MAX - (now - v->held_since);
+            if (left >= 0) cui_request_wakeup(ui, (float)left + 0.01f);
+        }
+        return;
+    }
+    /* Nothing wakes the window when the child writes, so poll: fast while busy,
+       slowly when idle. */
     cui_request_wakeup(ui, n ? 0 : now - v->last_io < 1 ? 1 / 60.0f : 0.1f);
 }

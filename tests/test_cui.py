@@ -8,7 +8,7 @@ import cui
 
 
 def test_version() -> None:
-    assert cui.CUI_VERSION == "1.5.0"
+    assert cui.CUI_VERSION == "1.6.0"
     assert cui.__version__
 
 

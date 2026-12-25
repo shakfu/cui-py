@@ -123,6 +123,7 @@ size_t session_pump(session *s, size_t max, int budget_ms) {
         ghostty_terminal_vt_write(s->term, buf, (size_t)n);
         total += (size_t)n;
     }
+    s->eof = eof;
     /* A background job can hold the pty open after the shell exits; the shell's
        exit ends the session either way, once its output is read. */
     if ((eof || total == 0) && pty_poll_exit(&s->pty)) s->exited = true;
@@ -161,6 +162,13 @@ bool session_key(session *s, GhosttyKey key, GhosttyMods mods, const char *utf8)
     uint8_t buf[128];
     size_t n = 0;
     if (ghostty_key_encoder_encode(s->enc, s->ev, buf, sizeof buf, &n) != GHOSTTY_SUCCESS || !n) return false;
+    /* The encoder follows fixterms, but programs without the Kitty protocol know
+       Ctrl+[, Ctrl+I and Ctrl+M only as Escape, Tab and Enter. */
+    uint8_t kitty = 0;
+    ghostty_terminal_get(s->term, GHOSTTY_TERMINAL_DATA_KITTY_KEYBOARD_FLAGS, &kitty);
+    if (!kitty && n == 7 && !memcmp(buf, "\x1b[91;5u", n)) buf[0] = 0x1b, n = 1;
+    if (!kitty && n == 8 && !memcmp(buf, "\x1b[105;5u", n)) buf[0] = '\t', n = 1;
+    if (!kitty && n == 8 && !memcmp(buf, "\x1b[109;5u", n)) buf[0] = '\r', n = 1;
     to_bottom(s);
     session_send(s, buf, n);
     return true;

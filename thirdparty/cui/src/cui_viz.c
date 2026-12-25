@@ -440,7 +440,7 @@ int cui_calendar_heatmap_ex(cui_ctx *ui, const char *id_str, cui_date start, con
         cui_date dd = cui_date_from_days(base + p->hover);
         int wd = ((base + p->hover + 3) % 7 + 7) % 7;
         p->tip.alpha = st->hover_t; p->tip.x = ui->mx; p->tip.y = ui->my; p->tip.bounds = pr;
-        p->tip.title = cui__frame_printf(ui, "%s, %s %d, %d", cui__weekday_short(ui, wd), cui__month_short(ui, dd.month - 1), dd.day, dd.year);
+        p->tip.title = cui__frame_printf(ui, "%s, %s", cui__weekday_short(ui, wd), cui__date_mdy(ui, dd.month - 1, dd.day, dd.year));
         cui__tip_row(&p->tip, o->unit ? o->unit : "Value", cui__fmt_value(ui, o->format, values[p->hover]),
                      cui__heat_step(ui, p->base, cui__cal_level(values[p->hover], maxv)));
     }
@@ -2021,6 +2021,7 @@ typedef struct {
     const char *format;
     cui_color up, down;
     cui_id wheel; bool wheel_on;
+    float focus;                       /* keyboard focus ring alpha, drawn by the chart's own paint */
     cui__tip tip;
 } cui__cs_paint;
 
@@ -2144,6 +2145,7 @@ static void cui__paint_candles(cui_ctx *ui, cui_node *n, void *data) {
             cui__draw_text_at(ui, CUI_FONT_MEDIUM, fs, tag.x + 5, p->hover_y, CUI__AT_LEFT, cui_alpha(CUI_C(ui, BACKGROUND), p->tip.alpha), s, true);
         }
     }
+    if (p->focus > 0.01f) cui__draw_focus_ring(ui, r, n->radius, p->focus);
     cui__tip_draw(ui, &p->tip);
 }
 
@@ -2235,7 +2237,7 @@ int cui_candlestick_ex(cui_ctx *ui, const char *id_str, const cui_candle *candle
             if (i < o->overlays[s].count && o->overlays[s].values[i] == o->overlays[s].values[i]) { lo = CUI_MIN(lo, o->overlays[s].values[i]); hi = CUI_MAX(hi, o->overlays[s].values[i]); }
     }
     if (lo > hi) { lo = 0; hi = 1; }
-    if (hi - lo < 1e-6f) { lo -= 0.5f; hi += 0.5f; }
+    if (hi - lo < 1e-6f) { float w = CUI_MAX(0.5f, cui__least_span(lo, hi, 1)); lo -= w; hi += w; }
     float pad = (hi - lo) * 0.07f;
     lo -= pad; hi += pad;
     if (!(st->yhi > st->ylo) || r.active) { st->ylo = lo; st->yhi = hi; }
@@ -2322,8 +2324,8 @@ int cui_candlestick_ex(cui_ctx *ui, const char *id_str, const cui_candle *candle
                                                                       (double)(c->volume >= 1e6f ? c->volume / 1e6f : c->volume >= 1e4f ? c->volume / 1e3f : c->volume)), cui__rgba(0, 0, 0, 0));
     }
     if (r.hovered && !r.active) cui__set_cursor(ui, CUI_CURSOR_ARROW);
+    p->focus = r.focus_visible ? 1.0f : 0.0f;   /* cui__focus_ring would replace the chart's paint */
     int node = cui__viz_node(ui, id, o->width.kind ? o->width : CUI_FILL, CUI_PX(h), cui__paint_candles, p, hover >= 0);
     cui__mark_interactive(ui, node, CUI_IF_FOCUSABLE);
-    cui__focus_ring(ui, node, r.focus_visible ? 1.0f : 0.0f);
     return hover;
 }

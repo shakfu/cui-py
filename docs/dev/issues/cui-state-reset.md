@@ -1,12 +1,12 @@
 # Draft: upstream issue for yappologistic/CUI
 
-Not filed. Attach `docs/dev/issues/cui-state-reset.patch`, which is against master. cui-py carries the 1.5.0 version as `thirdparty/patches/cui-state-reset.patch`; it is not safe on master (see "Variable-size callers").
+Not filed. Attach `docs/dev/issues/cui-state-reset.patch`. It applies to 1.6.0, and cui-py carries the same patch as `thirdparty/patches/cui-state-reset.patch`.
 
 ---
 
 **Title:** `cui_state` hands one component's state to another type that reuses the id
 
-**Version:** master (094e16c), 1.5.0 (f9597a3) and 1.4.0 (5a9c12b). macOS arm64, Apple clang.
+**Version:** 1.6.0 (29d34e4), 1.5.0 (f9597a3) and 1.4.0 (5a9c12b). macOS arm64, Apple clang.
 
 `cui_state(ui, id, size)` returns the existing entry for `id` and grows it to `size`. It never checks that the caller is the same kind of component. If a second component type uses the same id, it reads the first one's bytes as its own struct, pointers included. In the repro, `cui__ne_dtor` frees bytes that `menu_bar` left where `cui__ne_state.set[]` keeps its arrays.
 

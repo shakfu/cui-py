@@ -137,3 +137,33 @@ def test_ref_written_after_the_call_returns(ctx: cui.Context) -> None:
         assert cur.value == -1
     with ctx.frame(), ctx.tree_table("t", cols, nodes, cursor=cui.Ref(0)):
         pass  # the frame keeps the unnamed Ref alive until end writes it
+
+
+def test_tab_badges_match_the_tabs(ctx: cui.Context) -> None:
+    with ctx.frame():
+        ctx.tabs("t", ["a", "b"], 0, badges=["", "3"], size=cui.SIZE_SM)
+        with pytest.raises(ValueError, match="badges needs 2 items"):
+            ctx.tabs("u", ["a", "b"], 0, badges=["3"])
+
+
+def test_flame_colors_replace_the_theme_series(ctx: cui.Context) -> None:
+    spans = [cui.FlameSpan(name="f", start=0.0, end=1.0)]
+
+    def pixels(colors: list[cui.Color] | None) -> bytes:
+        for _ in range(2):
+            with ctx.frame():
+                ctx.flame_graph("f", spans, {}, -1, colors=colors)
+        return ctx.render()
+
+    def reddest(px: bytes) -> int:
+        return max(r - b for r, b in zip(px[::4], px[2::4]))
+
+    # CUI mixes a span's color into the surface
+    assert reddest(pixels([cui.Color(255, 0, 0)])) > 60
+    assert reddest(pixels([cui.Color(0, 0, 255)])) < 10
+    assert pixels([]) == pixels(None)
+
+
+def test_buffer_option_takes_a_text_buffer(ctx: cui.Context) -> None:
+    with ctx.frame(), ctx.board("b", {}), pytest.raises(TypeError):
+        ctx.board_link(1, 1, 2, label_edit="text")  # type: ignore[arg-type]

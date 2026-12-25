@@ -124,7 +124,13 @@ KEY_F9 = 64
 KEY_F10 = 65
 KEY_F11 = 66
 KEY_F12 = 67
-KEY_COUNT = 68
+KEY_LEFT_BRACKET = 68
+KEY_RIGHT_BRACKET = 69
+KEY_SEMICOLON = 70
+KEY_APOSTROPHE = 71
+KEY_BACKSLASH = 72
+KEY_GRAVE = 73
+KEY_COUNT = 74
 MOD_SHIFT = 1
 MOD_CTRL = 2
 MOD_ALT = 4
@@ -146,6 +152,13 @@ INPUT_TEXT = 5
 INPUT_FOCUS = 6
 INPUT_TOUCH = 7
 INPUT_TOUCH_MOVE = 8
+WINDOW_BUTTON_MINIMIZE = 0
+WINDOW_BUTTON_MAXIMIZE = 1
+WINDOW_BUTTON_RESTORE = 2
+WINDOW_BUTTON_CLOSE = 3
+TITLE_BAR_NONE = 0
+TITLE_BAR_CAPTION = 1
+TITLE_BAR_MAXIMIZE = 2
 FONT_BODY = 0
 FONT_MEDIUM = 1
 FONT_DISPLAY = 2
@@ -306,6 +319,15 @@ GANTT_AUTO = 0
 GANTT_DONE = 1
 GANTT_ACTIVE = 2
 GANTT_PLANNED = 3
+BOARD_CURVE = 0
+BOARD_STRAIGHT = 1
+BOARD_ELBOW = 2
+BOARD_SOLID = 0
+BOARD_DASHED = 1
+BOARD_DOTTED = 2
+BOARD_CAP_NONE = 0
+BOARD_CAP_ARROW = 1
+BOARD_CAP_DOT = 2
 TOOLBAR_PLAIN = 0
 TOOLBAR_GROUPED = 1
 TOOLBAR_FLOATING = 2
@@ -349,6 +371,9 @@ QUERY_TEXT = 0
 QUERY_NUMBER = 1
 QUERY_CHOICE = 2
 QUERY_BOOL = 3
+GRAPH_EDGE_SOLID = 0
+GRAPH_EDGE_DASHED = 1
+GRAPH_EDGE_DOTTED = 2
 REGEX_ICASE = 1
 REGEX_MULTILINE = 2
 REGEX_DOTALL = 4
@@ -393,6 +418,14 @@ RENDERER_GPU = 3
 WINDOW_NORMAL = 0
 WINDOW_MAXIMIZED = 1
 WINDOW_MINIMIZED = 2
+WINDOW_FULLSCREEN = 3
+BACKDROP_NONE = 0
+BACKDROP_TRANSLUCENT = 1
+BACKDROP_BLUR = 2
+BACKDROP_BLUR_ALWAYS = 3
+BACKDROP_WINDOW = 4
+BACKDROP_SIDEBAR = 5
+BACKDROP_POPOVER = 6
 FILE_OPEN = 0
 FILE_SAVE = 1
 FILE_FOLDER = 2
@@ -417,7 +450,7 @@ COLOR_INFO = Color(18, 0xC5, 0x1D, 0)
 COLOR_HOVER = Color(25, 0xC5, 0x1D, 0)
 COLOR_SCRIM = Color(27, 0xC5, 0x1D, 0)
 VERSION_MAJOR = 1
-VERSION_MINOR = 5
+VERSION_MINOR = 6
 VERSION_PATCH = 0
 REGEX_GROUPS = 10
 FLAG_ENVS = 8
@@ -597,6 +630,7 @@ ApiParam = _record("ApiParam", ['name', 'in_', 'type', 'required', 'description'
 Aspect = _record("Aspect", ['w', 'h', 'label'])
 BlameCommit = _record("BlameCommit", ['hash', 'author', 'summary', 'time'])
 BlameResult = _record("BlameResult", ['clicked', 'hovered'])
+BoardTarget = _record("BoardTarget", ['item', 'link', 'x', 'y'])
 CalEvent = _record("CalEvent", ['title', 'detail', 'day', 'start', 'end', 'tone'])
 Candle = _record("Candle", ['open', 'high', 'low', 'close', 'volume'])
 ChartAnnotation = _record("ChartAnnotation", ['kind', 'x', 'y', 'label', 'detail', 'accent', 'color'])
@@ -627,17 +661,17 @@ FeatureFlagsResult = _record("FeatureFlagsResult", ['flag', 'env'])
 FileBrowserResult = _record("FileBrowserResult", ['picked', 'selected', 'navigated', 'error'])
 FileEntry = _record("FileEntry", ['name', 'dir', 'size', 'modified'])
 FilterField = _record("FilterField", ['name', 'icon', 'options'])
-FlameResult = _record("FlameResult", ['selection_changed', 'view_changed', 'hovered', 'zoomed'])
+FlameResult = _record("FlameResult", ['selection_changed', 'view_changed', 'hovered', 'zoomed', 'has_hover_time', 'hover_time'])
 FlameSpan = _record("FlameSpan", ['name', 'start', 'end', 'depth', 'color_key'])
 FlameView = _record("FlameView", ['start', 'end', 'scroll'])
 GanttTask = _record("GanttTask", ['name', 'owner', 'start', 'end', 'progress', 'tone', 'depends_on', 'milestone', 'state'])
 GaugeBand = _record("GaugeBand", ['to', 'tone', 'name'])
 GradientResult = _record("GradientResult", ['changed', 'added', 'removed', 'selected'])
 GradientStop = _record("GradientStop", ['pos', 'color'])
-GraphEdge = _record("GraphEdge", ['from_', 'to'])
+GraphEdge = _record("GraphEdge", ['from_', 'to', 'weight', 'label', 'style', 'tone'])
 GraphNode = _record("GraphNode", ['label', 'detail', 'tone'])
 GraphResult = _record("GraphResult", ['clicked', 'activated', 'hovered'])
-GridColumn = _record("GridColumn", ['title', 'width', 'align', 'sortable', 'fixed', 'priority'])
+GridColumn = _record("GridColumn", ['title', 'width', 'align', 'sortable', 'fixed', 'priority', 'descending_first'])
 HexResult = _record("HexResult", ['selection', 'selection_changed', 'edited', 'edit_offset', 'edit_length', 'hovered', 'copied'])
 HexSelection = _record("HexSelection", ['start', 'length', 'cursor'])
 HistogramSeries = _record("HistogramSeries", ['name', 'counts', 'tone'])
@@ -679,10 +713,10 @@ Source = _record("Source", ['title', 'url', 'snippet'])
 SpeedAction = _record("SpeedAction", ['icon', 'label'])
 StackFrame = _record("StackFrame", ['function', 'file', 'line', 'column', 'external', 'source', 'source_first'])
 StackTraceResult = _record("StackTraceResult", ['clicked'])
-Strings = _record("Strings", ['month', 'month_short', 'weekday', 'weekday_short', 'weekday_min', 'today'])
+Strings = _record("Strings", ['month', 'month_short', 'weekday', 'weekday_short', 'weekday_min', 'today', 'day_first'])
 SwipeAction = _record("SwipeAction", ['icon', 'label', 'tone'])
 TabBarItem = _record("TabBarItem", ['icon', 'label', 'badge'])
-TableColumn = _record("TableColumn", ['title', 'width', 'align', 'sortable'])
+TableColumn = _record("TableColumn", ['title', 'width', 'align', 'sortable', 'descending_first'])
 TableSort = _record("TableSort", ['column', 'descending'])
 TerminalResult = _record("TerminalResult", ['command', 'interrupt'])
 TestExplorerResult = _record("TestExplorerResult", ['selected', 'activated', 'run', 'run_all', 'passed', 'failed', 'skipped', 'total'])
@@ -701,7 +735,7 @@ TocItem = _record("TocItem", ['title', 'anchor', 'level'])
 TourStep = _record("TourStep", ['target', 'title', 'body', 'placement'])
 TraceLink = _record("TraceLink", ['from_', 'to', 'tone', 'width', 'dashed'])
 TraceMarker = _record("TraceMarker", ['name', 'time', 'tone'])
-TraceResult = _record("TraceResult", ['selection_changed', 'view_changed', 'hovered', 'hovered_link'])
+TraceResult = _record("TraceResult", ['selection_changed', 'view_changed', 'hovered', 'hovered_link', 'hovered_track', 'has_hover_time', 'hover_time'])
 TraceSpan = _record("TraceSpan", ['name', 'start', 'end', 'track', 'depth', 'color_key'])
 TraceTrack = _record("TraceTrack", ['name', 'collapsed'])
 TraceView = _record("TraceView", ['start', 'end', 'scroll', 'mark_start', 'mark_end'])
@@ -1038,16 +1072,14 @@ cdef cui_gradient_stop _to_cui_gradient_stop(object o) except *:
     return v
 
 cdef int _fill_cui_graph_edge(cui_graph_edge *v, object o, list keep) except -1:
-    t = _record_tuple(o, ('from_', 'to'), "GraphEdge")
+    t = _record_tuple(o, ('from_', 'to', 'weight', 'label', 'style', 'tone'), "GraphEdge")
     if t[0] is not None: v.from_ = <int>t[0]
     if t[1] is not None: v.to = <int>t[1]
+    if t[2] is not None: v.weight = <float>t[2]
+    if t[3] is not None: v.label = _cstr(keep, t[3])
+    if t[4] is not None: v.style = <cui_graph_edge_style><int>t[4]
+    if t[5] is not None: v.tone = <cui_tone><int>t[5]
     return 0
-
-cdef cui_graph_edge _to_cui_graph_edge(object o) except *:
-    cdef cui_graph_edge v
-    memset(&v, 0, sizeof(v))
-    _fill_cui_graph_edge(&v, o, None)
-    return v
 
 cdef int _fill_cui_graph_node(cui_graph_node *v, object o, list keep) except -1:
     t = _record_tuple(o, ('label', 'detail', 'tone'), "GraphNode")
@@ -1057,13 +1089,14 @@ cdef int _fill_cui_graph_node(cui_graph_node *v, object o, list keep) except -1:
     return 0
 
 cdef int _fill_cui_grid_column(cui_grid_column *v, object o, list keep) except -1:
-    t = _record_tuple(o, ('title', 'width', 'align', 'sortable', 'fixed', 'priority'), "GridColumn")
+    t = _record_tuple(o, ('title', 'width', 'align', 'sortable', 'fixed', 'priority', 'descending_first'), "GridColumn")
     if t[0] is not None: v.title = _cstr(keep, t[0])
     if t[1] is not None: v.width = <float>t[1]
     if t[2] is not None: v.align = <cui_text_align><int>t[2]
     if t[3] is not None: v.sortable = <cbool>bool(t[3])
     if t[4] is not None: v.fixed = <cbool>bool(t[4])
     if t[5] is not None: v.priority = <int>t[5]
+    if t[6] is not None: v.descending_first = <cbool>bool(t[6])
     return 0
 
 cdef int _fill_cui_hex_selection(cui_hex_selection *v, object o, list keep) except -1:
@@ -1386,7 +1419,7 @@ cdef int _fill_cui_stack_frame(cui_stack_frame *v, object o, list keep) except -
 
 cdef int _fill_cui_strings(cui_strings *v, object o, list keep) except -1:
     cdef Py_ssize_t j
-    t = _record_tuple(o, ('month', 'month_short', 'weekday', 'weekday_short', 'weekday_min', 'today'), "Strings")
+    t = _record_tuple(o, ('month', 'month_short', 'weekday', 'weekday_short', 'weekday_min', 'today', 'day_first'), "Strings")
     if t[0] is not None:
         s0 = list(t[0])
         if len(s0) > 12:
@@ -1413,6 +1446,7 @@ cdef int _fill_cui_strings(cui_strings *v, object o, list keep) except -1:
             raise ValueError("Strings.weekday_min takes at most 7 values")
         for j in range(len(s4)): v.weekday_min[j] = _cstr(keep, s4[j]) if s4[j] is not None else NULL
     if t[5] is not None: v.today = _cstr(keep, t[5])
+    if t[6] is not None: v.day_first = <cbool>bool(t[6])
     return 0
 
 cdef int _fill_cui_swipe_action(cui_swipe_action *v, object o, list keep) except -1:
@@ -1430,11 +1464,12 @@ cdef int _fill_cui_tab_bar_item(cui_tab_bar_item *v, object o, list keep) except
     return 0
 
 cdef int _fill_cui_table_column(cui_table_column *v, object o, list keep) except -1:
-    t = _record_tuple(o, ('title', 'width', 'align', 'sortable'), "TableColumn")
+    t = _record_tuple(o, ('title', 'width', 'align', 'sortable', 'descending_first'), "TableColumn")
     if t[0] is not None: v.title = _cstr(keep, t[0])
     if t[1] is not None: v.width = _to_cui_size(t[1])
     if t[2] is not None: v.align = <cui_text_align><int>t[2]
     if t[3] is not None: v.sortable = <cbool>bool(t[3])
+    if t[4] is not None: v.descending_first = <cbool>bool(t[4])
     return 0
 
 cdef int _fill_cui_table_sort(cui_table_sort *v, object o, list keep) except -1:
@@ -1731,6 +1766,14 @@ cdef object _from_cui_blame_result(cui_blame_result v):
         v.hovered,
     )
 
+cdef object _from_cui_board_target(cui_board_target v):
+    return BoardTarget(
+        v.item,
+        v.link,
+        v.x,
+        v.y,
+    )
+
 cdef object _from_cui_cal_event(cui_cal_event v):
     return CalEvent(
         _str_or_none(v.title),
@@ -1915,6 +1958,8 @@ cdef object _from_cui_flame_result(cui_flame_result v):
         v.view_changed,
         v.hovered,
         v.zoomed,
+        v.has_hover_time,
+        v.hover_time,
     )
 
 cdef object _from_cui_flame_span(cui_flame_span v):
@@ -2145,6 +2190,7 @@ cdef object _from_cui_strings(cui_strings v):
         [_str_or_none(v.weekday_short[j]) for j in range(7)],
         [_str_or_none(v.weekday_min[j]) for j in range(7)],
         _str_or_none(v.today),
+        v.day_first,
     )
 
 cdef object _from_cui_table_sort(cui_table_sort v):
@@ -2278,6 +2324,9 @@ cdef object _from_cui_trace_result(cui_trace_result v):
         v.view_changed,
         v.hovered,
         v.hovered_link,
+        v.hovered_track,
+        v.has_hover_time,
+        v.hover_time,
     )
 
 cdef object _from_cui_trace_span(cui_trace_span v):
@@ -3278,6 +3327,98 @@ cdef class AccordionScope:
     def open(self):
         return self.c_open
 
+cdef class BoardScope:
+    """Scope for `cui_board_begin_ex` ... `cui_board_end`."""
+    cdef _ContextBase ctx
+    cdef bint entered
+    cdef bint began
+    cdef readonly object value
+    cdef readonly object result
+    cdef const char * c_id
+    cdef cui_node_view c_view
+    cdef cui_board_opts c_opts
+    def __enter__(self):
+        if self.entered: raise RuntimeError("a scope can be entered once")
+        self.ctx._need_frame()
+        self.entered = True
+        cdef cbool r = cui_board_begin_ex(self.ctx.ui, self.c_id, &self.c_view, &self.c_opts)
+        self.value = r
+        self.began = <bint>r
+        if self.began: self.ctx._open_scopes += 1
+        return self
+    def __exit__(self, *exc):
+        if not self.began: return False
+        self.began = False
+        self.ctx._open_scopes -= 1
+        cui_board_end(self.ctx.ui)
+        return False
+    def __bool__(self):
+        return bool(self.value)
+    @property
+    def view(self):
+        return _from_cui_node_view(self.c_view)
+
+cdef class BoardItemScope:
+    """Scope for `cui_board_item_begin_ex` ... `cui_board_item_end`."""
+    cdef _ContextBase ctx
+    cdef bint entered
+    cdef bint began
+    cdef readonly object value
+    cdef readonly object result
+    cdef int c_item_id
+    cdef cui_rect c_rect
+    cdef cui_board_item_opts c_opts
+    def __enter__(self):
+        if self.entered: raise RuntimeError("a scope can be entered once")
+        self.ctx._need_frame()
+        self.entered = True
+        cdef cbool r = cui_board_item_begin_ex(self.ctx.ui, self.c_item_id, &self.c_rect, &self.c_opts)
+        self.value = r
+        self.began = <bint>r
+        if self.began: self.ctx._open_scopes += 1
+        return self
+    def __exit__(self, *exc):
+        if not self.began: return False
+        self.began = False
+        self.ctx._open_scopes -= 1
+        cui_board_item_end(self.ctx.ui)
+        return False
+    def __bool__(self):
+        return bool(self.value)
+    @property
+    def rect(self):
+        return _from_cui_rect(self.c_rect)
+
+cdef class BoardMenuScope:
+    """Scope for `cui_board_menu_begin` ... `cui_board_menu_end`."""
+    cdef _ContextBase ctx
+    cdef bint entered
+    cdef bint began
+    cdef readonly object value
+    cdef readonly object result
+    cdef const char * c_id
+    cdef cui_board_target c_target
+    def __enter__(self):
+        if self.entered: raise RuntimeError("a scope can be entered once")
+        self.ctx._need_frame()
+        self.entered = True
+        cdef cbool r = cui_board_menu_begin(self.ctx.ui, self.c_id, &self.c_target)
+        self.value = r
+        self.began = <bint>r
+        if self.began: self.ctx._open_scopes += 1
+        return self
+    def __exit__(self, *exc):
+        if not self.began: return False
+        self.began = False
+        self.ctx._open_scopes -= 1
+        cui_board_menu_end(self.ctx.ui)
+        return False
+    def __bool__(self):
+        return bool(self.value)
+    @property
+    def target(self):
+        return _from_cui_board_target(self.c_target)
+
 cdef class BoxScope:
     """Scope for `cui_box_begin` ... `cui_box_end`."""
     cdef _ContextBase ctx
@@ -3459,6 +3600,31 @@ cdef class CarouselSlideScope:
         self.began = False
         self.ctx._open_scopes -= 1
         cui_carousel_slide_end(self.ctx.ui)
+        return False
+    def __bool__(self):
+        return True
+
+cdef class ClickOnPressScopeScope:
+    """Scope for `cui_push_click_on_press` ... `cui_pop_click_on_press`."""
+    cdef _ContextBase ctx
+    cdef bint entered
+    cdef bint began
+    cdef readonly object value
+    cdef readonly object result
+    cdef cbool c_enabled
+    def __enter__(self):
+        if self.entered: raise RuntimeError("a scope can be entered once")
+        self.ctx._need_frame()
+        self.entered = True
+        cui_push_click_on_press(self.ctx.ui, self.c_enabled)
+        self.began = True
+        if self.began: self.ctx._open_scopes += 1
+        return self
+    def __exit__(self, *exc):
+        if not self.began: return False
+        self.began = False
+        self.ctx._open_scopes -= 1
+        cui_pop_click_on_press(self.ctx.ui)
         return False
     def __bool__(self):
         return True
@@ -4495,6 +4661,32 @@ cdef class TableScope:
     def __bool__(self):
         return bool(self.value)
 
+cdef class TitleBarScope:
+    """Scope for `cui_title_bar_begin` ... `cui_title_bar_end`."""
+    cdef _ContextBase ctx
+    cdef bint entered
+    cdef bint began
+    cdef readonly object value
+    cdef readonly object result
+    cdef const char * c_id
+    cdef cui_title_bar_opts c_opts
+    def __enter__(self):
+        if self.entered: raise RuntimeError("a scope can be entered once")
+        self.ctx._need_frame()
+        self.entered = True
+        cui_title_bar_begin(self.ctx.ui, self.c_id, &self.c_opts)
+        self.began = True
+        if self.began: self.ctx._open_scopes += 1
+        return self
+    def __exit__(self, *exc):
+        if not self.began: return False
+        self.began = False
+        self.ctx._open_scopes -= 1
+        cui_title_bar_end(self.ctx.ui)
+        return False
+    def __bool__(self):
+        return True
+
 cdef class ToolbarScope:
     """Scope for `cui_toolbar_begin` ... `cui_toolbar_end`."""
     cdef _ContextBase ctx
@@ -4748,6 +4940,58 @@ cdef class _GenContext(_ContextBase):
         s.c_open = <cbool>bool(open)
         return s
 
+    def board(self, str id not None, view, *, width=None, height=None, min_zoom=None, max_zoom=None, snap=None, no_grid=None, minimap=None, drag_selects=None, read_only=None, no_connect=None):
+        self._need_frame()
+        cdef BoardScope s = BoardScope.__new__(BoardScope)
+        s.ctx = self
+        self._keep.append(s)
+        s.c_id = _cstr(self._keep, id)
+        s.c_view = _to_cui_node_view(view)
+        memset(&s.c_opts, 0, sizeof(s.c_opts))
+        if width is not None: s.c_opts.width = _to_cui_size(width)
+        if height is not None: s.c_opts.height = _to_cui_size(height)
+        if min_zoom is not None: s.c_opts.min_zoom = <float>min_zoom
+        if max_zoom is not None: s.c_opts.max_zoom = <float>max_zoom
+        if snap is not None: s.c_opts.snap = <float>snap
+        if no_grid is not None: s.c_opts.no_grid = <cbool>bool(no_grid)
+        if minimap is not None: s.c_opts.minimap = <cbool>bool(minimap)
+        if drag_selects is not None: s.c_opts.drag_selects = <cbool>bool(drag_selects)
+        if read_only is not None: s.c_opts.read_only = <cbool>bool(read_only)
+        if no_connect is not None: s.c_opts.no_connect = <cbool>bool(no_connect)
+        return s
+
+    def board_item(self, item_id, rect, *, fill=None, tone=None, border=None, border_width=None, radius=None, pad=None, min_width=None, min_height=None, fixed_size=None, locked=None):
+        self._need_frame()
+        cdef BoardItemScope s = BoardItemScope.__new__(BoardItemScope)
+        s.ctx = self
+        self._keep.append(s)
+        s.c_item_id = <int>item_id
+        s.c_rect = _to_cui_rect(rect)
+        memset(&s.c_opts, 0, sizeof(s.c_opts))
+        if fill is not None: s.c_opts.fill = _to_cui_color(fill)
+        if tone is not None: s.c_opts.tone = <cui_tone><int>tone
+        if border is not None: s.c_opts.border = _to_cui_color(border)
+        if border_width is not None: s.c_opts.border_width = <float>border_width
+        if radius is not None: s.c_opts.radius = <float>radius
+        if pad is not None: s.c_opts.pad = <float>pad
+        if min_width is not None: s.c_opts.min_width = <float>min_width
+        if min_height is not None: s.c_opts.min_height = <float>min_height
+        if fixed_size is not None: s.c_opts.fixed_size = <cbool>bool(fixed_size)
+        if locked is not None: s.c_opts.locked = <cbool>bool(locked)
+        return s
+
+    def board_menu(self, str id not None):
+        """The context menu of board `id` (after cui_board_end): true while it is open, with what it
+is for in *target; fill it with cui_menu_item and friends, then call cui_board_menu_end.
+A board whose caller builds no menu opens none."""
+        self._need_frame()
+        cdef BoardMenuScope s = BoardMenuScope.__new__(BoardMenuScope)
+        s.ctx = self
+        self._keep.append(s)
+        s.c_id = _cstr(self._keep, id)
+        memset(&s.c_target, 0, sizeof(s.c_target))
+        return s
+
     def box(self, *, id=None, dir=None, width=None, height=None, min_width=None, max_width=None, min_height=None, max_height=None, pad=None, pad_x=None, pad_y=None, pad_top=None, pad_right=None, pad_bottom=None, pad_left=None, gap=None, columns=None, min_column_width=None, wrap=None, align=None, justify=None, bg=None, border_color=None, border=None, radius=None, radius_tl=None, radius_tr=None, radius_br=None, radius_bl=None, elevation=None, scroll_x=None, scroll_y=None, clip=None, opacity=None, direction=None):
         self._need_frame()
         cdef BoxScope s = BoxScope.__new__(BoxScope)
@@ -4867,6 +5111,18 @@ cdef class _GenContext(_ContextBase):
         self._keep.append(s)
         return s
 
+    def click_on_press_scope(self, enabled):
+        """Override click-on-press for the following widgets until the matching
+cui_pop_click_on_press (or use cui_click_on_press_scope). Overrides work in
+both directions (true inside false, or false inside true). Up to 32 overrides
+fit; further pushes keep the current mode and still require matching pops."""
+        self._need_frame()
+        cdef ClickOnPressScopeScope s = ClickOnPressScopeScope.__new__(ClickOnPressScopeScope)
+        s.ctx = self
+        self._keep.append(s)
+        s.c_enabled = <cbool>bool(enabled)
+        return s
+
     def column(self, *, id=None, dir=None, width=None, height=None, min_width=None, max_width=None, min_height=None, max_height=None, pad=None, pad_x=None, pad_y=None, pad_top=None, pad_right=None, pad_bottom=None, pad_left=None, gap=None, columns=None, min_column_width=None, wrap=None, align=None, justify=None, bg=None, border_color=None, border=None, radius=None, radius_tl=None, radius_tr=None, radius_br=None, radius_bl=None, elevation=None, scroll_x=None, scroll_y=None, clip=None, opacity=None, direction=None):
         self._need_frame()
         cdef ColumnScope s = ColumnScope.__new__(ColumnScope)
@@ -4946,7 +5202,9 @@ cdef class _GenContext(_ContextBase):
 
     def dialog(self, str title not None, open, *, description=None, width=None, no_close_button=None, persistent=None, draggable=None, resizable=None):
         """Modal dialog. Shown while *open is true; closing sets it to false.
-Escape leaves a focused text field before it can dismiss the dialog."""
+Escape leaves a focused text field before it can dismiss the dialog.
+Closing gives the focus back to the control that had it on opening, unless
+the focus left the dialog or another modal is open over that control."""
         self._need_frame()
         cdef DialogScope s = DialogScope.__new__(DialogScope)
         s.ctx = self
@@ -4971,6 +5229,9 @@ Escape leaves a focused text field before it can dismiss the dialog."""
         return s
 
     def disabled_scope(self, disabled):
+        """Disable the following widgets until the matching cui_pop_disabled (or use
+cui_disabled_scope); inside a disabled scope everything is disabled. Up to 32
+scopes nest; a push past that keeps the state around it and still needs its pop."""
         self._need_frame()
         cdef DisabledScopeScope s = DisabledScopeScope.__new__(DisabledScopeScope)
         s.ctx = self
@@ -5056,6 +5317,9 @@ scope, Tab visits unscoped controls. An open modal takes precedence."""
         return s
 
     def id_scope(self, str str not None):
+        """Make the ids that follow, until the matching cui_pop_id, from this scope (or
+use cui_id_scope). Up to 64 scopes nest; ids under a push past that are made
+as in the 64th, and its pop still matches it."""
         self._need_frame()
         cdef IdScopeScope s = IdScopeScope.__new__(IdScopeScope)
         s.ctx = self
@@ -5163,7 +5427,7 @@ the view, so their text is sharpest at 100% zoom and below."""
         self._keep.append(s)
         return s
 
-    def node_editor(self, str id not None, view, *, width=None, height=None, min_zoom=None, max_zoom=None, no_grid=None, minimap=None):
+    def node_editor(self, str id not None, view, *, width=None, height=None, min_zoom=None, max_zoom=None, no_grid=None, minimap=None, plain=None):
         self._need_frame()
         cdef NodeEditorScope s = NodeEditorScope.__new__(NodeEditorScope)
         s.ctx = self
@@ -5177,6 +5441,7 @@ the view, so their text is sharpest at 100% zoom and below."""
         if max_zoom is not None: s.c_opts.max_zoom = <float>max_zoom
         if no_grid is not None: s.c_opts.no_grid = <cbool>bool(no_grid)
         if minimap is not None: s.c_opts.minimap = <cbool>bool(minimap)
+        if plain is not None: s.c_opts.plain = <cbool>bool(plain)
         return s
 
     def path_bar_menu(self, str id not None, segment):
@@ -5373,7 +5638,7 @@ Returns true on the frame the order changes."""
         s.c_right_count = <int>s.c_right.n
         return s
 
-    def table(self, str id not None, columns, *, sort=None, height=None, striped=None, compact=None, selectable=None):
+    def table(self, str id not None, columns, *, sort=None, height=None, striped=None, compact=None, selectable=None, plain=None):
         self._need_frame()
         cdef TableScope s = TableScope.__new__(TableScope)
         s.ctx = self
@@ -5386,7 +5651,21 @@ Returns true on the frame the order changes."""
         if striped is not None: s.c_opts.striped = <cbool>bool(striped)
         if compact is not None: s.c_opts.compact = <cbool>bool(compact)
         if selectable is not None: s.c_opts.selectable = <cbool>bool(selectable)
+        if plain is not None: s.c_opts.plain = <cbool>bool(plain)
         s.c_column_count = <int>s.c_columns.n
+        return s
+
+    def title_bar(self, str id not None, *, icon=None, title=None, no_border=None, no_window_buttons=None):
+        self._need_frame()
+        cdef TitleBarScope s = TitleBarScope.__new__(TitleBarScope)
+        s.ctx = self
+        self._keep.append(s)
+        s.c_id = _cstr(self._keep, id)
+        memset(&s.c_opts, 0, sizeof(s.c_opts))
+        if icon is not None: s.c_opts.icon = _cstr(self._keep, icon)
+        if title is not None: s.c_opts.title = _cstr(self._keep, title)
+        if no_border is not None: s.c_opts.no_border = <cbool>bool(no_border)
+        if no_window_buttons is not None: s.c_opts.no_window_buttons = <cbool>bool(no_window_buttons)
         return s
 
     def toolbar(self, str id not None, *, no_border=None, style=None):
@@ -5816,7 +6095,8 @@ valid until the next call."""
 
     def wants_keyboard(self):
         """True when a text field has keyboard focus (so the app should not treat
-typing as shortcuts)."""
+typing as shortcuts). Safe to call at any point in a frame, including before
+the focused text field is built."""
         self._need_alive()
         cdef cbool r = cui_wants_keyboard(self.ui)
         return r
@@ -5885,7 +6165,9 @@ typing as shortcuts)."""
         cui_font_set_role(self.ui, c_role, c_font)
 
     def font_add_fallback(self, font, fallback):
-        """Glyphs missing from `font` are looked up in `fallback` (e.g. CJK, emoji)."""
+        """Glyphs missing from `font` are looked up in `fallback` (e.g. CJK, emoji).
+Fallbacks are searched in the order they were added, so one added earlier wins.
+A font keeps up to four fallbacks; one added past the fourth is ignored."""
         self._need_alive()
         cdef cui_font c_font
         cdef cui_font c_fallback
@@ -5893,10 +6175,29 @@ typing as shortcuts)."""
         c_fallback = <cui_font>fallback
         cui_font_add_fallback(self.ui, c_font, c_fallback)
 
+    def font_add_system_fallback(self):
+        """Load the CJK font the system has and make it a fallback of the body, medium,
+display and mono roles, so Chinese, Japanese and Korean text draws without the
+app loading a face of its own. Faces are probed in a fixed order (Microsoft
+YaHei, SimHei, SimSun under %WINDIR%\\Fonts on Windows; PingFang, STHeiti,
+Arial Unicode on macOS; Noto Sans CJK, WenQuanYi and AR PL UMing on Linux),
+and the first one found wins. Returns the font, or -1 when the system has none,
+in which case nothing is loaded. Off by default, because the face takes as much
+memory as its file (17 to 20 MB) and reading it adds up to about 10 ms to startup,
+which an app without CJK text should not pay; cui_ctx_desc.load_system_cjk calls
+this when the context is made. Each call loads the face again: call it once.
+It falls back from the roles as they are when it runs, so a context made with
+no_default_fonts (or a CUI_NO_DEFAULT_FONTS build) loads nothing: set your own
+role with cui_font_set_role first and call this afterwards."""
+        self._need_alive()
+        cdef cui_font r = cui_font_add_system_fallback(self.ui)
+        return r
+
     def measure_text(self, font, size, str text not None):
         """CUI_TEXT_SHAPING optionally shapes static RTL lines; see docs/integration.md.
-Container direction sets the paragraph base. Editing and explicit bidi formatting
-are unsupported; the shaper implements an experimental OpenType subset."""
+Container direction sets the paragraph base. A single-line text field edits
+right-to-left and mixed text by reading order; text areas, IME composition and explicit
+bidi formatting are unsupported; the shaper implements an experimental OpenType subset."""
         self._need_alive()
         cdef cui_font c_font
         cdef float c_size
@@ -5990,6 +6291,23 @@ Identity
     def is_disabled(self):
         self._need_frame()
         cdef cbool r = cui_is_disabled(self.ui)
+        return r
+
+    def set_click_on_press(self, enabled):
+        """Trigger click actions on left mouse press instead of release (default: false).
+Persists across frames. Drag-capable controls (sliders, swipe rows, scrub
+numbers, canvases) still wait for release so dragging and clicking stay
+distinct."""
+        self._need_alive()
+        cdef cbool c_enabled
+        c_enabled = <cbool>bool(enabled)
+        cui_set_click_on_press(self.ui, c_enabled)
+
+    def is_click_on_press(self):
+        """Whether click actions currently trigger on left mouse press (top of the
+click-on-press scope stack, or the global setting if no scope is active)."""
+        self._need_alive()
+        cdef cbool r = cui_is_click_on_press(self.ui)
         return r
 
     def text(self, str text not None, *, font=None, size=None, color=None, align=None, nowrap=None, tabular=None, selectable=None, width=None, line_height=None, direction=None):
@@ -6419,7 +6737,7 @@ returns focus to its trigger when its list closes."""
         cdef cbool r = cui_color_picker(self.ui, c_id, &c_value)
         return (r, _from_cui_color(c_value))
 
-    def tabs(self, str id not None, items, index, *, variant=None, icons=None, full_width=None):
+    def tabs(self, str id not None, items, index, *, variant=None, icons=None, full_width=None, badges=None, size=None):
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_items
@@ -6433,12 +6751,18 @@ returns focus to its trigger when its list closes."""
         memset(&c_opts, 0, sizeof(c_opts))
         if variant is not None: c_opts.variant = <cui_tabs_variant><int>variant
         if full_width is not None: c_opts.full_width = <cbool>bool(full_width)
+        if size is not None: c_opts.size = <cui_control_size><int>size
         c_count = <int>c_items.n
         if icons is not None:
             _a = _StrArray(icons)
             self._keep.append(_a)
             if _a.n != (<long long>c_count): raise ValueError(f"icons needs {(<long long>c_count)} items, got {_a.n}")
             if _a.n: c_opts.icons = <const char * const *>(<_StrArray>_a).ptr
+        if badges is not None:
+            _a = _StrArray(badges)
+            self._keep.append(_a)
+            if _a.n != (<long long>c_count): raise ValueError(f"badges needs {(<long long>c_count)} items, got {_a.n}")
+            if _a.n: c_opts.badges = <const char * const *>(<_StrArray>_a).ptr
         cdef cbool r = cui_tabs_ex(self.ui, c_id, c_items.ptr, c_count, &c_index, &c_opts)
         return (r, c_index)
 
@@ -6521,6 +6845,10 @@ chosen from the parent's inner width."""
         return (r, c_step)
 
     def popover_open(self, str id not None):
+        """Open, close, toggle or read a popover by the id it began with, from its id scope. Close,
+toggle and read also work from inside its block and from the popovers in it; open there
+opens a popover of that id declared in the block. Once that one exists, all four use it,
+also while it is closed."""
         self._need_alive()
         cdef const char * c_id
         c_id = _cstr(self._keep, id)
@@ -6573,7 +6901,8 @@ chosen from the parent's inner width."""
 
     def tooltip(self, str text not None):
         """Tooltip for the previous component. The first hover waits for the delay,
-measured in elapsed time even when the app sleeps between frames."""
+measured in elapsed time even when the app sleeps between frames. The text is
+copied, up to 255 bytes, and ends before a UTF-8 character that does not fit whole."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
@@ -6708,7 +7037,7 @@ whether its action button was pressed before the toast started closing."""
         cdef cbool r = cui_empty_state_ex(self.ui, c_title, &c_opts)
         return r
 
-    def metric(self, str label not None, str value not None, *, delta=None, delta_label=None, spark=None, icon=None, width=None, lower_is_better=None):
+    def metric(self, str label not None, str value not None, *, delta=None, delta_label=None, spark=None, icon=None, width=None, lower_is_better=None, color=None):
         self._need_frame()
         cdef const char * c_label
         cdef const char * c_value
@@ -6721,6 +7050,7 @@ whether its action button was pressed before the toast started closing."""
         if icon is not None: c_opts.icon = _cstr(self._keep, icon)
         if width is not None: c_opts.width = _to_cui_size(width)
         if lower_is_better is not None: c_opts.lower_is_better = <cbool>bool(lower_is_better)
+        if color is not None: c_opts.color = _to_cui_color(color)
         if spark is not None:
             _a = _FloatArray(spark)
             self._keep.append(_a)
@@ -6766,6 +7096,25 @@ whether its action button was pressed before the toast started closing."""
         c_selected = <cbool>bool(selected)
         cdef cbool r = cui_table_row(self.ui, c_selected)
         return r
+
+    def table_reveal_row(self, row):
+        """Inside a cui_table block: keeps row `row` (0 for the first cui_table_row
+call) in view with the least movement, as cui_scroll_reveal does, from the latest layout.
+Only a table with `height` scrolls; others, and a row not laid out yet, are left alone."""
+        self._need_frame()
+        cdef int c_row
+        c_row = <int>row
+        cui_table_reveal_row(self.ui, c_row)
+
+    def table_group_row(self, open, *, disabled=None):
+        self._need_frame()
+        cdef cbool c_open
+        cdef cui_table_group_row_opts c_opts
+        c_open = <cbool>bool(open)
+        memset(&c_opts, 0, sizeof(c_opts))
+        if disabled is not None: c_opts.disabled = <cbool>bool(disabled)
+        cdef cbool r = cui_table_group_row_ex(self.ui, &c_open, &c_opts)
+        return (r, c_open)
 
     def table_cell(self):
         """Next cell; put any components inside, or use cui_table_cell_text."""
@@ -7002,6 +7351,14 @@ or -1. Open it with a shortcut: if (cui_shortcut(ui, CUI_MOD_PRIMARY, CUI_KEY_K)
         c_count = <int>c_commands.n
         cdef int r = cui_command_palette(self.ui, &c_open, <cui_command *>c_commands.ptr, c_count)
         return (r, c_open)
+
+    def command_palette_query(self):
+        """The text typed into the palette's search field, or "" while it is closed. Call it in the same
+id scope as cui_command_palette; before that call it is the text as of the last frame. The
+string is the palette's own and changes with its next call."""
+        self._need_frame()
+        cdef const char * r = cui_command_palette_query(self.ui)
+        return _str_or_none(r)
 
     def radio_cards(self, str id not None, choices, index, *, columns=None):
         self._need_frame()
@@ -7427,7 +7784,7 @@ cells: cui_tree_table_name first, then cui_data_grid_cell(_text)."""
         if no_header is not None: c_opts.no_header = <cbool>bool(no_header)
         cui_code_block_ex(self.ui, c_id, c_code, &c_opts)
 
-    def json_view(self, str id not None, str json not None, *, expand_depth=None, max_height=None):
+    def json_view(self, str id not None, str json not None, *, expand_depth=None, max_height=None, max_nodes=None, plain=None):
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_json
@@ -7437,8 +7794,30 @@ cells: cui_tree_table_name first, then cui_data_grid_cell(_text)."""
         memset(&c_opts, 0, sizeof(c_opts))
         if expand_depth is not None: c_opts.expand_depth = <int>expand_depth
         if max_height is not None: c_opts.max_height = <float>max_height
+        if max_nodes is not None: c_opts.max_nodes = <int>max_nodes
+        if plain is not None: c_opts.plain = <cbool>bool(plain)
         cdef cbool r = cui_json_view_ex(self.ui, c_id, c_json, &c_opts)
         return r
+
+    def json_view_selected_path(self, str id not None):
+        """The node a click selected in the JSON viewer, NULL until one is. Its path is dotted keys with
+[i] for array items, ["..."] for a key that isn't a plain name, and "" for the root:
+"items[2].name". Its value is a string's text without the quotes and with its escapes
+decoded, a number, true, false or null as written, or the JSON text of an object or array.
+Call them in the same id scope as cui_json_view. Before that call in a frame they answer the
+selection as of the last frame. The strings are the viewer's own and change with its next call."""
+        self._need_frame()
+        cdef const char * c_id
+        c_id = _cstr(self._keep, id)
+        cdef const char * r = cui_json_view_selected_path(self.ui, c_id)
+        return _str_or_none(r)
+
+    def json_view_selected_value(self, str id not None):
+        self._need_frame()
+        cdef const char * c_id
+        c_id = _cstr(self._keep, id)
+        cdef const char * r = cui_json_view_selected_value(self.ui, c_id)
+        return _str_or_none(r)
 
     def markdown(self, str id not None, str text not None, *, width=None, fit_content=None, length=None, size=None, color=None, streaming=None, compact=None):
         self._need_frame()
@@ -8258,6 +8637,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def model_picker(self, str id not None, models, selected, *, ghost=None, placement=None):
+        """Enter selects the highlighted model only while the menu is open and enabled."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_models
@@ -8393,7 +8773,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cdef int r = cui_voice_session_ex(self.ui, c_id, c_state, c_levels.ptr, c_count, &c_opts)
         return r
 
-    def week_calendar(self, str id not None, week_start, events, *, start_hour=None, end_hour=None, hour_height=None, height=None, read_only=None):
+    def week_calendar(self, str id not None, week_start, events, *, start_hour=None, end_hour=None, hour_height=None, height=None, read_only=None, plain=None):
         """Returns the activated event index or -1. Read-only events still activate.
 Pointer activation requires staying within the drag threshold through release.
 A drag ends when the event list shrinks, the calendar is disabled or
@@ -8413,6 +8793,7 @@ A drag ends when the event list shrinks, the calendar is disabled or
         if hour_height is not None: c_opts.hour_height = <float>hour_height
         if height is not None: c_opts.height = _to_cui_size(height)
         if read_only is not None: c_opts.read_only = <cbool>bool(read_only)
+        if plain is not None: c_opts.plain = <cbool>bool(plain)
         c_count = <int>c_events.n
         cdef int r = cui_week_calendar_ex(self.ui, c_id, c_week_start, <cui_cal_event *>c_events.ptr, c_count, &c_opts)
         return (r, _list_cui_cal_event(c_events))
@@ -8447,7 +8828,7 @@ A drag ends when the event list shrinks, the calendar is disabled or
         cdef cui_month_result r = cui_month_calendar_ex(self.ui, c_id, &c_month, <cui_month_event *>c_events.ptr, c_count, &c_opts)
         return (_from_cui_month_result(r), _from_cui_date(c_month))
 
-    def gantt(self, str id not None, tasks, origin, days, *, day_width=None, row_height=None, height=None, today=None, read_only=None):
+    def gantt(self, str id not None, tasks, origin, days, *, day_width=None, row_height=None, height=None, today=None, read_only=None, plain=None):
         """Returns the activated task index or -1. Read-only tasks still activate.
 A drag ends when the task list shrinks, the chart is disabled or
 `read_only` changes; moving the bar again takes a new press."""
@@ -8468,6 +8849,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         if height is not None: c_opts.height = _to_cui_size(height)
         if today is not None: c_opts.today = <int>today
         if read_only is not None: c_opts.read_only = <cbool>bool(read_only)
+        if plain is not None: c_opts.plain = <cbool>bool(plain)
         c_count = <int>c_tasks.n
         cdef int r = cui_gantt_ex(self.ui, c_id, <cui_gantt_task *>c_tasks.ptr, c_count, c_origin, c_days, &c_opts)
         return (r, _list_cui_gantt_task(c_tasks))
@@ -8562,6 +8944,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, _list_cui_check_step(c_steps))
 
     def multi_select(self, str id not None, items, selected, *, label=None, placeholder=None, icons=None, searchable=None, max_chips=None, width=None):
+        """A disabled or closing list ignores Enter and Space."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_items
@@ -8994,6 +9377,104 @@ cui_node_editor_begin (and up to the end of the frame)."""
         c_node_id = 0
         cdef cbool r = cui_node_deleted(self.ui, &c_node_id)
         return (r, c_node_id)
+
+    def board_selected(self, item_id):
+        """Inside a board: the item is selected."""
+        self._need_frame()
+        cdef int c_item_id
+        c_item_id = <int>item_id
+        cdef cbool r = cui_board_selected(self.ui, c_item_id)
+        return r
+
+    def board_link(self, link_id, from_item, to_item, *, path=None, dash=None, start_cap=None, end_cap=None, label=None, label_edit=None, width=None, color=None, tone=None):
+        self._need_frame()
+        cdef int c_link_id
+        cdef int c_from_item
+        cdef int c_to_item
+        cdef cui_board_link_opts c_opts
+        c_link_id = <int>link_id
+        c_from_item = <int>from_item
+        c_to_item = <int>to_item
+        memset(&c_opts, 0, sizeof(c_opts))
+        if path is not None: c_opts.path = <cui_board_path><int>path
+        if dash is not None: c_opts.dash = <cui_board_dash><int>dash
+        if start_cap is not None: c_opts.start_cap = <cui_board_cap><int>start_cap
+        if end_cap is not None: c_opts.end_cap = <cui_board_cap><int>end_cap
+        if label is not None: c_opts.label = _cstr(self._keep, label)
+        if label_edit is not None:
+            c_opts.label_edit = (<TextBuffer?>label_edit).data
+            c_opts.label_cap = (<TextBuffer>label_edit).cap
+            self._keep.append(label_edit)
+        if width is not None: c_opts.width = <float>width
+        if color is not None: c_opts.color = _to_cui_color(color)
+        if tone is not None: c_opts.tone = <cui_tone><int>tone
+        cdef cbool r = cui_board_link_ex(self.ui, c_link_id, c_from_item, c_to_item, &c_opts)
+        return r
+
+    def board_item_deleted(self):
+        """What the user deleted, one id per call; call them right after
+cui_board_begin. Delete is weighed against the frame it was pressed in (its
+items, their locks and its lines) and reported in the next one. Deleting an
+item also removes its lines."""
+        self._need_frame()
+        cdef int c_item_id
+        c_item_id = 0
+        cdef cbool r = cui_board_item_deleted(self.ui, &c_item_id)
+        return (r, c_item_id)
+
+    def board_link_removed(self):
+        self._need_frame()
+        cdef int c_link_id
+        c_link_id = 0
+        cdef cbool r = cui_board_link_removed(self.ui, &c_link_id)
+        return (r, c_link_id)
+
+    def board_label_changed(self):
+        """A line whose `label_edit` was changed and kept, one per call, reported in the frame after; call
+it right after cui_board_begin, like the events below."""
+        self._need_frame()
+        cdef int c_link_id
+        c_link_id = 0
+        cdef cbool r = cui_board_label_changed(self.ui, &c_link_id)
+        return (r, c_link_id)
+
+    def board_link_created(self):
+        """A line pulled from an item's handle and dropped on another item: add it if you want it.
+The board does not report a second line between the same two items."""
+        self._need_frame()
+        cdef int c_from_item
+        cdef int c_to_item
+        c_from_item = 0
+        c_to_item = 0
+        cdef cbool r = cui_board_link_created(self.ui, &c_from_item, &c_to_item)
+        return (r, c_from_item, c_to_item)
+
+    def board_link_dropped(self):
+        """A line pulled from an item's handle and dropped on the empty canvas at (*x, *y), canvas
+points: the place for a new item joined to it."""
+        self._need_frame()
+        cdef int c_from_item
+        cdef float c_x
+        cdef float c_y
+        c_from_item = 0
+        c_x = 0
+        c_y = 0
+        cdef cbool r = cui_board_link_dropped(self.ui, &c_from_item, &c_x, &c_y)
+        return (r, c_from_item, c_x, c_y)
+
+    def board_activated(self):
+        """An item double-clicked or given Enter, with (*x, *y) the canvas point clicked (its centre for
+Enter), reported in the frame after; *item_id -1 for a double click on the empty canvas: the
+place for a new item."""
+        self._need_frame()
+        cdef int c_item_id
+        cdef float c_x
+        cdef float c_y
+        c_item_id = 0
+        c_x = 0
+        c_y = 0
+        cdef cbool r = cui_board_activated(self.ui, &c_item_id, &c_x, &c_y)
+        return (r, c_item_id, c_x, c_y)
 
     def toolbar_button(self, str icon not None, *, label=None, tooltip=None, shortcut=None, toggle=None, disabled=None, tone=None, flyout=None):
         self._need_frame()
@@ -9488,7 +9969,7 @@ out of sight). Wire a "Go to" field to it; it is safe to call every frame."""
         c_offset = <size_t>offset
         cui_hex_view_goto(self.ui, c_id, c_offset)
 
-    def flame_graph(self, str id not None, spans, view, selected, *, width=None, height=None, row_height=None, min_range=None):
+    def flame_graph(self, str id not None, spans, view, selected, *, width=None, height=None, row_height=None, min_range=None, colors=None, clock_epoch=None, utc=None):
         """selected: index into spans, -1 for none (may be NULL)."""
         self._need_frame()
         cdef const char * c_id
@@ -9506,7 +9987,13 @@ out of sight). Wire a "Go to" field to it; it is safe to call every frame."""
         if height is not None: c_opts.height = <float>height
         if row_height is not None: c_opts.row_height = <float>row_height
         if min_range is not None: c_opts.min_range = <double>min_range
+        if clock_epoch is not None: c_opts.clock_epoch = <double>clock_epoch
+        if utc is not None: c_opts.utc = <cbool>bool(utc)
         c_count = <int>c_spans.n
+        if colors is not None:
+            _a = _arr_cui_color(colors, self._keep)
+            c_opts.color_count = <int>_a.n
+            if _a.n: c_opts.colors = <const cui_color *>(<_Mem>_a).ptr
         cdef cui_flame_result r = cui_flame_graph_ex(self.ui, c_id, <cui_flame_span *>c_spans.ptr, c_count, &c_view, &c_selected, &c_opts)
         return (_from_cui_flame_result(r), _from_cui_flame_view(c_view), c_selected)
 
@@ -9911,7 +10398,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         cdef cui_commit_graph_result r = cui_commit_graph_ex(self.ui, c_id, <cui_commit *>c_commits.ptr, c_count, &c_opts)
         return _from_cui_commit_graph_result(r)
 
-    def graph_view(self, str id not None, nodes, edges, *, width=None, height=None, top_down=None, selected=None):
+    def graph_view(self, str id not None, nodes, edges, *, width=None, height=None, top_down=None, selected=None, plain=None):
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_nodes
@@ -9927,6 +10414,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         if height is not None: c_opts.height = <float>height
         if top_down is not None: c_opts.top_down = <cbool>bool(top_down)
         if selected is not None: c_opts.selected = <int *>_ref_bind(selected, self._keep, self, "int", sizeof(int), _refget_int, _refset_int, -1)
+        if plain is not None: c_opts.plain = <cbool>bool(plain)
         c_node_count = <int>c_nodes.n
         c_edge_count = <int>c_edges.n
         cdef cui_graph_result r = cui_graph_view_ex(self.ui, c_id, <cui_graph_node *>c_nodes.ptr, c_node_count, <cui_graph_edge *>c_edges.ptr, c_edge_count, &c_opts)
@@ -9949,7 +10437,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         cdef cui_waterfall_result r = cui_waterfall_ex(self.ui, c_id, <cui_net_request *>c_requests.ptr, c_count, &c_opts)
         return _from_cui_waterfall_result(r)
 
-    def trace_view(self, str id not None, tracks, spans, view, selected, *, width=None, height=None, row_height=None, markers=None, links=None):
+    def trace_view(self, str id not None, tracks, spans, view, selected, *, width=None, height=None, row_height=None, markers=None, links=None, colors=None, clock_epoch=None, utc=None, gutter_width=None):
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_tracks
@@ -9968,6 +10456,9 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         if width is not None: c_opts.width = _to_cui_size(width)
         if height is not None: c_opts.height = <float>height
         if row_height is not None: c_opts.row_height = <float>row_height
+        if clock_epoch is not None: c_opts.clock_epoch = <double>clock_epoch
+        if utc is not None: c_opts.utc = <cbool>bool(utc)
+        if gutter_width is not None: c_opts.gutter_width = <float>gutter_width
         c_track_count = <int>c_tracks.n
         c_span_count = <int>c_spans.n
         if markers is not None:
@@ -9978,6 +10469,10 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
             _a = _arr_cui_trace_link(links, self._keep)
             c_opts.link_count = <int>_a.n
             if _a.n: c_opts.links = <const cui_trace_link *>(<_Mem>_a).ptr
+        if colors is not None:
+            _a = _arr_cui_color(colors, self._keep)
+            c_opts.color_count = <int>_a.n
+            if _a.n: c_opts.colors = <const cui_color *>(<_Mem>_a).ptr
         cdef cui_trace_result r = cui_trace_view_ex(self.ui, c_id, <cui_trace_track *>c_tracks.ptr, c_track_count, <cui_trace_span *>c_spans.ptr, c_span_count, &c_view, &c_selected, &c_opts)
         return (_from_cui_trace_result(r), _list_cui_trace_track(c_tracks), _from_cui_trace_view(c_view), c_selected)
 
@@ -10116,7 +10611,7 @@ it, until the next frame begins."""
         cdef cui_time_histogram_result r = cui_time_histogram_ex(self.ui, c_id, c_start, c_bucket_seconds, c_buckets, <cui_histogram_series *>c_series.ptr, c_series_count, &c_sel_start, &c_sel_end, &c_opts)
         return (_from_cui_time_histogram_result(r), c_sel_start, c_sel_end)
 
-    def coverage(self, str id not None, files, *, width=None, height=None, low=None, high=None):
+    def coverage(self, str id not None, files, *, width=None, height=None, low=None, high=None, plain=None):
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_files
@@ -10129,6 +10624,7 @@ it, until the next frame begins."""
         if height is not None: c_opts.height = <float>height
         if low is not None: c_opts.low = <float>low
         if high is not None: c_opts.high = <float>high
+        if plain is not None: c_opts.plain = <cbool>bool(plain)
         c_count = <int>c_files.n
         cdef cui_coverage_result r = cui_coverage_ex(self.ui, c_id, <cui_coverage_file *>c_files.ptr, c_count, &c_opts)
         return _from_cui_coverage_result(r)
@@ -10607,6 +11103,14 @@ exclusion. Unsubmitted host visibility/disabled changes remain host-owned."""
         self._need_alive()
         cdef cui_id r = cui_focused_id(self.ui)
         return r
+
+    def focus_id(self, id):
+        """Request keyboard focus for any focusable control by id (takes effect when
+that control is next built; pass 0 to clear focus)."""
+        self._need_alive()
+        cdef cui_id c_id
+        c_id = <cui_id>id
+        cui_focus_id(self.ui, c_id)
 
     def window_focused(self):
         self._need_alive()

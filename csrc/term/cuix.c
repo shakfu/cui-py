@@ -1,4 +1,4 @@
-/* cuix.c - the accessors in cuix.h. Those CUI 1.5 exposes call cui.h; the rest
+/* cuix.c - the accessors in cuix.h. Those CUI exposes call cui.h; the rest
    read struct cui_ctx from the private cui_internal.h. Build with CUI's own
    CUI_TEXT_SHAPING setting: it changes the struct's layout. */
 #include "cui_internal.h"

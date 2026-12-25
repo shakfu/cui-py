@@ -8,12 +8,13 @@
 |-|-|
 | `csrc/term/pty.{h,c}` | spawn on a pty, non-blocking read and write, resize, hang up |
 | `csrc/term/session.{h,c}` | pty plus libghostty terminal and key encoder; no CUI |
+| `csrc/term/watch.{h,c}` | a thread that waits for the pty and wakes the UI thread |
 | `csrc/term/term_view.{h,c}` | the CUI widget: draws the render state, maps keys, text, paste, wheel, selection |
 | `csrc/term/boxdraw.{h,c}` | U+2500-259F drawn as rectangles |
 | `csrc/term/cuix.{h,c}` | CUI internals the widget needs |
 | `csrc/term/CMakeLists.txt` | fetches and builds libghostty-vt; the `cuiterm` library |
 | `csrc/cuipy_pty.{h,c}` | the api `_core.pyx` uses; `cuipy_pty_stub.c` replaces it without `CUI_PY_PTY` |
-| `tests/c/` | `test_pty.c`, `test_session.c` (headless), `test_view.c` (windowless CUI context); `make test-c` |
+| `tests/c/` | `test_pty.c`, `test_session.c`, `test_watch.c` (headless), `test_view.c` (windowless CUI context); `make test-c` |
 | `tools/compat.sh` | by hand: opens vim, tmux, htop, fzf and others in `examples/term.py`, prints what to check, records pass or fail in `build/compat-results.md`. Needs `make build-pty` |
 
 ## Input
@@ -22,7 +23,7 @@
 |------------------------------------|------------------------------------------------------------|
 | typing                             | the text CUI delivers, unchanged                           |
 | Enter, Tab, arrows, F1-F12, ...    | libghostty's key encoder, following the program's modes (DECCKM, Kitty keyboard) |
-| Ctrl+key; Alt+key off macOS        | the key encoder                                            |
+| Ctrl+key; Alt+key off macOS        | the key encoder. Ctrl+[, Ctrl+I and Ctrl+M are sent as Escape, Tab and Enter, not the encoder's `CSI 91;5u` and the like, unless the program enabled the Kitty protocol |
 | Option+key on macOS                | the composed text, as Terminal.app sends it                |
 | Cmd+V / Ctrl+Shift+V               | the clipboard; control bytes stripped, bracketed in mode 2004. Text that could run commands waits for a confirm dialog |
 | Cmd+C / Ctrl+Shift+C               | copies the selection (left-drag)                           |
@@ -33,7 +34,10 @@
 ## Design notes
 
 - **`cuix.c` reads CUI's private struct.** `cui.h` has no API for a custom widget to read typed text, set keyboard focus, keep Tab from moving focus, or take the wheel. `cuix.c` calls CUI's public API for focus queries, the cursor and the clipboard, and reads the rest from the private `cui_internal.h`. A CUI upgrade that renames those fields breaks the build in that file only. Patching CUI upstream is the alternative; these accessors define what such a patch needs.
-- **The UI thread polls the pty.** CUI has no call that wakes its event loop from another thread. The widget reads the pty without blocking each frame and asks for the next frame in 1/60 s after recent input or output, else in 0.1 s. Idle cost measured on an M-series Mac: 2.7% of one core. Once output flows, a frame keeps reading for up to 8 ms, since the macOS pty buffer holds about 1 KB: `seq 1 500000` (3.4 MB) shows in 0.9 s, against 66 s with one drain per frame. A reader thread would need a cross-thread wake (an `NSEvent` post on macOS, an X11 `ClientMessage`), which CUI does not provide.
+- **A thread waits for the pty; the UI thread reads it.** The watch thread calls `cui_app_wake` when the child writes or exits, once per frame, so an idle terminal draws no frames. Idle cost measured on an M-series Mac: 0.1% of one core, against 2.0% with a 10 Hz poll. It does not read, because libghostty's terminal is not thread-safe and a thread that kept reading would no longer stall a child whose Pty has no view.
+- **The watch thread checks for exit every 0.1 s.** A background job can hold the pty open after the shell exits, so the pty alone does not show the exit.
+- **A Pty without a window polls.** A bare `Context` has no event loop to wake, so the view asks for frames on a timer: in 1/60 s after recent input or output, else in 0.1 s. So does a view whose child has exited or closed the pty: a closed pty is always ready, so the thread could not wait on it.
+- **A frame reads for up to 8 ms.** Once output flows, it keeps reading, since the macOS pty buffer holds about 1 KB: `seq 1 500000` (3.4 MB) shows in 0.9 s, against 66 s with one drain per frame.
 - **Box drawing is procedural.** At a 1.35x line height, a font's `│` leaves a gap between rows. U+2500-257F (light, heavy, double, rounded) and U+2580-259F (blocks, shades, quadrants) are drawn as rectangles snapped to whole pixels. Diagonals U+2571-2573 come from the font.
 - **Fonts.** Geist Mono, built into CUI, has no box drawing or CJK. The first faces found among Menlo, Apple Symbols and Arial Unicode (macOS), or DejaVu Sans Mono and Noto Sans CJK (Linux), become fallbacks. CUI allows 4.
 - **Pointer shapes.** CUI has 7 pointers and OSC 22 names 34 shapes. Shapes without a CUI equivalent show the arrow.
@@ -42,7 +46,7 @@
 ## Not done
 
 - Bold and italic faces. Bold is overstruck; italic draws upright.
-- Keys CUI has no code for: `[ ] ; ' \ \``, Insert and the keypad. They type as text, but Ctrl+[ and the like cannot be sent.
+- Keys CUI has no code for: Insert and the keypad. The keypad types as text.
 - IME composition, OSC 52 clipboard, hyperlinks, images, a visual bell.
 
 ## History
@@ -61,7 +65,7 @@ The cui-repl changelog at `c345608`, unedited. It describes the standalone app, 
 
 - `src/cuix.c` compiles `cui.c` with 10 accessors over `struct cui_ctx`, for typed text, keyboard and window focus, Tab, wheel, cursor and clipboard, which `cui.h` does not expose. A CUI upgrade that renames those fields breaks this file only.
 
-- The UI thread polls the pty: CUI cannot be woken from another thread. Idle cost is 2.7% of one core. Once output flows, a frame reads for up to 8 ms: the macOS pty buffer holds about 1 KB, and one drain per frame took 66 s for 3.4 MB of `seq` output, against 0.9 s now.
+- The UI thread polls the pty. Idle cost is 2.7% of one core. Once output flows, a frame reads for up to 8 ms: the macOS pty buffer holds about 1 KB, and one drain per frame took 66 s for 3.4 MB of `seq` output, against 0.9 s now.
 
 - Mouse reporting through libghostty's mouse encoder, for programs that enable tracking (vim `mouse=a`, htop, tmux): left, right and middle buttons, the wheel as buttons 4 and 5, and motion once per cell. Shift bypasses tracking, so Shift+drag still selects. A release is always sent for a reported press, even after Shift goes down mid-drag, so the program never sees a stuck button. Positions are scaled to the integer cell size libghostty gets at resize. Otherwise a fractional cell width shifts the reported column across a wide row.
 

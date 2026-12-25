@@ -205,3 +205,68 @@ def test_month_calendar_without_a_month_shows_today(ctx: cui.Context) -> None:
     assert out[0][1] == datetime.date(2026, 3, 1)
     run(ctx, lambda ui: out.append(ui.month_calendar("m", out[0][1], [], today=today)))
     assert out[1][1] == datetime.date(2026, 3, 1)
+
+
+def test_json_view_keeps_the_selected_path_and_value(ctx: cui.Context) -> None:
+    # the viewer keeps both in state entries whose size varies; the cui_state patch must not reset them
+    rect = cui.Rect(0, 0, 0, 0)
+
+    def build(ui: cui.Context) -> None:
+        nonlocal rect
+        ui.json_view("j", '{"name": "a longer string value"}')
+        rect = ui.last_rect()
+
+    run(ctx, build, 2)
+    picked = None
+    for y in range(int(rect.y) + 4, int(rect.y + rect.h), 6):
+        click(ctx, build, rect.x + 60, y)
+        with ctx.frame():
+            build(ctx)
+            picked = (
+                ctx.json_view_selected_path("j"),
+                ctx.json_view_selected_value("j"),
+            )
+        if picked[0]:
+            break
+    assert picked == ("name", "a longer string value")
+
+
+def test_table_group_row_folds_on_click(ctx: cui.Context) -> None:
+    is_open = True
+
+    def build(ui: cui.Context) -> None:
+        nonlocal is_open
+        with ui.table("t", [cui.TableColumn(title="Name")]):
+            _, is_open = ui.table_group_row(is_open)
+            ui.table_cell_text("Group")
+            if is_open:
+                ui.table_row(False)
+                ui.table_cell_text("row")
+
+    run(ctx, build, 2)
+    click(ctx, build, 100, 60)  # the group row, under a header of 38 points
+    assert not is_open
+    click(ctx, build, 100, 60)
+    assert is_open
+
+
+def test_click_on_press(ctx: cui.Context) -> None:
+    clicks = 0
+    rect = cui.Rect(0, 0, 0, 0)
+
+    def build(ui: cui.Context) -> None:
+        nonlocal clicks, rect
+        clicks += ui.button("Go")
+        rect = ui.last_rect()
+
+    ctx.set_click_on_press(True)
+    assert ctx.is_click_on_press()
+    run(ctx, build, 2)
+    ctx.input_mouse_move(rect.x + 5, rect.y + 5)
+    run(ctx, build)
+    ctx.input_mouse_button(cui.MOUSE_LEFT, True)
+    run(ctx, build)
+    assert clicks == 1
+    ctx.input_mouse_button(cui.MOUSE_LEFT, False)
+    run(ctx, build)
+    assert clicks == 1

@@ -191,6 +191,15 @@ int cui__utf8_next(const char *s, int len, int pos) {
     return pos;
 }
 
+/** The length of the first len bytes of s cut to at most max bytes, ending before a
+ * character that would not fit whole. s must hold more than max bytes when len > max. */
+int cui__utf8_cut(const char *s, int len, int max) {
+    if (len <= max) return len;
+    int n = max;
+    while (n > 0 && ((unsigned char)s[n] & 0xC0) == 0x80) n--;
+    return n;
+}
+
 int cui__display_len(const char *label) {
     if (!label) return 0;
     const char *p = strstr(label, "##");
@@ -251,6 +260,7 @@ cui_ctx *cui_create(const cui_ctx_desc *desc) {
     ui->toast_next_handle = 1;
     cui__theme_init(ui, d.theme, d.accent);
     cui__fonts_init(ui, !d.no_default_fonts);
+    if (d.load_system_cjk) cui_font_add_system_fallback(ui);
     return ui;
 }
 
@@ -400,10 +410,21 @@ float cui__hover_fade(cui_ctx *ui, cui_id id, bool on, float duration) {
     return *v;
 }
 
+/* Bytes that grow to `size` and keep what they held: for buffers whose size varies. */
+void *cui__state_buf(cui_ctx *ui, cui_id id, size_t size) {
+    cui_state_entry *e = cui__state_entry(ui, id);
+    if (e->size < size) {
+        e->data = cui__realloc(ui, e->data, size);
+        memset((char *)e->data + e->size, 0, size - e->size);
+        e->size = size;
+    }
+    return e->data;
+}
+
+/* A request at another size comes from another component that reuses the id:
+ * reading the old bytes as its struct corrupts memory, so it starts from zero. */
 void *cui_state(cui_ctx *ui, cui_id id, size_t size) {
     cui_state_entry *e = cui__state_entry(ui, id);
-    /* cui-py patch: a different size means a different component owns this id now;
-     * reading the old bytes as the new type corrupts memory, so start from zero */
     if (e->data && e->size != size) cui__state_drop_data(ui, e);
     if (e->size < size) {
         e->data = cui__realloc(ui, e->data, size);
@@ -424,6 +445,13 @@ cui_rect cui__prev_rect(cui_ctx *ui, cui_id id) {
     cui_rect r = { 0, 0, 0, 0 };
     return r;
 }
+
+#ifdef CUI_TEXT_SHAPING
+bool cui__prev_rtl(cui_ctx *ui, cui_id id) {
+    cui_state_entry *e = cui__state_find(ui, id);
+    return e && e->has_rect && e->rtl;
+}
+#endif
 
 bool cui__has_prev_rect(cui_ctx *ui, cui_id id) {
     cui_state_entry *e = cui__state_find(ui, id);
@@ -469,24 +497,32 @@ static void cui__state_gc(cui_ctx *ui) {
 /* Identity                                                                 */
 /* ------------------------------------------------------------------------ */
 
-static cui_id cui__seed(cui_ctx *ui) { return ui->id_depth ? ui->id_stack[ui->id_depth - 1] : 0x9E3779B9u; }
+/** The seed of the id scope that was current while the ID stack was depth entries deep. */
+static cui_id cui__seed_at(cui_ctx *ui, int depth) { return depth > 0 ? ui->id_stack[depth - 1] : 0x9E3779B9u; }
+static cui_id cui__seed(cui_ctx *ui) { return cui__seed_at(ui, ui->id_depth); }
 
-cui_id cui_make_id(cui_ctx *ui, const char *str) {
+cui_id cui_make_id(cui_ctx *ui, const char *str) { return cui__make_id_at(ui, str, ui->id_depth); }
+
+/** The id cui_make_id gave str while the ID stack was depth entries deep. depth is at most
+ * the current depth. */
+cui_id cui__make_id_at(cui_ctx *ui, const char *str, int depth) {
     const char *keep = str ? strstr(str, "###") : NULL;   /* "Label###id": the id ignores the visible part */
-    return cui__hash_str(keep ? keep : str, cui__seed(ui));
+    return cui__hash_str(keep ? keep : str, cui__seed_at(ui, depth));
 }
 
-void cui_push_id(cui_ctx *ui, const char *str) {
-    cui_id id = cui_make_id(ui, str);
+/* Past the stack's capacity a push is only counted: ids keep the deepest seed until its pop. */
+static void cui__push_id_value(cui_ctx *ui, cui_id id) {
     if (ui->id_depth < CUI_ID_STACK) { ui->auto_counter[ui->id_depth] = 0; ui->id_stack[ui->id_depth++] = id; }
+    else ui->id_overflow++;
 }
 
-void cui_push_id_int(cui_ctx *ui, int v) {
-    cui_id id = cui__hash(&v, sizeof v, cui__seed(ui));
-    if (ui->id_depth < CUI_ID_STACK) { ui->auto_counter[ui->id_depth] = 0; ui->id_stack[ui->id_depth++] = id; }
-}
+void cui_push_id(cui_ctx *ui, const char *str) { cui__push_id_value(ui, cui_make_id(ui, str)); }
+void cui_push_id_int(cui_ctx *ui, int v) { cui__push_id_value(ui, cui__hash(&v, sizeof v, cui__seed(ui))); }
 
-void cui_pop_id(cui_ctx *ui) { if (ui->id_depth > 0) ui->id_depth--; }
+void cui_pop_id(cui_ctx *ui) {
+    if (ui->id_overflow > 0) ui->id_overflow--;
+    else if (ui->id_depth > 0) ui->id_depth--;
+}
 
 cui_id cui_last_id(cui_ctx *ui) { return ui->last_id; }
 cui_rect cui_last_rect(cui_ctx *ui) { return cui__prev_rect(ui, ui->last_id); }
@@ -495,11 +531,26 @@ bool cui_last_hovered(cui_ctx *ui) { return ui->last_id && ui->hot == ui->last_i
 
 bool cui_is_disabled(cui_ctx *ui) { return ui->disabled_depth > 0; }
 void cui_push_disabled(cui_ctx *ui, bool d) {
-    if (ui->disabled_n < 32) ui->disabled_stack[ui->disabled_n++] = d;
-    if (d) ui->disabled_depth++;
+    if (ui->disabled_n < CUI_COUNTOF(ui->disabled_stack)) {
+        ui->disabled_stack[ui->disabled_n++] = d;
+        if (d) ui->disabled_depth++;
+    } else ui->disabled_overflow++;   /* the scope around it holds until the matching pop */
 }
 void cui_pop_disabled(cui_ctx *ui) {
-    if (ui->disabled_n > 0 && ui->disabled_stack[--ui->disabled_n]) ui->disabled_depth--;
+    if (ui->disabled_overflow > 0) ui->disabled_overflow--;
+    else if (ui->disabled_n > 0 && ui->disabled_stack[--ui->disabled_n]) ui->disabled_depth--;
+}
+void cui_set_click_on_press(cui_ctx *ui, bool enabled) { ui->click_on_press = enabled; }
+bool cui_is_click_on_press(cui_ctx *ui) {
+    return ui->click_on_press_n > 0 ? ui->click_on_press_stack[ui->click_on_press_n - 1] : ui->click_on_press;
+}
+void cui_push_click_on_press(cui_ctx *ui, bool enabled) {
+    if (ui->click_on_press_n < CUI_COUNTOF(ui->click_on_press_stack)) ui->click_on_press_stack[ui->click_on_press_n++] = enabled;
+    else ui->click_on_press_overflow++;
+}
+void cui_pop_click_on_press(cui_ctx *ui) {
+    if (ui->click_on_press_overflow > 0) ui->click_on_press_overflow--;
+    else if (ui->click_on_press_n > 0) ui->click_on_press_n--;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -713,19 +764,28 @@ const char *cui_dropped_file(cui_ctx *ui, int index) {
 }
 bool cui_file_drag_active(cui_ctx *ui) { return ui->drag_hover; }
 
+/* Whether a byte belongs in typed text: anything but an ASCII control character, so all of UTF-8. */
+static bool cui__typed_byte(char c) { return (unsigned char)c >= 32 && c != 127; }
+
 void cui_input_text(cui_ctx *ui, const char *utf8) {
     if (!utf8) return;
+    /* X11 and Wayland send "\r", "\t", "\b", "\x1b" and "\x7f" as text after the key event
+     * of Enter, Tab, Backspace, Escape and Delete. Keys handle those, so neither the input
+     * hook nor text_in sees them. */
+    size_t len = 0, kept = 0;
+    for (; utf8[len]; len++) kept += cui__typed_byte(utf8[len]);
+    if (!kept) return;
+    if (kept < len) {
+        char *typed = cui__frame_alloc(ui, kept + 1);   /* zeroed, so it ends with a NUL */
+        if (!typed) return;
+        for (size_t i = 0, n = 0; i < len; i++) if (cui__typed_byte(utf8[i])) typed[n++] = utf8[i];
+        utf8 = typed;
+    }
     const cui_input_event event = { .kind = CUI_INPUT_TEXT, .text = utf8 };
     if (cui__input_handled(ui, &event)) return;
-    int n = (int)strlen(utf8);
-    if (ui->text_in_len + n >= (int)sizeof(ui->text_in)) return;
-    /* drop control characters; keys handle those */
-    for (int i = 0; i < n; i++) {
-        unsigned char c = (unsigned char)utf8[i];
-        if (c < 32 || c == 127) continue;
-        ui->text_in[ui->text_in_len++] = (char)c;
-    }
-    ui->text_in[ui->text_in_len] = 0;
+    if ((size_t)ui->text_in_len + kept >= sizeof ui->text_in) return;
+    memcpy(ui->text_in + ui->text_in_len, utf8, kept + 1);
+    ui->text_in_len += (int)kept;
     cui__poke(ui);
 }
 
@@ -763,8 +823,31 @@ bool cui_wheel_take(cui_ctx *ui, cui_id id, cui_vec2 *delta) {
     ui->scroll_dx = ui->scroll_dy = 0;   /* consumed */
     return true;
 }
-bool cui_wants_keyboard(cui_ctx *ui) { return ui->edit != NULL; }
+bool cui_wants_keyboard(cui_ctx *ui) { return ui->edit != NULL || (ui->in_frame && ui->edit_prev); }
 bool cui_wants_mouse(cui_ctx *ui) { return ui->hot != 0 || ui->active != 0; }
+
+/* In the core, not in a component file: the Win32 backend calls it from WM_NCHITTEST in every
+ * app, also in one that never draws cui_title_bar. */
+cui_title_bar_hit cui_title_bar_hit_test(cui_ctx *ui, float x, float y) {
+    /* between frames the lists hold the last frame; during one (a blocking file dialog keeps
+     * the window's messages coming) they hold the frame before */
+    const cui_hit *hits = ui->in_frame ? ui->prev_hits : ui->hits;
+    int count = ui->in_frame ? ui->prev_hit_count : ui->hit_count;
+    uint64_t last = ui->in_frame ? ui->frame - 1 : ui->frame;
+    const cui__title_bar_list *bar = ui->title_bar.now.frame == last ? &ui->title_bar.now
+                                   : ui->title_bar.before.frame == last ? &ui->title_bar.before : NULL;
+    if (!bar || ui->active) return CUI_TITLE_BAR_NONE;
+    bool on_bar = false;
+    for (int i = 0; i < bar->count && !on_bar; i++)
+        on_bar = cui__rect_contains(cui__prev_rect(ui, bar->bars[i]), x, y);
+    if (!on_bar) return CUI_TITLE_BAR_NONE;
+    for (int i = count - 1; i >= 0; i--) {
+        const cui_hit *h = &hits[i];
+        if (!(h->flags & (CUI_NF_INTERACTIVE | CUI_NF_BLOCKER | CUI_NF_HIT_OPAQUE)) || !cui__rect_contains(h->rect, x, y)) continue;
+        return h->id && h->id == bar->maximize ? CUI_TITLE_BAR_MAXIMIZE : CUI_TITLE_BAR_NONE;
+    }
+    return CUI_TITLE_BAR_CAPTION;
+}
 
 void cui__set_cursor(cui_ctx *ui, cui_cursor c) { ui->cursor = c; }
 void cui_set_cursor(cui_ctx *ui, cui_cursor c) {
@@ -798,7 +881,9 @@ static void cui__compute_hot(cui_ctx *ui) {
     /* the wheel goes to the innermost scroll area that can move that way, so a
      * sideways strip (tabs, a board) inside a page does not swallow the page scroll */
     bool shift = (ui->mods & CUI_MOD_SHIFT) != 0;
-    bool want_x = ui->scroll_dx != 0 || (shift && ui->scroll_dy != 0);
+    /* by the larger axis: a trackpad's vertical swipe drifts a little sideways, and that drift
+     * must not hand the swipe to a code block or other sideways strip under the pointer */
+    bool want_x = (ui->scroll_dx != 0 && fabsf(ui->scroll_dx) >= fabsf(ui->scroll_dy)) || (shift && ui->scroll_dy != 0);
     bool want_y = ui->scroll_dy != 0 && !want_x;
     uint32_t wheel = !shift && ui->scroll_dy != 0
         ? (ui->scroll_dy > 0 ? CUI_HIT_WHEEL_UP : CUI_HIT_WHEEL_DOWN) : 0;
@@ -834,12 +919,14 @@ static void cui__compute_hot(cui_ctx *ui) {
     }
 }
 
-/* A popup has its own layer but stays in the Tab scope of its modal. */
-static bool cui__tab_layer_in_modal(cui_ctx *ui, cui_id layer, cui_id modal) {
+/* A popup has its own layer but stays in the Tab scope of its modal. A closed popup leaves
+ * that scope; with closed_popups it still counts, for as long as its record keeps its parent
+ * (a few frames after it closes). */
+bool cui__layer_in_modal(cui_ctx *ui, cui_id layer, cui_id modal, bool closed_popups) {
     for (int depth = 0; depth <= ui->popup_count; depth++) {
         if (layer == modal) return true;
         cui_popup *popup = cui__popup_get(ui, layer, false);
-        if (!popup || !popup->open) return false;
+        if (!popup || (!popup->open && !closed_popups)) return false;
         layer = popup->parent_layer;
     }
     return false;
@@ -853,7 +940,7 @@ static void cui__keyboard_tab(cui_ctx *ui, cui_id tab_owner) {
         for (int i = 0; i < ui->prev_focus_count; i++) {
             const cui__focus_entry *entry = &ui->prev_focus_order[i];
             if (ui->prev_modal.id) {
-                if (!cui__tab_layer_in_modal(ui, entry->layer, ui->prev_modal.id)) continue;
+                if (!cui__layer_in_modal(ui, entry->layer, ui->prev_modal.id, false)) continue;
             } else if (entry->scope.inactive || entry->scope.id != ui->prev_active_focus_scope) continue;
             if (entry->id == ui->focus) cur = n;
             cand[n++] = i;
@@ -880,7 +967,7 @@ bool cui_component_has_input(cui_ctx *ui, cui_id id) {
     cui_modal_layer modal = ui->in_frame ? ui->prev_modal : ui->modal;
     for (int i = 0; i < count; i++) if (order[i].id == id && order[i].component_input) {
         cui_id layer = order[i].layer;
-        if (modal.id && !cui__tab_layer_in_modal(ui, layer, modal.id)) return false;
+        if (modal.id && !cui__layer_in_modal(ui, layer, modal.id, false)) return false;
         int z = layer == modal.id ? modal.z : 0;
         for (int p = 0; p < ui->popup_count; p++)
             if (ui->popups[p].id == layer) z = ui->popups[p].z;
@@ -897,6 +984,20 @@ bool cui_key_action_down(cui_ctx *ui, cui_key key) {
     return cui_key_down(ui, key) && !ui->component_input.blocked_keys[key];
 }
 cui_id cui_focused_id(cui_ctx *ui) { return ui->focus; }
+void cui_focus_id(cui_ctx *ui, cui_id id) {
+    if (!ui) return;
+    if (!id) {
+        if (ui->focus) cui_request_redraw(ui);
+        ui->focus = 0;
+        ui->focus_next_request = 0;
+        ui->component_input.focus_request = 0;
+        ui->component_input.focus_owner = 0;
+        return;
+    }
+    if (ui->focus != id) cui_request_redraw(ui);
+    ui->focus_next_request = id;
+    ui->component_input.focus_request = 0;
+}
 void cui_dispatch_input(cui_ctx *ui, const cui_input_event *event, cui_input_route_fn route, void *user) {
     ui->component_input.repeated = false;
     if (event->kind == CUI_INPUT_FOCUS) {
@@ -929,7 +1030,7 @@ cui_interact cui__interact(cui_ctx *ui, cui_id id, int flags) {
     memset(&r, 0, sizeof r);
     if (cui_is_disabled(ui)) {
         if (ui->focus == id) ui->focus = 0;
-        if (ui->active == id) ui->active = 0;
+        if (ui->active == id) { ui->active = 0; ui->active_clicked = false; }
         return r;
     }
     if (flags & CUI_IF_FOCUSABLE) {
@@ -942,19 +1043,25 @@ cui_interact cui__interact(cui_ctx *ui, cui_id id, int flags) {
         if (ui->focus_next_request == id) { ui->focus = id; ui->focus_next_request = 0; }
     }
     bool hovered = ui->hot == id && (ui->active == 0 || ui->active == id);
+    bool click_on_press = cui_is_click_on_press(ui) && !(flags & CUI_IF_DRAG);
     r.hovered = hovered;
     if (hovered && ui->mpressed[CUI_MOUSE_LEFT]) {
         ui->active = id;
+        ui->active_clicked = false;
         if (flags & CUI_IF_FOCUSABLE) { ui->focus = id; ui->focus_visible = false; }
         else if (!(flags & CUI_IF_KEEP_FOCUS)) { ui->focus = 0; }
         if (ui->click_count >= 2) r.double_clicked = true;
+        if (click_on_press) {
+            r.clicked = true;
+            ui->active_clicked = true;
+        }
     }
     if (hovered && ui->mpressed[CUI_MOUSE_RIGHT]) r.right_clicked = true;
     r.active = ui->active == id;
     r.pressed = r.active && (ui->mdown[CUI_MOUSE_LEFT] || ui->mpressed[CUI_MOUSE_LEFT]) && (hovered || (flags & CUI_IF_DRAG));
     if (ui->active == id && ui->mreleased[CUI_MOUSE_LEFT]) {
         r.released = true;
-        if (hovered) r.clicked = true;
+        if (hovered && !ui->active_clicked) r.clicked = true;
     }
     r.focused = ui->focus == id;
     if (r.focused && (flags & CUI_IF_COMPONENT_INPUT)) ui->component_input.focus_owner = id;
@@ -1084,7 +1191,7 @@ void cui_begin_frame(cui_ctx *ui, float dt) {
     ui->focus_scope_depth = 0;
 
     cui__compute_hot(ui);
-    if (ui->active && !ui->mdown[0] && !ui->mreleased[0] && !ui->mpressed[0]) ui->active = 0;
+    if (ui->active && !ui->mdown[0] && !ui->mreleased[0] && !ui->mpressed[0]) { ui->active = 0; ui->active_clicked = false; }
 
     /* Tab navigation (uses last frame's focus order; stays inside an open modal).
      * Ctrl+Tab is left to the app: it switches documents, as in a browser. */
@@ -1102,9 +1209,13 @@ void cui_begin_frame(cui_ctx *ui, float dt) {
     ui->float_count = 0;
     ui->parent_depth = 0;
     ui->id_depth = 0;
+    ui->id_overflow = 0;
     ui->auto_counter[0] = 0;
     ui->disabled_depth = 0;
     ui->disabled_n = 0;
+    ui->disabled_overflow = 0;
+    ui->click_on_press_n = 0;
+    ui->click_on_press_overflow = 0;
     ui->layer_depth = 0;
     ui->current_layer = 0;
     ui->last_node = -1;
@@ -1154,6 +1265,8 @@ void cui_end_frame(cui_ctx *ui) {
     cui__state_gc(ui);
     cui__fonts_upload(ui);
 
+    while (ui->dl.cmd_count > 0 && ui->dl.cmd[ui->dl.cmd_count - 1].index_count == 0)
+        ui->dl.cmd_count--;
     cui_draw_data *dd = &ui->draw_data;
     dd->vertices = ui->dl.vtx;
     dd->vertex_count = ui->dl.vtx_count;
@@ -1165,6 +1278,8 @@ void cui_end_frame(cui_ctx *ui) {
     dd->height_px = (int)(ui->vh * ui->scale + 0.5f);
     dd->clear_color = ui->theme.colors[CUI_TOKEN_BACKGROUND];
     dd->font_atlas = ui->atlas_tex;
+    dd->scroll_blits = ui->dl.scroll_blits;
+    dd->scroll_blit_count = ui->dl.scroll_blit_count;
     cui_id owner = ui->component_input.focus_owner;
     cui_id request = ui->component_input.focus_request;
     if (owner || request) {

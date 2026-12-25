@@ -49,6 +49,7 @@ EXTRA_SCOPES = {
     "swipe_item": ("cui_swipe_item_begin", "cui_swipe_item_end", False),
     "card_stack": ("cui_card_stack_begin", "cui_card_stack_end", False),
     "tree_table": ("cui_tree_table_begin_ex", "cui_tree_table_end", False),
+    "board": ("cui_board_begin_ex", "cui_board_end", True),
 }
 
 # Pointer parameters that are written but never read.
@@ -61,6 +62,18 @@ OUT_ONLY = {
     ("cui_node_link_created", "to_pin"),
     ("cui_node_link_removed", "link_id"),
     ("cui_node_deleted", "node_id"),
+    ("cui_board_item_deleted", "item_id"),
+    ("cui_board_link_removed", "link_id"),
+    ("cui_board_label_changed", "link_id"),
+    ("cui_board_link_created", "from_item"),
+    ("cui_board_link_created", "to_item"),
+    ("cui_board_link_dropped", "from_item"),
+    ("cui_board_link_dropped", "x"),
+    ("cui_board_link_dropped", "y"),
+    ("cui_board_activated", "item_id"),
+    ("cui_board_activated", "x"),
+    ("cui_board_activated", "y"),
+    ("cui_board_menu_begin", "target"),
     ("cui_image_load", "w"),
     ("cui_image_load", "h"),
     ("cui_cron_next", "next"),
@@ -207,8 +220,11 @@ OPT_ARRAYS = {
     ("cui_split_button_ex", "item_icons"): "len:count",
     ("cui_step_slider_ex", "labels"): "len:max - min + 1",
     ("cui_tabs_ex", "icons"): "len:count",
+    ("cui_tabs_ex", "badges"): "len:count",
+    ("cui_flame_graph_ex", "colors"): "=color_count",
     ("cui_toggle_group_ex", "icons"): "len:count",
     ("cui_toolbar_radio_ex", "labels"): "len:count",
+    ("cui_trace_view_ex", "colors"): "=color_count",
     ("cui_trace_view_ex", "markers"): "=marker_count",
     ("cui_trace_view_ex", "links"): "=link_count",
     ("cui_voice_session_ex", "owners"): "len:count",
@@ -216,6 +232,8 @@ OPT_ARRAYS = {
 }
 # Option fields that point at one value C only reads.
 OPT_VALPTRS = {("cui_live_cursors_ex", "view")}
+# `char *` option fields edited in place, a `cui.TextBuffer`: -> the capacity field.
+OPT_BUFS = {("cui_board_link_ex", "label_edit"): "label_cap"}
 OPT_REF_ARRAYS = {
     ("cui_data_grid_begin_ex", "selected"): "len:row_count",
     ("cui_selection_bar_ex", "selected"): "=item_count",
@@ -240,21 +258,36 @@ MANUAL = {
     "cui_dispatch_input",
     "cui_image_create",
     "cui_image_load",
+    "cui_image_load_memory",
     "cui_image_destroy",
     "cui_image_update",
     "cui_font_load_memory",
     "cui_emoji_font_load_memory",
     "cui_app_create",
+    "cui_app_create_with_backdrop",
     "cui_app_destroy",
     "cui_app_frame",
     "cui_app_ui",
     "cui_app_run",
+    "cui_app_run_with_backdrop",
+    "cui_app_set_live_frame",
+    "cui_app_wake",
     "cui_app_quit",
+    "cui_app_set_intercept_close",
+    "cui_app_close_requested",
+    "cui_app_set_custom_title_bar",
+    "cui_app_custom_title_bar",
+    "cui_app_set_backdrop",
+    "cui_app_backdrop",
+    "cui_app_set_backdrop_opacity",
+    "cui_app_backdrop_opacity",
+    "cui_app_set_sw_threads",
     "cui_app_set_title",
     "cui_app_set_size",
     "cui_app_size",
     "cui_app_maximize",
     "cui_app_minimize",
+    "cui_app_fullscreen",
     "cui_app_restore",
     "cui_app_window_state",
     "cui_app_set_position",
@@ -294,6 +327,8 @@ CONVERTERS = {"cui_strings", "cui_theme"}
 EXCLUDED = {
     "cui_set_renderer": "Context owns its renderer",
     "cui_app_native_window": "a raw native handle has no safe Python use",
+    "cui_app_native_display": "a raw native handle has no safe Python use",
+    "cui_title_bar_hit_test": "for a platform layer; `App` has CUI's own",
     "cui_sw_set_threads": "the software renderer is internal to Context",
     "cui_sw_set_incremental": "the software renderer is internal to Context",
     "cui_sw_last_damage": "the software renderer is internal to Context",
@@ -351,6 +386,8 @@ ANYTIME = {
     "cui_key_pressed",
     "cui_key_mods",
     "cui_focused_id",
+    "cui_focus_id",
+    "cui_is_click_on_press",
     "cui_window_focused",
 }
 # Only valid inside a canvas paint callback.
@@ -1065,7 +1102,7 @@ class Planner:
             spec[1:]
             for key, spec in (OPT_ARRAYS | OPT_REF_ARRAYS).items()
             if key[0] == fname and isinstance(spec, str) and spec.startswith("=")
-        }
+        } | {cap for key, cap in OPT_BUFS.items() if key[0] == fname}
         for f in fields:
             n, t = f.spelling, f.type
             key = (fname, n)
@@ -1076,6 +1113,7 @@ class Planner:
                 or key in OPT_ARRAYS
                 or key in OPT_REF_ARRAYS
                 or key in OPT_VALPTRS
+                or key in OPT_BUFS
             ):
                 self.used.add(key)
             pointee = t.get_pointee() if t.kind == TK.POINTER else None
@@ -1087,6 +1125,8 @@ class Planner:
                 out.append((n, pyname(n), "scalar", None))
             elif is_char_ptr(t, True):
                 out.append((n, pyname(n), "str", None))
+            elif key in OPT_BUFS and is_char_ptr(t, False):
+                out.append((n, pyname(n), "buf", OPT_BUFS[key]))
             elif self.ty.is_value(record_name(t)):
                 out.append((n, pyname(n), "value", None))
             elif key in OPT_REFS and method and pointee is not None:
@@ -1532,6 +1572,8 @@ class Gen:
         ft = self.ftype(rec, cf)
         if k in ("str", "char"):
             return "str"
+        if k == "buf":
+            return "TextBuffer"
         if k == "value":
             return self.ty.pytype_in(ft)
         if k == "scalar":
@@ -1649,6 +1691,14 @@ class Gen:
                     cfa = pyname(cf) if keyword.iskeyword(cf) else cf
                     if k in ("arr", "refarr"):
                         continue  # after the counts, which their lengths may read
+                    if k == "buf":
+                        out += [
+                            f"if {pf} is not None:",
+                            f"    {v}.{cfa} = (<TextBuffer?>{pf}).data",
+                            f"    {v}.{x} = (<TextBuffer>{pf}).cap",
+                            f"    {keep}.append({pf})",
+                        ]
+                        continue
                     if k == "str":
                         conv = f"_cstr({keep}, {pf})"
                     elif k == "char":
@@ -2438,6 +2488,7 @@ def main() -> None:
 
     # a table entry that matched nothing is a typo or a field CUI removed
     tables = OPT_REFS | set(OPT_ARRAYS) | set(OPT_REF_ARRAYS) | OPT_VALPTRS
+    tables |= set(OPT_BUFS)
     if tables - g.pl.used:
         sys.exit(f"unused OPT_* entries: {sorted(tables - g.pl.used)}")
 

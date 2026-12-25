@@ -25,7 +25,7 @@ FetchContent_MakeAvailable(ghostty)
 set(GHOSTTY_LICENSE "${ghostty_SOURCE_DIR}/LICENSE" PARENT_SCOPE)
 
 set(CUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../thirdparty/cui")
-add_library(cuiterm STATIC pty.c session.c term_view.c boxdraw.c cuix.c)
+add_library(cuiterm STATIC pty.c session.c watch.c term_view.c boxdraw.c cuix.c)
 # The headers include "cui.h"; only cuix.c reads CUI's private cui_internal.h.
 target_include_directories(cuiterm
     PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}" "${CUI_DIR}/include/cui"
@@ -34,7 +34,8 @@ target_compile_options(cuiterm PRIVATE -Wall -Wextra -Wshadow -Wstrict-prototype
 if(CUI_TEXT_SHAPING)
     target_compile_definitions(cuiterm PRIVATE CUI_TEXT_SHAPING)
 endif()
-target_link_libraries(cuiterm PUBLIC cui ghostty-vt-static)
+find_package(Threads REQUIRED)
+target_link_libraries(cuiterm PUBLIC cui ghostty-vt-static Threads::Threads)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     # libghostty-vt calls shm_open, which is in librt before glibc 2.34.
     target_link_libraries(cuiterm PUBLIC rt)

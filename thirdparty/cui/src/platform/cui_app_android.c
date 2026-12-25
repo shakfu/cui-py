@@ -179,6 +179,12 @@ static cui_key cui__android_key(int32_t code) {
     case AKEYCODE_COMMA: return CUI_KEY_COMMA;
     case AKEYCODE_PERIOD: return CUI_KEY_PERIOD;
     case AKEYCODE_SLASH: return CUI_KEY_SLASH;
+    case AKEYCODE_LEFT_BRACKET: return CUI_KEY_LEFT_BRACKET;
+    case AKEYCODE_RIGHT_BRACKET: return CUI_KEY_RIGHT_BRACKET;
+    case AKEYCODE_SEMICOLON: return CUI_KEY_SEMICOLON;
+    case AKEYCODE_APOSTROPHE: return CUI_KEY_APOSTROPHE;
+    case AKEYCODE_BACKSLASH: return CUI_KEY_BACKSLASH;
+    case AKEYCODE_GRAVE: return CUI_KEY_GRAVE;
     default: return CUI_KEY_NONE;
     }
 }
@@ -463,6 +469,7 @@ void cui__plat_show(cui_app *app) { (void)app; }
 void cui__plat_set_title(cui_app *app, const char *title) { (void)app; (void)title; }
 void cui__plat_set_size(cui_app *app, int w, int h) { (void)app; (void)w; (void)h; }
 void *cui__plat_native(cui_app *app) { return (void *)cui__a(app)->act->window; }
+void *cui__plat_native_display(cui_app *app) { (void)app; return NULL; }
 
 void cui__plat_shutdown(cui_app *app) {
     cui__android *a = cui__a(app);
@@ -482,6 +489,8 @@ double cui__plat_refresh_hz(cui_app *app) {
 void cui__plat_maximize(cui_app *app) { (void)app; }
 void cui__plat_minimize(cui_app *app) { (void)app; }
 void cui__plat_restore(cui_app *app) { (void)app; }
+void cui__plat_set_fullscreen(cui_app *app, bool on) { (void)app; (void)on; }
+bool cui__plat_is_fullscreen(cui_app *app) { (void)app; return false; }
 void cui__plat_set_position(cui_app *app, int x, int y) { (void)app; (void)x; (void)y; }
 
 cui_window_state cui__plat_window_state(cui_app *app) {
@@ -511,6 +520,8 @@ void cui__plat_metrics(cui_app *app, float *w, float *h, float *scale, int *fb_w
     *w = (float)a->width / a->scale;
     *h = (float)a->height / a->scale;
 }
+
+void cui__plat_wake(cui_app *app) { ALooper_wake(cui__a(app)->act->looper); }
 
 void cui__plat_wait(cui_app *app, double timeout) {
     cui__android *a = cui__a(app);
