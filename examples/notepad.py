@@ -239,6 +239,8 @@ class Notepad:
     def build(self, ui: cui.Context) -> None:
         ui.set_theme(cui.THEME_DARK if self.dark else cui.THEME_LIGHT)
         self.shortcuts(ui)
+        if self.app and self.app.close_requested():
+            self.guard(self.quit)
         with ui.column(width=cui.FILL, height=cui.FILL, bg=cui.COLOR_BACKGROUND):
             self.menus(ui)
             r = ui.code_editor(
@@ -278,6 +280,7 @@ class Notepad:
 
 def main() -> None:
     app = cui.App("Notepad", 900, 640, min_width=420, min_height=300)
+    app.intercept_close()  # so closing the window asks about unsaved text
     pad = Notepad(app)
     if len(sys.argv) > 1:
         pad.open(Path(sys.argv[1]))

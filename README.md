@@ -22,7 +22,7 @@ def frame(ui: cui.Context) -> None:
 cui.App("Hello", 420, 300).run(frame)
 ```
 
-`examples/` has `hello.py`, `todo.py` (a port of CUI's tutorial app), `dashboard.py`, `notepad.py` (a text editor with a menu bar), `tictactoe.py` (menus and shortcuts from one action table) and `showcase.py` (forms, charts, a node graph, a live Markdown editor and a console; `--png DIR` saves each page headless).
+`examples/` has `hello.py`, `todo.py` (a port of CUI's tutorial app), `dashboard.py`, `notepad.py` (a text editor with a menu bar), `mindmap.py` (notes and lines on a board), `dupes.py` (finds duplicate files on a thread that wakes the window), `tictactoe.py` (menus and shortcuts from one action table) and `showcase.py` (forms, charts, a node graph, a live Markdown editor and a console; `--png DIR` saves each page headless).
 
 ## Install
 

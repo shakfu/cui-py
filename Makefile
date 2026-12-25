@@ -128,15 +128,25 @@ coverage-html:
 docs:
 	@uv run --with sphinx sphinx-build -b html docs/ docs/_build/html
 
-# Create a release (bump version, tag, push)
+# Bump the version, commit it and tag it. Needs a clean tree, so the commit holds
+# only the bump. When the version is already set, it only tags.
+VERSION_FILES = pyproject.toml src/cui/__init__.py uv.lock
 release:
-	@echo "Current version: $$(grep '^version' pyproject.toml | head -1)"
-	@read -p "New version: " version; \
-	sed "s/^version = .*/version = \"$$version\"/" pyproject.toml > pyproject.toml.tmp && mv pyproject.toml.tmp pyproject.toml; \
-	git add pyproject.toml; \
-	git commit -m "Bump version to $$version"; \
+	@set -e; \
+	git diff --quiet HEAD || { echo "Commit or stash your changes first."; exit 1; }; \
+	echo "Current version: $$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)"; \
+	printf "New version: "; read -r version; \
+	echo "$$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { echo "Not a version: X.Y.Z"; exit 1; }; \
+	! git rev-parse -q --verify "refs/tags/$$version" >/dev/null || { echo "Tag $$version exists."; exit 1; }; \
+	grep -qF "## [$$version]" CHANGELOG.md || { echo "CHANGELOG.md has no section [$$version]."; exit 1; }; \
+	sed "s/^version = .*/version = \"$$version\"/" pyproject.toml > pyproject.toml.tmp; \
+	mv pyproject.toml.tmp pyproject.toml; \
+	sed "s/^__version__ = .*/__version__ = \"$$version\"/" src/cui/__init__.py > __init__.py.tmp; \
+	mv __init__.py.tmp src/cui/__init__.py; \
+	uv lock; \
+	git diff --quiet HEAD -- $(VERSION_FILES) || { git add $(VERSION_FILES); git commit -m "Bump version to $$version"; }; \
 	git tag -a "$$version" -m "Release $$version"; \
-	echo "Tagged $$version. Run 'git push && git push --tags' to publish."
+	echo "Tagged $$version. Run 'git push && git push origin $$version' to start the Build workflow."
 
 # Clean build artifacts
 clean:
@@ -182,7 +192,7 @@ help:
 	@echo "  coverage     - Run tests with coverage"
 	@echo "  coverage-html - Generate HTML coverage report"
 	@echo "  docs         - Build documentation with Sphinx"
-	@echo "  release      - Bump version, tag, and prepare release"
+	@echo "  release      - Bump the version, commit and tag (needs a clean tree)"
 	@echo "  clean        - Remove build artifacts"
 	@echo "  distclean    - Remove all generated files"
 	@echo "  help         - Show this help message"

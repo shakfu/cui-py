@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0]
+
 ### Added
+
+- `examples/mindmap.py`: notes on a `ui.board`, joined by lines with editable labels.
+- `examples/dupes.py`: finds duplicate files. A worker thread calls `App.wake()`, and the table folds with `table_group_row`.
 
 - `cui.tree_sort(nodes, root, cmp)` sorts every sibling list of a tree by `cmp(a, b)` over node indices, for `tree_table` users who sort each level themselves. It returns `(root, nodes)`, as `tree_move` does.
 
@@ -31,11 +36,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Text events of an input hook no longer carry ASCII control characters; the key events do.
 - `cui-state-reset.patch` keeps the state entries whose size varies on purpose. CUI 1.6 stores the JSON viewer's folds and selection in such entries, and the 1.5.0 patch, which still applies cleanly, would have cleared them.
 
+- `make release` also updates `cui.__version__` and `uv.lock`, and stops on a dirty tree, an existing tag or a version `CHANGELOG.md` has no section for. It used to change only `pyproject.toml` and commit whatever was staged.
 - `tools/gen_bindings.py` stops when a declared function is in no table, in two, or a table names an undeclared function. Functions taking a callback parameter are now declared in `_cui.pxd`.
 - `Context.voice_orb` is marked `@deprecated` in `_core.pyi`, so type checkers flag its calls. CUI deprecates it in a comment on `cui_voice_orb_opts`; the generator now reads such notes from a function's options struct too.
 
 ### Fixed
 
+- `examples/notepad.py` asks about unsaved text when the window is closed. It asked only for File > Quit.
 - Ctrl+I and Ctrl+M in a `cui.Pty` send Tab and Enter, unless the program enabled the Kitty keyboard protocol. ghostty's encoder sends `CSI 105;5u` and `CSI 109;5u`, which most programs do not know.
 - `docs/dev/coverage.md` reported every function as wrapped or excluded, but `cui_tree_sort` and `cui_log_appendv` were in neither. The generator dropped functions it could not declare and reported only the printf-style ones. `cui_log_appendv` is now excluded: it takes a `va_list`.
 - `App.close()` or `App.frame()` called from a paint callback or input hook raises `RuntimeError`. `close()` freed the window while `cui_app_frame` was still using it.

@@ -201,6 +201,88 @@ def test_tictactoe_action_table(ctx: cui.Context) -> None:
     assert g.board[2] == "X"
 
 
+def test_mindmap_edits_and_roundtrip(ctx: cui.Context) -> None:
+    mod = load("mindmap")
+    mind = mod.MindMap()
+    mind.sample()
+    run(ctx, mind.build, 3)
+    again = mod.MindMap()
+    again.loads(mind.dumps())
+    assert again.dumps() == mind.dumps()
+    assert (len(again.notes), len(again.lines)) == (5, 4)
+
+    # a double click on the empty canvas adds a note there; Delete removes it
+    x, y = 380, 420
+    click(ctx, mind.build, x, y)
+    click(ctx, mind.build, x, y)
+    run(ctx, mind.build, 2)
+    assert len(mind.notes) == 6
+    r = list(mind.notes.values())[-1].rect
+    assert center(r) == pytest.approx((x, y), abs=10)  # snaps to 10
+    click(ctx, mind.build, r.x + 5, r.y + 5)
+    key(ctx, mind.build, cui.KEY_DELETE)
+    run(ctx, mind.build, 2)
+    assert len(mind.notes) == 5
+
+    mind.remove_note(next(iter(mind.notes)))  # the root takes its lines along
+    assert not mind.lines
+    run(ctx, mind.build, 2)
+
+
+def test_dupes_finds_folds_and_reveals(ctx: cui.Context, tmp_path: Path) -> None:
+    mod = load("dupes")
+    (tmp_path / "sub").mkdir()
+    for i in range(30):
+        (tmp_path / f"{i}.txt").write_text(f"{i:03}" * (i + 1))
+        (tmp_path / "sub" / f"{i}.txt").write_text(f"{i:03}" * (i + 1))
+    (tmp_path / "same-size").write_text("abc")  # as long as 0.txt
+    (tmp_path / "empty").write_text("")
+    wakes = []
+    scan = mod.Scan(tmp_path, lambda: wakes.append(1))
+    scan.start()
+    scan.thread.join(10)
+    assert scan.done and scan.hashed == scan.total == 61
+    assert len(wakes) == 62
+
+    d = mod.Dupes(scan)
+    run(ctx, d.build, 2)
+    groups = d.groups()
+    assert len(groups) == 30 and all(len(g.files) == 2 for _, g in groups)
+    assert groups[0][1].wasted == 90  # the largest comes first
+
+    for _, g in groups:
+        g.open = False
+    d.next(groups)
+    d.next(groups)
+    assert d.current == groups[1][0]
+    assert [g.open for _, g in groups] == [True, True] + [False] * 28
+    run(ctx, d.build, 3)
+    assert d.reveal == 0
+
+
+def test_notepad_asks_before_the_window_closes(ctx: cui.Context) -> None:
+    class FakeApp:
+        requested = True
+        quits = 0
+
+        def close_requested(self) -> bool:
+            was, self.requested = self.requested, False
+            return was
+
+        def quit(self) -> None:
+            self.quits += 1
+
+        def set_title(self, title: str) -> None: ...
+
+    app = FakeApp()
+    pad = load("notepad").Notepad(app)
+    pad.buf.value = "draft"
+    run(ctx, pad.build, 2)
+    assert pad.pending is not None and app.quits == 0
+    pad.pending()
+    assert app.quits == 1
+
+
 def ide_project(root: Path) -> Path:
     (root / "pkg").mkdir()
     (root / "pkg" / "a.txt").write_text("alpha\n")
