@@ -20,6 +20,7 @@ def test_frames_paint_and_screenshot() -> None:
         assert app.backend() in ("cocoa", "win32", "x11", "sdl2", "glfw")
         n = 0
         for ui in app.frames():
+            ui.request_redraw()  # an idle window draws no third frame on X11
             with ui.column(pad=16):
                 ui.button("Hello")
                 ui.canvas(

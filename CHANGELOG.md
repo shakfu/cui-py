@@ -42,6 +42,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- macOS: closing an `App` with the pointer over its window, then opening another, could crash Python. AppKit sent the closed window's view a `mouseExited:`, and the view read the freed app. `cui-cocoa-close.patch` detaches the view when the window closes.
+- A shortcut whose modifier was released before the next frame was lost: Ctrl+C read as a plain C, in `cui.Pty` and in every CUI shortcut. CUI cleared the modifiers as soon as Ctrl went up. `cui-key-mods.patch` makes a key press or click keep its modifiers until its frame ends. `xdotool key ctrl+c` triggered it every time.
 - `examples/notepad.py` asks about unsaved text when the window is closed. It asked only for File > Quit.
 - Ctrl+I and Ctrl+M in a `cui.Pty` send Tab and Enter, unless the program enabled the Kitty keyboard protocol. ghostty's encoder sends `CSI 105;5u` and `CSI 109;5u`, which most programs do not know.
 - `docs/dev/coverage.md` reported every function as wrapped or excluded, but `cui_tree_sort` and `cui_log_appendv` were in neither. The generator dropped functions it could not declare and reported only the printf-style ones. `cui_log_appendv` is now excluded: it takes a `va_list`.

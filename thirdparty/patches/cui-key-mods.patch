@@ -1,0 +1,58 @@
+--- a/src/cui_core.c
++++ b/src/cui_core.c
+@@ -598,11 +598,19 @@ static void cui__flush_clicks(cui_ctx *ui) {
+     ui->pending_clicks.restarted = false;
+ }
+ 
++/* A press keeps the modifiers it came with for its whole frame. One that changes later in the
++ * frame counts from the next, or a quick Ctrl+C whose Ctrl is up by the frame reads as a C. */
++static void cui__hold_mods(cui_ctx *ui) {
++    if (!ui->mods_held) ui->mods_next = ui->mods;
++    ui->mods_held = true;
++}
++
+ void cui_input_mouse_button(cui_ctx *ui, cui_mouse_button b, bool down) {
+     if ((int)b < 0 || (int)b > 2) return;
+     const cui_input_event event = { .kind = CUI_INPUT_MOUSE_BUTTON, .button = b, .down = down };
+     if (cui__input_handled(ui, &event)) return;
+     cui__poke(ui);
++    cui__hold_mods(ui);
+     if (down && !ui->mdown[b]) {
+         ui->mpressed[b] = true;
+         if (b == CUI_MOUSE_LEFT) {
+@@ -726,6 +734,8 @@ void cui_input_key(cui_ctx *ui, cui_key key, bool down, int mods) {
+     int previous_mods = ui->mods;
+     cui__key_state(ui, &event);
+     if (!down && key != CUI_KEY_NONE) ui->mods = previous_mods;
++    if (key == CUI_KEY_NONE && ui->mods_held) { ui->mods = previous_mods; ui->mods_next = mods; }
++    if (down && key != CUI_KEY_NONE) { ui->mods_held = true; ui->mods_next = mods; }
+     cui__key_action(ui, &event);
+ }
+ 
+@@ -800,6 +810,7 @@ void cui_input_focus(cui_ctx *ui, bool focused) {
+         if (ui->mdown[CUI_MOUSE_LEFT]) { ui->release_x = ui->mx; ui->release_y = ui->my; }
+         for (int i = 0; i < 3; i++) { if (ui->mdown[i]) ui->mreleased[i] = true; ui->mdown[i] = false; }
+         ui->mods = 0;
++        ui->mods_held = false;
+     }
+     cui__poke(ui);
+ }
+@@ -1252,6 +1263,7 @@ void cui_end_frame(cui_ctx *ui) {
+     for (int i = 0; i < CUI_TOUCH_MAX; i++) { ui->tpressed[i] = false; ui->treleased[i] = false; }
+     ui->scroll_dx = ui->scroll_dy = 0;
+     memset(ui->kpressed, 0, sizeof ui->kpressed);
++    if (ui->mods_held) { ui->mods = ui->mods_next; ui->mods_held = false; }
+     ui->wanted_frame = cui_needs_redraw(ui);
+     ui->text_in_len = 0;
+     ui->text_in[0] = 0;
+--- a/src/cui_internal.h
++++ b/src/cui_internal.h
+@@ -654,6 +654,8 @@ struct cui_ctx {
+     bool kdown[CUI_KEY_COUNT];
+     uint8_t kpressed[CUI_KEY_COUNT];
+     int mods;
++    bool mods_held;                 /* a press this frame keeps `mods`; `mods_next` replaces it after the frame */
++    int mods_next;
+     char text_in[256]; int text_in_len;
+     bool window_focused;
+     bool input_this_frame;

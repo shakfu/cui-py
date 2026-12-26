@@ -654,6 +654,8 @@ struct cui_ctx {
     bool kdown[CUI_KEY_COUNT];
     uint8_t kpressed[CUI_KEY_COUNT];
     int mods;
+    bool mods_held;                 /* a press this frame keeps `mods`; `mods_next` replaces it after the frame */
+    int mods_next;
     char text_in[256]; int text_in_len;
     bool window_focused;
     bool input_this_frame;

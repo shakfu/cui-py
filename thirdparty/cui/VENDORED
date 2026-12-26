@@ -1,4 +1,6 @@
 CUI v1.6.0 (29d34e4), https://github.com/yappologistic/CUI
 Copied: include src third_party cmake CMakeLists.txt LICENSE THIRD_PARTY.md assets/fonts/LICENSE-*.txt
 Patched: ../patches/cui-state-reset.patch (cui_state resets an entry asked for at a new size).
-Reapply after updating: git apply --directory=thirdparty/cui thirdparty/patches/cui-state-reset.patch
+         ../patches/cui-key-mods.patch (a press keeps its modifiers for its frame).
+         ../patches/cui-cocoa-close.patch (a closed macOS window gets no more events).
+Reapply after updating: git apply --directory=thirdparty/cui thirdparty/patches/*.patch

@@ -149,6 +149,19 @@ TEST(ctrl_punctuation_encodes) {
     free(got);
 }
 
+TEST(ctrl_released_in_the_frame_of_the_key_encodes) {
+    rig r;
+    open_rig(&r, 1);
+    cui_input_key(r.ui, CUI_KEY_NONE, true, CUI_MOD_CTRL);
+    cui_input_key(r.ui, CUI_KEY_C, true, CUI_MOD_CTRL);
+    cui_input_key(r.ui, CUI_KEY_NONE, false, 0);
+    cui_input_key(r.ui, CUI_KEY_C, false, 0);
+    frame(&r);
+    char *got = close_rig(&r);
+    CHECK_CONTAINS(got, "GOT[03]");
+    free(got);
+}
+
 TEST(ctrl_i_and_m_are_tab_and_enter) {
     rig r;
     open_rig(&r, 2);

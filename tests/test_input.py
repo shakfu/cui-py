@@ -6,6 +6,8 @@ import pytest
 
 import cui
 
+from .conftest import run
+
 
 def key(k: int, down: bool = True) -> cui.InputEvent:
     return cui.InputEvent(cui.INPUT_KEY, key=k, down=down)
@@ -153,3 +155,51 @@ def test_focusable_canvas_is_a_tab_stop(ctx: cui.Context) -> None:
         build(ctx)
         cid = ctx.last_id()
     assert ctx.focused_id() == cid
+
+
+def test_modifier_released_in_the_frame_of_the_key(ctx: cui.Context) -> None:
+    seen: list[tuple[bool, bool, int]] = []
+
+    def build(ui: cui.Context) -> None:
+        plain = ui.shortcut(0, cui.KEY_C)
+        seen.append((ui.shortcut(cui.MOD_CTRL, cui.KEY_C), plain, ui.key_mods()))
+
+    run(ctx, build, 2)
+    seen.clear()
+    # a whole Ctrl+C between two frames, in the order X11 and macOS report it
+    ctx.input_key(cui.KEY_NONE, True, cui.MOD_CTRL)
+    ctx.input_key(cui.KEY_C, True, cui.MOD_CTRL)
+    ctx.input_key(cui.KEY_NONE, False, 0)
+    ctx.input_key(cui.KEY_C, False, 0)
+    run(ctx, build, 2)
+    assert seen == [(True, False, cui.MOD_CTRL), (False, False, 0)]
+
+    # C, then Ctrl, is not Ctrl+C
+    seen.clear()
+    ctx.input_key(cui.KEY_C, True, 0)
+    ctx.input_key(cui.KEY_NONE, True, cui.MOD_CTRL)
+    run(ctx, build, 2)
+    assert seen == [(False, True, 0), (False, False, cui.MOD_CTRL)]
+
+    # losing the window focus still clears them at once
+    ctx.input_key(cui.KEY_C, True, cui.MOD_CTRL)
+    ctx.input_focus(False)
+    assert ctx.key_mods() == 0
+    run(ctx, build, 2)
+    assert ctx.key_mods() == 0
+
+
+def test_modifier_released_in_the_frame_of_the_click(ctx: cui.Context) -> None:
+    seen: list[tuple[bool, int]] = []
+
+    def build(ui: cui.Context) -> None:
+        seen.append((ui.mouse_clicked(cui.MOUSE_LEFT), ui.key_mods()))
+
+    run(ctx, build, 2)
+    seen.clear()
+    ctx.input_key(cui.KEY_NONE, True, cui.MOD_CTRL)
+    ctx.input_mouse_button(cui.MOUSE_LEFT, True)
+    ctx.input_mouse_button(cui.MOUSE_LEFT, False)
+    ctx.input_key(cui.KEY_NONE, False, 0)
+    run(ctx, build, 2)
+    assert seen == [(True, cui.MOD_CTRL), (False, 0)]

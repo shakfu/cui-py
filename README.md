@@ -168,7 +168,7 @@ Misuse that would be undefined behaviour in C raises an exception:
 
 Strings, arrays and `Ref`s passed to CUI stay alive until the frame is painted.
 
-The vendored CUI carries one patch, for state shared by two component types with one id. A narrower case remains; see [docs/dev/known-issues.md](docs/dev/known-issues.md).
+The vendored CUI carries three patches: for state shared by two component types with one id, for a modifier released in the same frame as its key, and for a crash after a macOS window closes. A narrower case of the first two remains; see [docs/dev/known-issues.md](docs/dev/known-issues.md).
 
 ## Coverage
 

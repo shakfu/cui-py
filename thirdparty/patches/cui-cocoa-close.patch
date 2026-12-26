@@ -1,0 +1,13 @@
+--- a/src/platform/cui_app_cocoa.m
++++ b/src/platform/cui_app_cocoa.m
+@@ -465,6 +465,10 @@
+     if (p.gl) { [NSOpenGLContext clearCurrentContext]; p.gl = nil; }
+     p.window.delegate = nil;
+     if (NSApp.delegate == p) NSApp.delegate = nil;
++    /* AppKit can still send the view a mouseExited: for the closed window, after `app` is freed */
++    p.window.contentView = nil;
++    if (p.view.tracking) [p.view removeTrackingArea:p.view.tracking];
++    p.view.tracking = nil;
+     [p.window close];
+     p.window = nil;
+     p.view = nil;
