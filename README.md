@@ -135,7 +135,9 @@ with cui.Pty(["python3", "-q"]) as p:
 ```
 
 - The view reads the child's output each frame. A Pty no view shows stalls a child that writes a lot.
+
 - `p.write()` sends input, and `p.screen()` reads the screen as text.
+
 - A Pty works only on the thread that made it.
 
 `examples/term.py` is a terminal window. `examples/ide.py` puts one in a panel beside a file tree and editors.

@@ -1,24 +1,36 @@
 # Draft: upstream issue for yappologistic/CUI
 
-Not filed. Attach `docs/dev/issues/cui-state-reset.patch`. It applies to 1.6.0, and cui-py carries the same patch as `thirdparty/patches/cui-state-reset.patch`.
+Not filed. Sections follow CUI's bug report form. Attach `docs/dev/issues/cui-state-reset.patch`; it applies to 1.6.0 and to master (604c93f). cui-py carries the same patch as `thirdparty/patches/cui-state-reset.patch`.
 
 ---
 
 **Title:** `cui_state` hands one component's state to another type that reuses the id
 
-**Version:** 1.6.0 (29d34e4), 1.5.0 (f9597a3) and 1.4.0 (5a9c12b). macOS arm64, Apple clang.
+**Who wrote this report:** AI agent, in Claude Code. Claude Opus 5.5 (claude-opus-5-5) found the bug, wrote the patch and the first draft. Claude Opus 5.6 (claude-opus-5-6) reran the checks on master and wrote this version.
 
-`cui_state(ui, id, size)` returns the existing entry for `id` and grows it to `size`. It never checks that the caller is the same kind of component. If a second component type uses the same id, it reads the first one's bytes as its own struct, pointers included. In the repro, `cui__ne_dtor` frees bytes that `menu_bar` left where `cui__ne_state.set[]` keeps its arrays.
+**Human review before posting:** Yes.
 
-`docs/architecture.md` calls duplicate ids a caller bug. Here the result is memory corruption rather than a visual glitch, and the trigger is easy to hit:
+## Summary
 
-- ids come from labels, so two components with the same label collide;
+`cui_state(ui, id, size)` returns the existing entry for `id` and grows it to `size`. It does not check that the caller is the same kind of component. A second type that uses the same id reads the first one's bytes as its own struct, pointers included, and memory is corrupted.
 
-- the entry lives about 300 frames, so the two calls need not be in one frame;
+## Environment
 
-- reusing a label after switching views is enough.
+- OS: macOS 26.7.4, arm64
 
-## Reproduction
+- Compiler: Apple clang version 21.0.0 (clang-2100.5.3.3)
+
+- CUI commit: 604c93f (master), Debug build
+
+- Window backend: none, built with `-DCUI_WITH_APP=OFF`
+
+- Renderer: software
+
+- Display scale: not applicable
+
+## Steps to reproduce
+
+The program draws a menu bar with the id `x` for two frames, then a node editor with the same id.
 
 ```c
 /* Build CUI with -DCUI_WITH_APP=OFF -DCMAKE_C_FLAGS=-fsanitize=address, then:
@@ -47,62 +59,101 @@ int main(void) {
 }
 ```
 
-On master (094e16c):
+## Expected result
+
+Exit status 0. The node editor starts from zeroed state.
+
+## Actual result
+
+The process aborts with exit status 134, with and without AddressSanitizer. `cui__ne_dtor` frees bytes that the menu bar wrote.
+
+## Evidence
+
+On master (604c93f), with AddressSanitizer:
 
 ```text
-ERROR: AddressSanitizer: SEGV on unknown address 0xfffffffefffffff1
-    #2 cui__default_free cui_core.c:12
-    #3 cui__free cui_core.c:24
-    #4 cui__ne_dtor cui_nodes.c:381
-    #5 cui_destroy cui_core.c:271
-    #6 main repro.c:21
+==69928==ERROR: AddressSanitizer: SEGV on unknown address 0xfffffffefffffff1 (pc 0x000101412588 bp 0x00016f4258a0 sp 0x00016f425860 T0)
+==69928==The signal is caused by a READ memory access.
+    #0 0x000101412588 in __asan::Allocator::Deallocate(void*, unsigned long, unsigned long, __sanitizer::BufferedStackTrace*, __asan::AllocType)+0x78 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x2588)
+    #1 0x0001014513c8 in free+0xdc (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x413c8)
+    #2 0x0001009dbbc8 in cui__default_free cui_core.c:12
+    #3 0x0001009d9060 in cui__free cui_core.c:24
+    #4 0x000100b3b38c in cui__ne_dtor cui_nodes.c:391
+    #5 0x0001009dbf5c in cui_destroy cui_core.c:272
+    #6 0x0001009d8bf4 in main repro.c:21
+    #7 0x000183fa94e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+[...]
+SUMMARY: AddressSanitizer: SEGV cui_core.c:12 in cui__default_free
 ```
 
-Without ASan, the process aborts (SIGABRT, exit 134).
+The reverse order, node editor first and menu bar second, fails in the same destructor:
 
-The reverse order is also unsafe. `menu_bar` then writes its 200 bytes over the node editor's 368-byte state, and the editor's destructor frees what it wrote.
+```text
+==70375==ERROR: AddressSanitizer: SEGV on unknown address 0xfffffffefffffff1 (pc 0x000103a76588 bp 0x00016cfb18e0 sp 0x00016cfb18a0 T0)
+==70375==The signal is caused by a READ memory access.
+    #0 0x000103a76588 in __asan::Allocator::Deallocate(void*, unsigned long, unsigned long, __sanitizer::BufferedStackTrace*, __asan::AllocType)+0x78 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x2588)
+    #1 0x000103ab53c8 in free+0xdc (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x413c8)
+    #2 0x000102e4fbc8 in cui__default_free cui_core.c:12
+    #3 0x000102e4d060 in cui__free cui_core.c:24
+    #4 0x000102faf38c in cui__ne_dtor cui_nodes.c:391
+    #5 0x000102e4ff5c in cui_destroy cui_core.c:272
+    #6 0x000102e4cbf4 in main rev.c:21
+    #7 0x000183fa94e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+[...]
+```
 
-The state store fix from #64 (1ed923d, clearing a new slot before the rehash) covers growth and lookup, not this.
+With the attached patch on master, both programs exit with status 0 under AddressSanitizer. `cui_tests`, also under AddressSanitizer:
 
-## Proposed fix
+```text
+7932 checks, 0 failed
+```
+
+## Did you reproduce this yourself?
+
+Yes, every time I tried.
+
+## Analysis
+
+**Verified:** `cui_state` (`cui_core.c:403`) only compares `e->size < size`. It keeps the old bytes and the old destructor.
+
+`docs/architecture.md` calls two things with one id a caller bug. Here that bug corrupts memory, and it is easy to trigger:
+
+- Ids come from labels, so two components with the same label collide.
+
+- An entry with data lives for 300 unused frames (`cui_core.c:444`), so the two calls need not be in one frame.
+
+- Reusing a label after switching views is enough.
+
+### Proposed fix
 
 Treat a request at a different size as a new owner. Free the old data with its destructor and start from zeroed memory:
 
 ```c
-void *cui_state(cui_ctx *ui, cui_id id, size_t size) {
-    cui_state_entry *e = cui__state_entry(ui, id);
-    if (e->data && e->size != size) cui__state_drop_data(ui, e);  /* dtor, free, clear dtor */
-    ...
+if (e->data && e->size != size) cui__state_drop_data(ui, e);  /* dtor, free, clear dtor */
 ```
 
-`cui__state_drop_data` also replaces the free sequence in `cui__state_gc`.
+The JSON viewer varies its sizes on purpose, for its fold bitmap and for the selected path and value. **Verified:** the size check alone fails 6 of 7932 checks in `cui_tests` (`test_main.c:3649` to `3660`). The patch adds an internal `cui__state_buf` with the old grow-and-keep behavior and uses it at those 4 call sites in `cui_code.c`.
 
-### Variable-size callers
+**Inferred**, by searching `src/` on master: every other `cui_state` call asks for a fixed size per id.
 
-Since 2698f97 (JSON viewer `max_nodes`), the JSON viewer keeps buffers whose size varies on purpose:
+### Limits of the patch
 
-- `cui__json_folds` grows a bitmap with the node count and keeps its bits;
+- It changes public behavior. A user component that varies its size now loses its state on each change. The patch documents this in `cui.h`.
 
-- `cui__json_keep` writes the selected path and value at `strlen + 1`, and `cui_json_view_selected_path` / `_value` read them back at size 1.
+- Size stands in for type. Two types with states of the same size still collide. A type tag argument would fix that, but changes the API.
 
-The size check alone breaks these: 6 of 7481 checks in `cui_tests` fail (`test_main.c:3243`-`3254`, the selected path and value read back empty). The attached patch adds an internal `cui__state_buf` with the old grow-and-keep behavior and uses it at those 4 call sites. It also adds one sentence to the `cui_state` comment in `cui.h`: ask for one size per id.
+- Two types that alternate on one id within a frame reset each other every frame.
 
-With the patch on master, `cui_tests` passes (7481 checks, 0 failed), also under ASan, and the repro exits cleanly.
+- **Inferred:** a component that holds its state pointer while a child of another type uses the same id would hold freed memory. Scopes push an id, so a child's id should differ. I found no such case.
 
-### Assumption: one size per id
+An alternative is an assertion on a size mismatch in debug builds. It reports the caller's bug, but release builds stay unsafe.
 
-Apart from the 4 JSON sites, every `cui_state` call in `src/` on master passes a constant `sizeof`, directly or through `cui__state_lazy`. On 1.5.0, logging size mismatches over the cui-py test suite found none apart from the repro's own case; that suite calls each generated wrapper at least once.
+## What you did not check
 
-A user component that asks for varying sizes would now lose its state on each change. The header has not promised that bytes survive a size change, but this is a behavior change for public API.
+- Linux and Windows. The code is not platform specific, so I expect the same result there.
 
-Known limits:
+- Component pairs other than menu bar and node editor.
 
-- Size is a proxy for type. Two types whose states have the same size still collide. A type tag argument would close that gap, at the cost of an API change.
+- Whether any application depends on `cui_state` keeping bytes across a size change.
 
-- Two types alternating on one id within one frame now reset each other every frame. They lose state but no longer corrupt memory.
-
-- A component that keeps a pointer to its state across a child scope would see it freed if a child of another type resolves to the same id. I found no such case. This rests on inference: scopes push an id, so a child's id differs.
-
-- An entry created by `cui__state_buf` and then requested through `cui_state` at another size is reset, which is the intent; the reverse keeps the bytes. The 4 buffer ids are XORed with constants, so a collision needs a component whose id matches one by chance.
-
-A cheaper alternative is a debug-build assertion on a size mismatch. It reports the caller bug but leaves release builds unsafe.
+- The patch adds no test to `cui_tests`. The program above can become one.

@@ -11,17 +11,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `examples/mindmap.py`: notes on a `ui.board`, joined by lines with editable labels.
+
 - `examples/dupes.py`: finds duplicate files. A worker thread calls `App.wake()`, and the table folds with `table_group_row`.
 
 - `cui.tree_sort(nodes, root, cmp)` sorts every sibling list of a tree by `cmp(a, b)` over node indices, for `tree_table` users who sort each level themselves. It returns `(root, nodes)`, as `tree_move` does.
 
 - Bindings for what CUI 1.6 adds:
   - `ui.board`, `board_item`, `board_link` and `board_menu`: boxes on a canvas that pans and zooms, joined by lines. An editable line label is a `TextBuffer`, passed as `label_edit`.
+
   - `ui.title_bar`, `table_group_row`, `table_reveal_row`, `click_on_press_scope`, `focus_id`, `font_add_system_fallback`, `json_view_selected_path` / `_value` and `command_palette_query`.
+
   - `ctx.image_load_memory(data)`: `image_load` for a PNG or JPEG file already in memory.
+
   - `App.wake()`, the one `App` method another thread may call. It ends the wait in `frame()`, so a worker's result is drawn without polling.
+
   - `App.intercept_close()` and `close_requested()`, to ask before the window closes.
+
   - `App.set_live_frame(fn)`, which draws each size while the user drags the window's edge. `App.run` sets it for its own function, as `cui_app_run` does.
+
   - `App.fullscreen()`, `set_backdrop()`, `set_custom_title_bar()` and `set_sw_threads()`, and the `App` arguments `fullscreen`, `backdrop`, `backdrop_opacity` and `custom_title_bar`. Backdrops and custom title bars work on Windows only.
 
 - `cui.Pty` sends Ctrl with `[ ] ; ' \` and the backquote, which CUI 1.6 gave key codes. Ctrl+[ is Escape, unless the program enabled the Kitty keyboard protocol. ghostty's encoder sends `CSI 91;5u` for it, which a shell's vi mode does not know.
@@ -32,21 +39,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - CUI 1.6.0 ([release notes](https://github.com/yappologistic/CUI/releases/tag/v1.6.0)). Changes an app may notice:
   - The wheel scrolls the rows of a flame graph, trace view or timeline editor that do not all fit, where it zoomed. Ctrl/Cmd and the wheel zooms.
+
   - `App.window_state()` can return `WINDOW_FULLSCREEN`.
+
   - Text events of an input hook no longer carry ASCII control characters; the key events do.
+
 - `cui-state-reset.patch` keeps the state entries whose size varies on purpose. CUI 1.6 stores the JSON viewer's folds and selection in such entries, and the 1.5.0 patch, which still applies cleanly, would have cleared them.
 
 - `make release` also updates `cui.__version__` and `uv.lock`, and stops on a dirty tree, an existing tag or a version `CHANGELOG.md` has no section for. It used to change only `pyproject.toml` and commit whatever was staged.
+
 - `tools/gen_bindings.py` stops when a declared function is in no table, in two, or a table names an undeclared function. Functions taking a callback parameter are now declared in `_cui.pxd`.
+
 - `Context.voice_orb` is marked `@deprecated` in `_core.pyi`, so type checkers flag its calls. CUI deprecates it in a comment on `cui_voice_orb_opts`; the generator now reads such notes from a function's options struct too.
 
 ### Fixed
 
 - macOS: closing an `App` with the pointer over its window, then opening another, could crash Python. AppKit sent the closed window's view a `mouseExited:`, and the view read the freed app. `cui-cocoa-close.patch` detaches the view when the window closes.
+
 - A shortcut whose modifier was released before the next frame was lost: Ctrl+C read as a plain C, in `cui.Pty` and in every CUI shortcut. CUI cleared the modifiers as soon as Ctrl went up. `cui-key-mods.patch` makes a key press or click keep its modifiers until its frame ends. `xdotool key ctrl+c` triggered it every time.
+
 - `examples/notepad.py` asks about unsaved text when the window is closed. It asked only for File > Quit.
+
 - Ctrl+I and Ctrl+M in a `cui.Pty` send Tab and Enter, unless the program enabled the Kitty keyboard protocol. ghostty's encoder sends `CSI 105;5u` and `CSI 109;5u`, which most programs do not know.
+
 - `docs/dev/coverage.md` reported every function as wrapped or excluded, but `cui_tree_sort` and `cui_log_appendv` were in neither. The generator dropped functions it could not declare and reported only the printf-style ones. `cui_log_appendv` is now excluded: it takes a `va_list`.
+
 - `App.close()` or `App.frame()` called from a paint callback or input hook raises `RuntimeError`. `close()` freed the window while `cui_app_frame` was still using it.
 
 ## [0.3.0]
@@ -66,17 +83,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - The terminal code behind `cui.Pty` is part of cui-py, in `csrc/term/`, and no longer a copy of the cui-repl project. Its C tests moved to `tests/c/` (`make test-c`, needs Zig 0.17) and its manual compatibility script to `tools/compat.sh`, which now opens `examples/term.py`. Wheels no longer ship `licenses/cui-repl.txt`; cui-py's license covers the code. `docs/dev/terminal.md` has the design notes and cui-repl's history.
+
 - Children of a `cui.Pty` see `TERM_PROGRAM=cui-py`, was `cui-repl`.
+
 - `make test-c` runs in CI on Linux and macOS.
+
 - The release workflow, now named `Build`, builds and checks the wheels and sdist but no longer publishes them. Upload the `all-dist` artifact to PyPI or TestPyPI by hand.
 
 ### Fixed
 
 - A `CUI_PY_PTY` build of a tagged commit aborted in libghostty-vt's `zig build`. Given no version, ghostty reads `git tag --points-at HEAD`; from under `build/` that finds cui-py's tag, such as `0.2.0`, and panics because it is not `vX.Y.Z`. The build now passes `-Dversion-string=1.0.0`.
+
 - Pushing a release tag did not start the release workflow: it matched `v*`, but cui-py's tags are bare (`0.2.0`). The workflow and `make release` now use bare tags, matching the existing ones.
+
 - `Context.month_calendar` with `month=None` raised `ValueError: day 0 must be in range`. CUI fills in only the year and month of a missing month, leaving day 0, which `datetime.date` rejects. A date with day 0 now reads as the 1st; `None` would have dropped the month, and passed back it would reset the calendar to today.
+
 - `cui.voice_resample` wrote `columns` floats into a single stack `float`. The generator took `float *out` for one inout value, because `columns` is not a name it recognizes as a count. `out` is now a sequence whose length sets `columns`, and the call returns `(written, levels)`: `voice_resample(levels, [0.0] * 40)`. The `columns` argument is gone.
+
 - `examples/ide.py` on Linux: after File > Open, Ctrl+R, Ctrl+S and the other shortcuts reached the shell. The terminal takes focus when first shown and kept it, and on Linux a focused terminal takes Ctrl keys. A newly opened editor now takes focus. The first 0.3.0 Linux wheel build failed on this test.
+
 - A `Context` freed by the cycle collector raised `TypeError` inside its dealloc, reported as an ignored exception. The collector set its attributes to `None` before the dealloc ended the frame through them. They are now exempt from that clearing (`cython.no_gc_clear`).
 
 ## [0.2.0]

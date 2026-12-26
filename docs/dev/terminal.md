@@ -1,6 +1,6 @@
 # Terminal
 
-`cui.Pty` and `ui.pty` are built on the C code in `csrc/term/`. It was the separate cui-repl project (https://github.com/shakfu/cui-repl) up to commit `c345608`, and is now part of cui-py.
+`cui.Pty` and `ui.pty` are built on the C code in `csrc/term/`. It was the separate cui-repl project (<https://github.com/shakfu/cui-repl>) up to commit `c345608`, and is now part of cui-py.
 
 ## Layout
 
@@ -34,19 +34,29 @@
 ## Design notes
 
 - **`cuix.c` reads CUI's private struct.** `cui.h` has no API for a custom widget to read typed text, set keyboard focus, keep Tab from moving focus, or take the wheel. `cuix.c` calls CUI's public API for focus queries, the cursor and the clipboard, and reads the rest from the private `cui_internal.h`. A CUI upgrade that renames those fields breaks the build in that file only. Patching CUI upstream is the alternative; these accessors define what such a patch needs.
+
 - **A thread waits for the pty; the UI thread reads it.** The watch thread calls `cui_app_wake` when the child writes or exits, once per frame, so an idle terminal draws no frames. Idle cost measured on an M-series Mac: 0.1% of one core, against 2.0% with a 10 Hz poll. It does not read, because libghostty's terminal is not thread-safe and a thread that kept reading would no longer stall a child whose Pty has no view.
+
 - **The watch thread checks for exit every 0.1 s.** A background job can hold the pty open after the shell exits, so the pty alone does not show the exit.
+
 - **A Pty without a window polls.** A bare `Context` has no event loop to wake, so the view asks for frames on a timer: in 1/60 s after recent input or output, else in 0.1 s. So does a view whose child has exited or closed the pty: a closed pty is always ready, so the thread could not wait on it.
+
 - **A frame reads for up to 8 ms.** Once output flows, it keeps reading, since the macOS pty buffer holds about 1 KB: `seq 1 500000` (3.4 MB) shows in 0.9 s, against 66 s with one drain per frame.
+
 - **Box drawing is procedural.** At a 1.35x line height, a font's `│` leaves a gap between rows. U+2500-257F (light, heavy, double, rounded) and U+2580-259F (blocks, shades, quadrants) are drawn as rectangles snapped to whole pixels. Diagonals U+2571-2573 come from the font.
+
 - **Fonts.** Geist Mono, built into CUI, has no box drawing or CJK. The first faces found among Menlo, Apple Symbols and Arial Unicode (macOS), or DejaVu Sans Mono and Noto Sans CJK (Linux), become fallbacks. CUI allows 4.
+
 - **Pointer shapes.** CUI has 7 pointers and OSC 22 names 34 shapes. Shapes without a CUI equivalent show the arrow.
+
 - **`TERM=xterm-256color`**, not `xterm-ghostty`: the ghostty terminfo entry is often not installed.
 
 ## Not done
 
 - Bold and italic faces. Bold is overstruck; italic draws upright.
+
 - Keys CUI has no code for: Insert and the keypad. The keypad types as text.
+
 - IME composition, OSC 52 clipboard, hyperlinks, images, a visual bell.
 
 ## History
