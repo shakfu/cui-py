@@ -2014,21 +2014,30 @@ class VirtualListScope:
 class _GenContext:
     def accordion(self, title: str, open: bool) -> AccordionScope:
         """Accordion / disclosure. Content animates its height."""
-    def board(self, id: str, view: NodeView | Collection[Any], *, width: SizeLike | None = None, height: SizeLike | None = None, min_zoom: float | None = None, max_zoom: float | None = None, snap: float | None = None, no_grid: bool | None = None, minimap: bool | None = None, drag_selects: bool | None = None, read_only: bool | None = None, no_connect: bool | None = None) -> BoardScope: ...
-    def board_item(self, item_id: int, rect: RectLike, *, fill: ColorLike | None = None, tone: int | None = None, border: ColorLike | None = None, border_width: float | None = None, radius: float | None = None, pad: float | None = None, min_width: float | None = None, min_height: float | None = None, fixed_size: bool | None = None, locked: bool | None = None) -> BoardItemScope: ...
+    def board(self, id: str, view: NodeView | Collection[Any], *, width: SizeLike | None = None, height: SizeLike | None = None, min_zoom: float | None = None, max_zoom: float | None = None, snap: float | None = None, no_grid: bool | None = None, minimap: bool | None = None, drag_selects: bool | None = None, read_only: bool | None = None, no_connect: bool | None = None) -> BoardScope:
+        """A canvas of items the user moves and connects."""
+    def board_item(self, item_id: int, rect: RectLike, *, fill: ColorLike | None = None, tone: int | None = None, border: ColorLike | None = None, border_width: float | None = None, radius: float | None = None, pad: float | None = None, min_width: float | None = None, min_height: float | None = None, fixed_size: bool | None = None, locked: bool | None = None) -> BoardItemScope:
+        """An item at *rect in canvas points, moved and resized in place. A width of 0 is 160; a height of 0 follows the content. Returns true when the item is in view: build its content then and call cui_board_item_end (the macro does both); otherwise it is only drawn as a box in the minimap and its lines still meet it."""
     def board_menu(self, id: str) -> BoardMenuScope:
         """The context menu of board `id` (after cui_board_end): true while it is open, with what it is for in *target; fill it with cui_menu_item and friends, then call cui_board_menu_end. A board whose caller builds no menu opens none."""
-    def box(self, *, id: str | None = None, dir: int | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, min_height: float | None = None, max_height: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, pad_top: float | None = None, pad_right: float | None = None, pad_bottom: float | None = None, pad_left: float | None = None, gap: float | None = None, columns: int | None = None, min_column_width: float | None = None, wrap: bool | None = None, align: int | None = None, justify: int | None = None, bg: ColorLike | None = None, border_color: ColorLike | None = None, border: float | None = None, radius: float | None = None, radius_tl: float | None = None, radius_tr: float | None = None, radius_br: float | None = None, radius_bl: float | None = None, elevation: int | None = None, scroll_x: bool | None = None, scroll_y: bool | None = None, clip: bool | None = None, opacity: float | None = None, direction: int | None = None) -> BoxScope: ...
+    def box(self, *, id: str | None = None, dir: int | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, min_height: float | None = None, max_height: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, pad_top: float | None = None, pad_right: float | None = None, pad_bottom: float | None = None, pad_left: float | None = None, gap: float | None = None, columns: int | None = None, min_column_width: float | None = None, wrap: bool | None = None, align: int | None = None, justify: int | None = None, bg: ColorLike | None = None, border_color: ColorLike | None = None, border: float | None = None, radius: float | None = None, radius_tl: float | None = None, radius_tr: float | None = None, radius_br: float | None = None, radius_bl: float | None = None, elevation: int | None = None, scroll_x: bool | None = None, scroll_y: bool | None = None, clip: bool | None = None, opacity: float | None = None, direction: int | None = None) -> BoxScope:
+        """A container. `dir` sets how it places its children: `COLUMN`, `ROW`, `STACK` or `GRID`."""
     def button_group(self) -> ButtonGroupScope:
         """Connected buttons. Put buttons between begin and end."""
-    def card(self, *, id: str | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, gap: float | None = None, dir: int | None = None, align: int | None = None, wrap: bool | None = None, hoverable: bool | None = None, muted: bool | None = None, selected: bool | None = None) -> CardScope: ...
-    def card_stack(self, id: str, count: int, *, width: SizeLike | None = None, height: float | None = None, visible: int | None = None) -> CardStackScope: ...
-    def card_stack_item(self, depth: int) -> CardStackItemScope: ...
-    def carousel(self, id: str, count: int, index: int, *, height: float | None = None, auto_advance: float | None = None, gap: float | None = None, no_arrows: bool | None = None, no_dots: bool | None = None, loop: bool | None = None) -> CarouselScope: ...
-    def carousel_slide(self) -> CarouselSlideScope: ...
+    def card(self, *, id: str | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, gap: float | None = None, dir: int | None = None, align: int | None = None, wrap: bool | None = None, hoverable: bool | None = None, muted: bool | None = None, selected: bool | None = None) -> CardScope:
+        """returns true when clicked (hoverable)"""
+    def card_stack(self, id: str, count: int, *, width: SizeLike | None = None, height: float | None = None, visible: int | None = None) -> CardStackScope:
+        """Card stack: a deck where the top card can be flicked away left or right. Build `count` cards; card 0 is the top. end returns -1 or 1 on the frame the top card leaves (to the left or right), else 0."""
+    def card_stack_item(self, depth: int) -> CardStackItemScope:
+        """One card of a `card_stack`; `depth` 0 is the top."""
+    def carousel(self, id: str, count: int, index: int, *, height: float | None = None, auto_advance: float | None = None, gap: float | None = None, no_arrows: bool | None = None, no_dots: bool | None = None, loop: bool | None = None) -> CarouselScope:
+        """Slides the user swipes, drags, scrolls or pages with the arrows and dots. Build every slide in it with `carousel_slide`."""
+    def carousel_slide(self) -> CarouselSlideScope:
+        """One slide of a `carousel`."""
     def click_on_press_scope(self, enabled: bool) -> ClickOnPressScopeScope:
         """Override click-on-press for the following widgets until the matching cui_pop_click_on_press (or use cui_click_on_press_scope). Overrides work in both directions (true inside false, or false inside true). Up to 32 overrides fit; further pushes keep the current mode and still require matching pops."""
-    def column(self, *, id: str | None = None, dir: int | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, min_height: float | None = None, max_height: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, pad_top: float | None = None, pad_right: float | None = None, pad_bottom: float | None = None, pad_left: float | None = None, gap: float | None = None, columns: int | None = None, min_column_width: float | None = None, wrap: bool | None = None, align: int | None = None, justify: int | None = None, bg: ColorLike | None = None, border_color: ColorLike | None = None, border: float | None = None, radius: float | None = None, radius_tl: float | None = None, radius_tr: float | None = None, radius_br: float | None = None, radius_bl: float | None = None, elevation: int | None = None, scroll_x: bool | None = None, scroll_y: bool | None = None, clip: bool | None = None, opacity: float | None = None, direction: int | None = None) -> ColumnScope: ...
+    def column(self, *, id: str | None = None, dir: int | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, min_height: float | None = None, max_height: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, pad_top: float | None = None, pad_right: float | None = None, pad_bottom: float | None = None, pad_left: float | None = None, gap: float | None = None, columns: int | None = None, min_column_width: float | None = None, wrap: bool | None = None, align: int | None = None, justify: int | None = None, bg: ColorLike | None = None, border_color: ColorLike | None = None, border: float | None = None, radius: float | None = None, radius_tl: float | None = None, radius_tr: float | None = None, radius_br: float | None = None, radius_bl: float | None = None, elevation: int | None = None, scroll_x: bool | None = None, scroll_y: bool | None = None, clip: bool | None = None, opacity: float | None = None, direction: int | None = None) -> ColumnScope:
+        """A container that places its children from top to bottom."""
     def context_menu(self, id: str) -> ContextMenuScope:
         """Context menu: opens on right click over the previous component."""
     def data_grid(self, id: str, columns: Sequence[GridColumn | Collection[Any]], row_count: int, *, width: SizeLike | None = None, height: SizeLike | None = None, row_height: float | None = None, selected: Ref[list[bool]] | None = None, sort: Ref[TableSort] | None = None, striped: bool | None = None, cursor: Ref[int] | None = None, hide_checkboxes: bool | None = None, anchor: Ref[int] | None = None) -> DataGridScope:
@@ -2039,120 +2048,192 @@ class _GenContext:
         """A right-aligned row for dialog actions."""
     def disabled_scope(self, disabled: bool) -> DisabledScopeScope:
         """Disable the following widgets until the matching cui_pop_disabled (or use cui_disabled_scope); inside a disabled scope everything is disabled. Up to 32 scopes nest; a push past that keeps the state around it and still needs its pop."""
-    def dock(self, id: str, *, size: float | None = None, magnify: float | None = None) -> DockScope: ...
-    def dock_panel(self, title: str, open: bool, *, icon: str | None = None, dirty: bool | None = None) -> DockPanelScope: ...
-    def dockspace(self, id: str, *, layout: str | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_panel_width: float | None = None, min_panel_height: float | None = None, shortcuts: bool | None = None) -> DockspaceScope: ...
-    def expandable_card(self, title: str, open: bool, *, description: str | None = None, icon: str | None = None, badge: str | None = None, badge_tone: int | None = None) -> ExpandableCardScope: ...
+    def dock(self, id: str, *, size: float | None = None, magnify: float | None = None) -> DockScope:
+        """Dock: a row of icons that grow as the pointer passes, with labels and a dot under the running ones. Each item returns true when clicked."""
+    def dock_panel(self, title: str, open: bool, *, icon: str | None = None, dirty: bool | None = None) -> DockPanelScope:
+        """Returns true while the panel's content should be built; then call cui_dock_panel_end."""
+    def dockspace(self, id: str, *, layout: str | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_panel_width: float | None = None, min_panel_height: float | None = None, shortcuts: bool | None = None) -> DockspaceScope:
+        """Dockspace: an IDE style workspace that lays out your panels in a tree of resizable splits whose leaves hold one or more panels as document tabs. Submit every panel each frame between cui_dockspace_begin and cui_dockspace_end; the dockspace decides where it goes, and a panel's content is built only while its tab is the one showing:"""
+    def expandable_card(self, title: str, open: bool, *, description: str | None = None, icon: str | None = None, badge: str | None = None, badge_tone: int | None = None) -> ExpandableCardScope:
+        """Expandable card: a card whose header opens a body with a height spring."""
     def focus_scope(self, id: int, active: bool) -> FocusScopeScope:
         """Restrict Tab / Shift+Tab navigation to widgets built inside the active scope (for example, the focused pane in a multi-pane workspace). An inactive scope and its descendants remain clickable but outside the Tab order. With no active scope, Tab visits unscoped controls. An open modal takes precedence."""
-    def hover_card(self, id: str, *, placement: int | None = None, width: float | None = None, delay: float | None = None) -> HoverCardScope: ...
+    def hover_card(self, id: str, *, placement: int | None = None, width: float | None = None, delay: float | None = None) -> HoverCardScope:
+        """Hover card: rich content that appears when the pointer rests on the previous component, and stays while the pointer is over either. Holding the left mouse button defers opening until release."""
     def id_scope(self, str: str) -> IdScopeScope:
         """Make the ids that follow, until the matching cui_pop_id, from this scope (or use cui_id_scope). Up to 64 scopes nest; ids under a push past that are made as in the 64th, and its pop still matches it."""
-    def inspector(self, id: str, *, width: SizeLike | None = None, label_width: float | None = None) -> InspectorScope: ...
-    def kanban(self, id: str) -> KanbanScope: ...
-    def kanban_card(self, card_id: int) -> KanbanCardScope: ...
-    def kanban_column(self, title: str, card_count: int, *, dot: ColorLike | None = None, limit: int | None = None, width: float | None = None) -> KanbanColumnScope: ...
-    def menu(self, label: str, *, icon: str | None = None, variant: int | None = None, placement: int | None = None, width: float | None = None, icon_only: bool | None = None) -> MenuScope: ...
-    def menu_bar(self, id: str, *, no_border: bool | None = None) -> MenuBarScope: ...
-    def menu_bar_menu(self, label: str, *, mnemonic: str | None = None, width: float | None = None, disabled: bool | None = None) -> MenuBarMenuScope: ...
-    def node(self, node_id: int, x: float, y: float, title: str, *, width: float | None = None, icon: str | None = None) -> NodeScope: ...
+    def inspector(self, id: str, *, width: SizeLike | None = None, label_width: float | None = None) -> InspectorScope:
+        """Property inspector: labelled rows in folding groups, a label column on the left (drag the line between the columns to resize it) and an editor on the right. Every row returns true when its value changed. Groups end at the next group or at cui_inspector_end."""
+    def kanban(self, id: str) -> KanbanScope:
+        """Columns of cards the user drags between stages."""
+    def kanban_card(self, card_id: int) -> KanbanCardScope:
+        """One card of a `kanban_column`; build its content inside."""
+    def kanban_column(self, title: str, card_count: int, *, dot: ColorLike | None = None, limit: int | None = None, width: float | None = None) -> KanbanColumnScope:
+        """One stage of a `kanban` board, with its title and number of cards."""
+    def menu(self, label: str, *, icon: str | None = None, variant: int | None = None, placement: int | None = None, width: float | None = None, icon_only: bool | None = None) -> MenuScope:
+        """Dropdown menu: a button that opens a menu. Items return true when chosen."""
+    def menu_bar(self, id: str, *, no_border: bool | None = None) -> MenuBarScope:
+        """Menu bar: File / Edit / View along the top of a window. Each menu holds the usual menu items (cui_menu_item, cui_menu_separator, cui_menu_label). Once a menu is open, hovering another one switches to it. Alt (on its own) or F10 focuses the bar; arrows move between menus and items, Enter chooses, Esc steps back. Alt + a menu's mnemonic letter opens it (the first letter of its label unless `mnemonic` says otherwise)."""
+    def menu_bar_menu(self, label: str, *, mnemonic: str | None = None, width: float | None = None, disabled: bool | None = None) -> MenuBarMenuScope:
+        """One menu of the bar. Returns true while its items should be built; call cui_menu_bar_menu_end only then."""
+    def node(self, node_id: int, x: float, y: float, title: str, *, width: float | None = None, icon: str | None = None) -> NodeScope:
+        """A node at a canvas position. The scope's `x` and `y` follow a drag."""
     def node_content(self) -> NodeContentScope:
         """A row for ordinary components. They are laid out at 100% and scaled with the view, so their text is sharpest at 100% zoom and below."""
-    def node_editor(self, id: str, view: NodeView | Collection[Any], *, width: SizeLike | None = None, height: SizeLike | None = None, min_zoom: float | None = None, max_zoom: float | None = None, no_grid: bool | None = None, minimap: bool | None = None, plain: bool | None = None) -> NodeEditorScope: ...
+    def node_editor(self, id: str, view: NodeView | Collection[Any], *, width: SizeLike | None = None, height: SizeLike | None = None, min_zoom: float | None = None, max_zoom: float | None = None, no_grid: bool | None = None, minimap: bool | None = None, plain: bool | None = None) -> NodeEditorScope:
+        """A canvas of nodes whose pins the user connects."""
     def path_bar_menu(self, id: str, segment: int) -> PathBarMenuScope:
         """True while the menu of separator *segment is showing: build menu items for the children of that segment, then call cui_path_bar_menu_end."""
-    def popover(self, id: str, *, placement: int | None = None, width: float | None = None, pad: float | None = None, gap: float | None = None) -> PopoverScope: ...
-    def reasoning(self, id: str, *, thinking: bool | None = None, seconds: float | None = None, title: str | None = None) -> ReasoningScope: ...
+    def popover(self, id: str, *, placement: int | None = None, width: float | None = None, pad: float | None = None, gap: float | None = None) -> PopoverScope:
+        """Popover anchored to the previous component. Toggle it with cui_popover_toggle / cui_popover_open."""
+    def reasoning(self, id: str, *, thinking: bool | None = None, seconds: float | None = None, title: str | None = None) -> ReasoningScope:
+        """Reasoning: a model's thinking. While thinking, the header shimmers and counts the seconds; afterwards it reads "Thought for 12s" and the body folds away. Click the header to open or close it. Put text inside."""
     def reorder(self, id: str, order: Sequence[int]) -> ReorderScope:
-        """Reorderable list: drag rows to reorder. `order` holds your item indices in display order and is rewritten when a row is dropped. Build the rows in display order: for (i...) cui_reorder_item(ui, i) { draw item order[i] }. Returns true on the frame the order changes."""
-    def reorder_item(self, position: int) -> ReorderItemScope: ...
-    def row(self, *, id: str | None = None, dir: int | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, min_height: float | None = None, max_height: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, pad_top: float | None = None, pad_right: float | None = None, pad_bottom: float | None = None, pad_left: float | None = None, gap: float | None = None, columns: int | None = None, min_column_width: float | None = None, wrap: bool | None = None, align: int | None = None, justify: int | None = None, bg: ColorLike | None = None, border_color: ColorLike | None = None, border: float | None = None, radius: float | None = None, radius_tl: float | None = None, radius_tr: float | None = None, radius_br: float | None = None, radius_bl: float | None = None, elevation: int | None = None, scroll_x: bool | None = None, scroll_y: bool | None = None, clip: bool | None = None, opacity: float | None = None, direction: int | None = None) -> RowScope: ...
-    def scroll(self, *, id: str | None = None, width: SizeLike | None = None, height: SizeLike | None = None, horizontal: bool | None = None, pad: float | None = None, gap: float | None = None, fade_edges: bool | None = None, fade_color: ColorLike | None = None) -> ScrollScope: ...
-    def sheet(self, title: str, open: bool, *, side: int | None = None, size: float | None = None, description: str | None = None) -> SheetScope: ...
-    def skeleton_group(self, *, dither: bool | None = None, width: SizeLike | None = None, gap: float | None = None) -> SkeletonGroupScope: ...
-    def split(self, id: str, ratio: float, *, vertical: bool | None = None, min_first: float | None = None, min_second: float | None = None, width: SizeLike | None = None, height: SizeLike | None = None) -> SplitScope: ...
-    def spotlight(self, id: str, *, width: SizeLike | None = None, height: SizeLike | None = None, pad: float | None = None, gap: float | None = None, color: ColorLike | None = None, beam: bool | None = None) -> SpotlightScope: ...
-    def status_bar(self, id: str, *, no_border: bool | None = None) -> StatusBarScope: ...
-    def swipe_item(self, id: str, left: Sequence[SwipeAction | Collection[Any]], right: Sequence[SwipeAction | Collection[Any]]) -> SwipeItemScope: ...
-    def table(self, id: str, columns: Sequence[TableColumn | Collection[Any]], *, sort: Ref[TableSort] | None = None, height: SizeLike | None = None, striped: bool | None = None, compact: bool | None = None, selectable: bool | None = None, plain: bool | None = None) -> TableScope: ...
-    def title_bar(self, id: str, *, icon: str | None = None, title: str | None = None, no_border: bool | None = None, no_window_buttons: bool | None = None) -> TitleBarScope: ...
-    def toolbar(self, id: str, *, no_border: bool | None = None, style: int | None = None) -> ToolbarScope: ...
+        """A list whose rows the user drags. `order` holds item indices in display order. Build each row in a `reorder_item`."""
+    def reorder_item(self, position: int) -> ReorderItemScope:
+        """One row of a `reorder` list."""
+    def row(self, *, id: str | None = None, dir: int | None = None, width: SizeLike | None = None, height: SizeLike | None = None, min_width: float | None = None, max_width: float | None = None, min_height: float | None = None, max_height: float | None = None, pad: float | None = None, pad_x: float | None = None, pad_y: float | None = None, pad_top: float | None = None, pad_right: float | None = None, pad_bottom: float | None = None, pad_left: float | None = None, gap: float | None = None, columns: int | None = None, min_column_width: float | None = None, wrap: bool | None = None, align: int | None = None, justify: int | None = None, bg: ColorLike | None = None, border_color: ColorLike | None = None, border: float | None = None, radius: float | None = None, radius_tl: float | None = None, radius_tr: float | None = None, radius_br: float | None = None, radius_bl: float | None = None, elevation: int | None = None, scroll_x: bool | None = None, scroll_y: bool | None = None, clip: bool | None = None, opacity: float | None = None, direction: int | None = None) -> RowScope:
+        """A container that places its children from left to right."""
+    def scroll(self, *, id: str | None = None, width: SizeLike | None = None, height: SizeLike | None = None, horizontal: bool | None = None, pad: float | None = None, gap: float | None = None, fade_edges: bool | None = None, fade_color: ColorLike | None = None) -> ScrollScope:
+        """Scroll area with smooth scrolling and overlay scrollbars."""
+    def sheet(self, title: str, open: bool, *, side: int | None = None, size: float | None = None, description: str | None = None) -> SheetScope:
+        """A panel that slides in from an edge. Escape or a click outside closes it."""
+    def skeleton_group(self, *, dither: bool | None = None, width: SizeLike | None = None, gap: float | None = None) -> SkeletonGroupScope:
+        """Skeleton group: placeholders for content that is loading, built inside it with cui_skeleton (in rows and columns as the content will be), share one shine that passes over them together. With `dither` they are drawn in dots and a band of brighter dots travels over them, asking for 20 frames a second while on screen; reduced motion holds the band still. Groups nest."""
+    def split(self, id: str, ratio: float, *, vertical: bool | None = None, min_first: float | None = None, min_second: float | None = None, width: SizeLike | None = None, height: SizeLike | None = None) -> SplitScope:
+        """Resizable split view: two panes with a draggable divider. `ratio` is the size of the first pane in 0..1. Call cui_split_next between the panes."""
+    def spotlight(self, id: str, *, width: SizeLike | None = None, height: SizeLike | None = None, pad: float | None = None, gap: float | None = None, color: ColorLike | None = None, beam: bool | None = None) -> SpotlightScope:
+        """Spotlight card: a soft light follows the pointer across the card and lights the nearest stretch of its border. beam sends a light around the edge."""
+    def status_bar(self, id: str, *, no_border: bool | None = None) -> StatusBarScope:
+        """Status bar: a thin bar along the bottom of a window, with a hairline on top and no fill of its own (put it in a box with the background you want). Items go left to right; cui_status_bar_spacer sends the rest to the right edge."""
+    def swipe_item(self, id: str, left: Sequence[SwipeAction | Collection[Any]], right: Sequence[SwipeAction | Collection[Any]]) -> SwipeItemScope:
+        """A row that slides aside to show action buttons."""
+    def table(self, id: str, columns: Sequence[TableColumn | Collection[Any]], *, sort: Ref[TableSort] | None = None, height: SizeLike | None = None, striped: bool | None = None, compact: bool | None = None, selectable: bool | None = None, plain: bool | None = None) -> TableScope:
+        """Rows and columns. Call `table_row` for each row, then one `table_cell_text` or `table_cell` per column."""
+    def title_bar(self, id: str, *, icon: str | None = None, title: str | None = None, no_border: bool | None = None, no_window_buttons: bool | None = None) -> TitleBarScope:
+        """Title bar: the top row of a window that draws its own title bar (cui_app_desc.custom_title_bar), with an optional icon and title, then the app's controls, and the window buttons (minimize, maximize or restore, close) at the end. Its empty space and its title move the window, and a double click there maximizes or restores it, as on the system's title bar. The bar is 40 points high: give the controls in it CUI_SIZE_SM. Like the other bars it has no fill of its own and a hairline under it. The title and the window buttons dim while the window is in the background. Where the system draws the title bar (macOS, X11, Wayland, SDL2, GLFW, an app without custom_title_bar) it is the same bar without window buttons, so one layout serves both."""
+    def toolbar(self, id: str, *, no_border: bool | None = None, style: int | None = None) -> ToolbarScope:
+        """A row of tool buttons."""
     def toolbar_group(self) -> ToolbarGroupScope:
         """A group of items: a raised well in the grouped style, set apart by separators in the others."""
-    def tree(self, label: str, open: bool, *, icon: str | None = None, leaf: bool | None = None, selected: bool | None = None) -> TreeScope: ...
-    def tree_table(self, id: str, columns: Sequence[GridColumn | Collection[Any]], nodes: Sequence[TreeNode | Collection[Any]], *, width: SizeLike | None = None, height: SizeLike | None = None, row_height: float | None = None, root: int | None = None, sort: Ref[TableSort] | None = None, cursor: Ref[int] | None = None, guides: bool | None = None, draggable: bool | None = None) -> TreeTableScope: ...
+    def tree(self, label: str, open: bool, *, icon: str | None = None, leaf: bool | None = None, selected: bool | None = None) -> TreeScope:
+        """Tree view node."""
+    def tree_table(self, id: str, columns: Sequence[GridColumn | Collection[Any]], nodes: Sequence[TreeNode | Collection[Any]], *, width: SizeLike | None = None, height: SizeLike | None = None, row_height: float | None = None, root: int | None = None, sort: Ref[TableSort] | None = None, cursor: Ref[int] | None = None, guides: bool | None = None, draggable: bool | None = None) -> TreeTableScope:
+        """A tree with columns. Call `tree_table_row` until it returns a negative index."""
     def tree_table_menu(self, id: str, node: int) -> TreeTableMenuScope:
         """The context menu of table `id` (after cui_tree_table_end): true while it is open, with the node it was opened for in *node; fill it with cui_menu_item and friends, then call cui_tree_table_menu_end."""
-    def user_menu(self, name: str, *, detail: str | None = None, status: str | None = None, avatar: int | None = None, compact: bool | None = None, placement: int | None = None, width: float | None = None) -> UserMenuScope: ...
-    def veil(self, id: str, revealed: bool, *, label: str | None = None, hint: str | None = None, toggle: bool | None = None, radius: float | None = None, color: ColorLike | None = None, width: SizeLike | None = None) -> VeilScope: ...
+    def user_menu(self, name: str, *, detail: str | None = None, status: str | None = None, avatar: int | None = None, compact: bool | None = None, placement: int | None = None, width: float | None = None) -> UserMenuScope:
+        """User menu: an avatar, a name and a line of detail that opens a menu of account actions. Put menu items between begin and end."""
+    def veil(self, id: str, revealed: bool, *, label: str | None = None, hint: str | None = None, toggle: bool | None = None, radius: float | None = None, color: ColorLike | None = None, width: SizeLike | None = None) -> VeilScope:
+        """Veil: covers what is built inside it (a picture, a secret such as an API key, a spoiler) with a slowly moving dither in muted tones that keeps its space. A click, or Enter or Space, reveals it: the veil dissolves dot by dot in about a quarter of a second, and comes back the same way when *revealed is set to false again. While covered, the content takes no clicks and no keyboard focus. Reduced motion holds the noise still and reveals at once."""
     def virtual_list(self, id: str, count: int, row_height: float, height: SizeLike) -> VirtualListScope:
         """Virtual list: only the visible rows are built, so lists with a million rows stay fast. Fills first/last with the visible range for this row count."""
     def set_viewport(self, width: float, height: float, scale: float) -> None:
         """Size of the drawable area in logical points, and the scale to pixels (2.0 on a typical retina display)."""
-    def viewport_size(self) -> Vec2: ...
-    def dpi_scale(self) -> float: ...
+    def viewport_size(self) -> Vec2:
+        """The drawable size in points. Branch on it to change a layout."""
+    def dpi_scale(self) -> float:
+        """Pixels per point: 2.0 on a typical Retina display."""
     def needs_redraw(self) -> bool:
         """True while something animates or input is still settling. Event driven apps can sleep until the next input event when this is false."""
     def next_wakeup(self) -> float:
         """Seconds until CUI wants a frame (for caret blink, tooltips, toasts). Negative means "only on input"."""
-    def request_redraw(self) -> None: ...
+    def request_redraw(self) -> None:
+        """Asks for another frame after this one, without waiting for input."""
     def request_wakeup(self, seconds: float) -> None:
         """Asks for a frame within this many seconds even with no input, for things that change on a timer (a clock, polling, a countdown). Call it each frame while it is needed; an idle app then sleeps until the soonest one instead of redrawing continuously."""
-    def time(self) -> float: ...
-    def delta_time(self) -> float: ...
-    def frame_count(self) -> int: ...
+    def time(self) -> float:
+        """Seconds since the context was made, as the frames counted them."""
+    def delta_time(self) -> float:
+        """Seconds since the last frame."""
+    def frame_count(self) -> int:
+        """Frames built since the context was made."""
     def input_repeated(self) -> bool:
         """Valid inside route: whether this key-down repeats a physical held key."""
     def key_action_down(self, key: int) -> bool:
         """Held state eligible for default actions. cui_key_down remains physical state."""
-    def input_mouse_move(self, x: float, y: float) -> None: ...
-    def input_mouse_button(self, button: int, down: bool) -> None: ...
-    def input_mouse_leave(self) -> None: ...
-    def input_scroll(self, dx: float, dy: float) -> None: ...
-    def input_key(self, key: int, down: bool, mods: int) -> None: ...
-    def input_text(self, utf8: str) -> None: ...
-    def input_focus(self, window_focused: bool) -> None: ...
-    def input_touch(self, finger: int, down: bool, x: float, y: float) -> None: ...
-    def input_touch_move(self, finger: int, x: float, y: float) -> None: ...
-    def input_touch_cancel(self, finger: int) -> None: ...
+    def input_mouse_move(self, x: float, y: float) -> None:
+        """Reports the pointer's position, in points."""
+    def input_mouse_button(self, button: int, down: bool) -> None:
+        """Reports a `MOUSE_*` button going down or up at the last position."""
+    def input_mouse_leave(self) -> None:
+        """Reports that the pointer left the window."""
+    def input_scroll(self, dx: float, dy: float) -> None:
+        """Reports the wheel or trackpad, in lines. Positive `dy` scrolls up."""
+    def input_key(self, key: int, down: bool, mods: int) -> None:
+        """Reports a key going down or up, with the `MOD_*` flags held. `KEY_NONE` reports modifiers alone."""
+    def input_text(self, utf8: str) -> None:
+        """Reports typed text."""
+    def input_focus(self, window_focused: bool) -> None:
+        """Reports that the window gained or lost the keyboard focus."""
+    def input_touch(self, finger: int, down: bool, x: float, y: float) -> None:
+        """Reports a finger going down or up at x, y."""
+    def input_touch_move(self, finger: int, x: float, y: float) -> None:
+        """Reports a new position of a finger that is down."""
+    def input_touch_cancel(self, finger: int) -> None:
+        """Reports that the system took a touch away; nothing is clicked."""
     def touch_count(self) -> int:
         """Touches this frame: count, per-finger state and position; finger -1 reads the first active touch (the one that landed earliest), and on the frame the last finger lifts, that finger. A finger that lifted this frame keeps its last position in cui_touch_pos for that frame, so a tap can be placed."""
-    def touch_down(self, finger: int) -> bool: ...
-    def touch_pressed(self, finger: int) -> bool: ...
-    def touch_released(self, finger: int) -> bool: ...
-    def touch_pos(self, finger: int) -> Vec2: ...
+    def touch_down(self, finger: int) -> bool:
+        """True while the finger is on the screen."""
+    def touch_pressed(self, finger: int) -> bool:
+        """True in the frame the finger goes down."""
+    def touch_released(self, finger: int) -> bool:
+        """True in the frame the finger goes up."""
+    def touch_pos(self, finger: int) -> Vec2:
+        """The finger's position, in points."""
     def input_file_hover(self, hovering: bool, x: float, y: float) -> None:
         """Files dragged from the OS: hover while a drag is over the window (where the platform reports it), then the drop itself. Paths are UTF-8 and copied."""
-    def input_file_drop(self, paths: Sequence[str], x: float, y: float) -> None: ...
+    def input_file_drop(self, paths: Sequence[str], x: float, y: float) -> None:
+        """Reports files dropped at x, y."""
     def dropped_file_count(self) -> int:
         """Files dropped this frame (dropzones claim theirs first)."""
-    def dropped_file(self, index: int) -> str | None: ...
-    def file_drag_active(self) -> bool: ...
+    def dropped_file(self, index: int) -> str | None:
+        """Path number `index` of the files dropped this frame, or None."""
+    def file_drag_active(self) -> bool:
+        """True while files are dragged over the window."""
     def set_cursor(self, cursor: int) -> None:
         """Request a cursor during component submission or painting. The last request wins. At end of frame the platform hook receives it; the next frame starts with CUI_CURSOR_ARROW."""
-    def get_cursor(self) -> int: ...
+    def get_cursor(self) -> int:
+        """The `CURSOR_*` shape the last frame asked for."""
     def set_clipboard_text(self, text: str) -> None:
         """The system clipboard, for a menu or status bar item that copies or pastes ("Copy path"). They go through the platform's clipboard hooks, as the copy button and text fields do: without a hook, setting does nothing and getting returns "". The returned text stays valid until the next call."""
-    def get_clipboard_text(self) -> str | None: ...
+    def get_clipboard_text(self) -> str | None:
+        """The text on the clipboard; empty when it holds none."""
     def key_pressed(self, key: int) -> bool:
         """Queries, useful for app level shortcuts."""
-    def key_down(self, key: int) -> bool: ...
-    def shortcut(self, mods: int, key: int) -> bool: ...
-    def key_mods(self) -> int: ...
-    def mouse_pos(self) -> Vec2: ...
-    def mouse_down(self, b: int) -> bool: ...
-    def mouse_clicked(self, b: int) -> bool: ...
+    def key_down(self, key: int) -> bool:
+        """True while the key is down."""
+    def shortcut(self, mods: int, key: int) -> bool:
+        """True in the frame `key` goes down with exactly the `MOD_*` flags in `mods`."""
+    def key_mods(self) -> int:
+        """The `MOD_*` flags held now."""
+    def mouse_pos(self) -> Vec2:
+        """The pointer's position, in points."""
+    def mouse_down(self, b: int) -> bool:
+        """True while a `MOUSE_*` button is down."""
+    def mouse_clicked(self, b: int) -> bool:
+        """True in the frame a `MOUSE_*` button goes down."""
     def wants_keyboard(self) -> bool:
         """True when a text field has keyboard focus (so the app should not treat typing as shortcuts). Safe to call at any point in a frame, including before the focused text field is built."""
-    def wants_mouse(self) -> bool: ...
-    def set_theme(self, mode: int) -> None: ...
-    def get_theme_mode(self) -> int: ...
-    def set_accent(self, accent: int) -> None: ...
-    def get_accent(self) -> int: ...
-    def set_reduced_motion(self, reduced: bool) -> None: ...
-    def color_of(self, c: ColorLike) -> Color: ...
-    def token_color(self, token: int) -> Color: ...
-    def font_load_file(self, path: str) -> int: ...
+    def wants_mouse(self) -> bool:
+        """True while the pointer is over a component or drags one."""
+    def set_theme(self, mode: int) -> None:
+        """Sets the theme to a `THEME_*`."""
+    def get_theme_mode(self) -> int:
+        """The current `THEME_*`."""
+    def set_accent(self, accent: int) -> None:
+        """Sets the accent color to an `ACCENT_*`."""
+    def get_accent(self) -> int:
+        """The current `ACCENT_*`."""
+    def set_reduced_motion(self, reduced: bool) -> None:
+        """Turns animations off or on."""
+    def color_of(self, c: ColorLike) -> Color:
+        """resolves tokens"""
+    def token_color(self, token: int) -> Color:
+        """The active theme's color for a `TOKEN_*`."""
+    def font_load_file(self, path: str) -> int:
+        """Loads a TTF, OTF or TTC file. Returns the font, or -1 on failure."""
     def font_set_role(self, role: int, font: int) -> None:
         """Replace one of the built-in roles (e.g. use your brand font as CUI_FONT_BODY)."""
     def font_add_fallback(self, font: int, fallback: int) -> None:
@@ -2161,50 +2242,76 @@ class _GenContext:
         """Load the CJK font the system has and make it a fallback of the body, medium, display and mono roles, so Chinese, Japanese and Korean text draws without the app loading a face of its own. Faces are probed in a fixed order (Microsoft YaHei, SimHei, SimSun under %WINDIR%\\Fonts on Windows; PingFang, STHeiti, Arial Unicode on macOS; Noto Sans CJK, WenQuanYi and AR PL UMing on Linux), and the first one found wins. Returns the font, or -1 when the system has none, in which case nothing is loaded. Off by default, because the face takes as much memory as its file (17 to 20 MB) and reading it adds up to about 10 ms to startup, which an app without CJK text should not pay; cui_ctx_desc.load_system_cjk calls this when the context is made. Each call loads the face again: call it once. It falls back from the roles as they are when it runs, so a context made with no_default_fonts (or a CUI_NO_DEFAULT_FONTS build) loads nothing: set your own role with cui_font_set_role first and call this afterwards."""
     def measure_text(self, font: int, size: float, text: str) -> TextMetrics:
         """CUI_TEXT_SHAPING optionally shapes static RTL lines; see docs/integration.md. Container direction sets the paragraph base. A single-line text field edits right-to-left and mixed text by reading order; text areas, IME composition and explicit bidi formatting are unsupported; the shaper implements an experimental OpenType subset."""
-    def spacer(self) -> None: ...
-    def gap(self, size: float) -> None: ...
-    def separator(self) -> None: ...
-    def scroll_to(self, scroll_id: str, y: float) -> None: ...
+    def spacer(self) -> None:
+        """Empty space that grows, and pushes what follows to the end."""
+    def gap(self, size: float) -> None:
+        """Fixed empty space of `size` points."""
+    def separator(self) -> None:
+        """A thin line: horizontal in a column, vertical in a row."""
+    def scroll_to(self, scroll_id: str, y: float) -> None:
+        """Scrolls the area named `scroll_id` to `y` points from its top."""
     def scroll_reveal(self, scroll_id: str, row: int) -> None:
         """Scrolls the area the least that shows `row` (any id from cui_box_begin, cui_last_id or cui_make_id), comparing both rectangles from the latest layout: nothing when the row is wholly in view or either rectangle is not known yet, else just enough to show its clipped edge; a row taller than the view gets its top at the top. For keyboard selection in a list."""
-    def split_next(self) -> None: ...
+    def split_next(self) -> None:
+        """Starts the second pane of a `split`."""
     def make_id(self, str: str) -> int:
-        """------------------------------------------------------------------------ Identity ------------------------------------------------------------------------"""
-    def push_id_int(self, value: int) -> None: ...
+        """The id CUI gives `str` in the current id scope."""
+    def push_id_int(self, value: int) -> None:
+        """Makes the ids that follow depend on `value`, to the end of the frame. In a loop use `id_scope(str(i))`, which ends with its block."""
     def last_id(self) -> int:
         """The id and rectangle of the most recent component (for tooltips, popovers)."""
-    def last_rect(self) -> Rect: ...
+    def last_rect(self) -> Rect:
+        """Where the component built just before was in the last layout."""
     def get_rect(self, id: int) -> Rect:
         """Rectangle of any component or box id from the latest layout."""
-    def last_hovered(self) -> bool: ...
-    def is_disabled(self) -> bool: ...
+    def last_hovered(self) -> bool:
+        """True while the pointer is over the component built just before."""
+    def is_disabled(self) -> bool:
+        """True inside `disabled_scope(True)`."""
     def set_click_on_press(self, enabled: bool) -> None:
         """Trigger click actions on left mouse press instead of release (default: false). Persists across frames. Drag-capable controls (sliders, swipe rows, scrub numbers, canvases) still wait for release so dragging and clicking stay distinct."""
     def is_click_on_press(self) -> bool:
         """Whether click actions currently trigger on left mouse press (top of the click-on-press scope stack, or the global setting if no scope is active)."""
-    def text(self, text: str, *, font: int | None = None, size: float | None = None, color: ColorLike | None = None, align: int | None = None, nowrap: bool | None = None, tabular: bool | None = None, selectable: bool | None = None, width: SizeLike | None = None, line_height: float | None = None, direction: int | None = None) -> None: ...
-    def heading(self, text: str, level: int) -> None: ...
-    def label(self, text: str) -> None: ...
-    def secondary(self, text: str) -> None: ...
-    def muted(self, text: str) -> None: ...
-    def code(self, text: str) -> None: ...
-    def kbd(self, keys: str) -> None: ...
-    def link(self, text: str) -> bool: ...
-    def icon(self, icon: str, size: float, color: ColorLike) -> None: ...
-    def button(self, label: str, *, variant: int | None = None, size: int | None = None, icon: str | None = None, icon_right: str | None = None, disabled: bool | None = None, loading: bool | None = None, full_width: bool | None = None, selected: bool | None = None, tooltip: str | None = None, shortcut: str | None = None, width: SizeLike | None = None, color: ColorLike | None = None) -> bool: ...
+    def text(self, text: str, *, font: int | None = None, size: float | None = None, color: ColorLike | None = None, align: int | None = None, nowrap: bool | None = None, tabular: bool | None = None, selectable: bool | None = None, width: SizeLike | None = None, line_height: float | None = None, direction: int | None = None) -> None:
+        """Text that wraps to the width it gets."""
+    def heading(self, text: str, level: int) -> None:
+        """A title. `level` 1 to 4 is 36, 28, 22 or 17 points."""
+    def label(self, text: str) -> None:
+        """Text in medium weight, as above a field."""
+    def secondary(self, text: str) -> None:
+        """Supporting text in the secondary color."""
+    def muted(self, text: str) -> None:
+        """Small text in the muted color."""
+    def code(self, text: str) -> None:
+        """Inline code."""
+    def kbd(self, keys: str) -> None:
+        """A key or key combination, drawn as keycaps."""
+    def link(self, text: str) -> bool:
+        """Text that looks and acts as a link. True when clicked; open the page yourself."""
+    def icon(self, icon: str, size: float, color: ColorLike) -> None:
+        """The Lucide icon set embedded as a font, used by name through CUI_ICON_* constants."""
+    def button(self, label: str, *, variant: int | None = None, size: int | None = None, icon: str | None = None, icon_right: str | None = None, disabled: bool | None = None, loading: bool | None = None, full_width: bool | None = None, selected: bool | None = None, tooltip: str | None = None, shortcut: str | None = None, width: SizeLike | None = None, color: ColorLike | None = None) -> bool:
+        """Starts an action when clicked. It comes in six variants and three sizes, with an optional icon and a loading state."""
     def icon_button(self, icon: str, *, variant: int | None = None, size: int | None = None, icon_: str | None = None, icon_right: str | None = None, disabled: bool | None = None, loading: bool | None = None, full_width: bool | None = None, selected: bool | None = None, tooltip: str | None = None, shortcut: str | None = None, width: SizeLike | None = None, color: ColorLike | None = None) -> bool:
         """Square/round button with only an icon. Give it a tooltip so it has a name."""
-    def segmented(self, id: str, items: Sequence[str], index: int, *, size: int | None = None, full_width: bool | None = None, icons: Sequence[str] | None = None) -> tuple[bool, int]: ...
-    def checkbox(self, label: str, value: bool, *, description: str | None = None, disabled: bool | None = None, indeterminate: bool | None = None) -> tuple[bool, bool]: ...
-    def switch(self, label: str, value: bool, *, description: str | None = None, disabled: bool | None = None, indeterminate: bool | None = None) -> tuple[bool, bool]: ...
-    def radio(self, label: str, value: int, option: int, *, description: str | None = None, disabled: bool | None = None, indeterminate: bool | None = None) -> tuple[bool, int]: ...
-    def radio_group(self, id: str, items: Sequence[str], index: int) -> tuple[bool, int]: ...
+    def segmented(self, id: str, items: Sequence[str], index: int, *, size: int | None = None, full_width: bool | None = None, icons: Sequence[str] | None = None) -> tuple[bool, int]:
+        """Segmented control: a row of options with a gliding highlight."""
+    def checkbox(self, label: str, value: bool, *, description: str | None = None, disabled: bool | None = None, indeterminate: bool | None = None) -> tuple[bool, bool]:
+        """A box to tick."""
+    def switch(self, label: str, value: bool, *, description: str | None = None, disabled: bool | None = None, indeterminate: bool | None = None) -> tuple[bool, bool]:
+        """An on/off switch."""
+    def radio(self, label: str, value: int, option: int, *, description: str | None = None, disabled: bool | None = None, indeterminate: bool | None = None) -> tuple[bool, int]:
+        """One choice of several. Give each its own `option` and all the same `value`."""
+    def radio_group(self, id: str, items: Sequence[str], index: int) -> tuple[bool, int]:
+        """A column of radio buttons."""
     def slider(self, label: str, value: float, min: float, max: float, *, step: float | None = None, show_value: bool | None = None, format: str | None = None, disabled: bool | None = None, width: SizeLike | None = None) -> tuple[bool, float]:
         """Elastic slider: the track stretches like rubber when dragged past its ends."""
     def range_slider(self, label: str, lo: float, hi: float, min: float, max: float) -> tuple[bool, float, float]:
         """Range slider with two non-crossing thumbs. Tab focuses the range, Space selects the other thumb, and the slider keys adjust the focused thumb."""
-    def rating(self, id: str, value: int, max: int) -> tuple[bool, int]: ...
-    def chip(self, label: str, selected: bool, *, icon: str | None = None, disabled: bool | None = None) -> tuple[bool, bool]: ...
+    def rating(self, id: str, value: int, max: int) -> tuple[bool, int]:
+        """A row of `max` stars."""
+    def chip(self, label: str, selected: bool, *, icon: str | None = None, disabled: bool | None = None) -> tuple[bool, bool]:
+        """A small toggle, for filters and tags."""
     def input(self, id: str, buf: TextBuffer, *, label: str | None = None, placeholder: str | None = None, icon: str | None = None, hint: str | None = None, error: str | None = None, password: bool | None = None, disabled: bool | None = None, clearable: bool | None = None, autofocus: bool | None = None, read_only: bool | None = None, size: int | None = None, width: SizeLike | None = None, height: float | None = None, prefix: str | None = None, suffix: str | None = None) -> int:
         """Single line text field. Returns CUI_CHANGED / CUI_SUBMITTED (Enter) flags."""
     def textarea(self, id: str, buf: TextBuffer, *, label: str | None = None, placeholder: str | None = None, icon: str | None = None, hint: str | None = None, error: str | None = None, password: bool | None = None, disabled: bool | None = None, clearable: bool | None = None, autofocus: bool | None = None, read_only: bool | None = None, size: int | None = None, width: SizeLike | None = None, height: float | None = None, prefix: str | None = None, suffix: str | None = None) -> int:
@@ -2215,12 +2322,18 @@ class _GenContext:
         """A bounded number field. Only complete finite drafts update the value. Enter or loss of focus shows the accepted value using opts.decimals."""
     def select(self, id: str, items: Sequence[str], index: int, *, label: str | None = None, placeholder: str | None = None, icons: Sequence[str] | None = None, searchable: bool | None = None, disabled: bool | None = None, width: SizeLike | None = None) -> tuple[bool, int]:
         """Enter opens the list or picks the highlighted item. A searchable select returns focus to its trigger when its list closes."""
-    def calendar(self, id: str, value: DateLike) -> tuple[bool, datetime.date | None]: ...
-    def date_picker(self, id: str, value: DateLike, *, label: str | None = None, placeholder: str | None = None, width: SizeLike | None = None) -> tuple[bool, datetime.date | None]: ...
-    def color_picker(self, id: str, value: ColorLike) -> tuple[bool, Color]: ...
-    def tabs(self, id: str, items: Sequence[str], index: int, *, variant: int | None = None, icons: Sequence[str] | None = None, full_width: bool | None = None, badges: Sequence[str] | None = None, size: int | None = None) -> tuple[bool, int]: ...
-    def nav_item(self, label: str, *, icon: str | None = None, badge: str | None = None, selected: bool | None = None, group: str | None = None) -> bool: ...
-    def nav_section(self, title: str) -> None: ...
+    def calendar(self, id: str, value: DateLike) -> tuple[bool, datetime.date | None]:
+        """A month to pick a day from."""
+    def date_picker(self, id: str, value: DateLike, *, label: str | None = None, placeholder: str | None = None, width: SizeLike | None = None) -> tuple[bool, datetime.date | None]:
+        """A field that opens a calendar."""
+    def color_picker(self, id: str, value: ColorLike) -> tuple[bool, Color]:
+        """A swatch that opens a saturation and brightness square, a hue bar and preset swatches."""
+    def tabs(self, id: str, items: Sequence[str], index: int, *, variant: int | None = None, icons: Sequence[str] | None = None, full_width: bool | None = None, badges: Sequence[str] | None = None, size: int | None = None) -> tuple[bool, int]:
+        """Switches between views with a row of labels and an underline that slides to the active one."""
+    def nav_item(self, label: str, *, icon: str | None = None, badge: str | None = None, selected: bool | None = None, group: str | None = None) -> bool:
+        """Sidebar navigation item with a gliding selection highlight shared by all items in the same group."""
+    def nav_section(self, title: str) -> None:
+        """A heading between sidebar items."""
     def breadcrumb(self, items: Sequence[str]) -> int:
         """Ancestor links, which show keyboard focus. Returns the clicked index or -1."""
     def pagination(self, id: str, page: int, page_count: int) -> tuple[bool, int]:
@@ -2231,136 +2344,204 @@ class _GenContext:
         """What happened this frame: one of CUI_TOUR_*."""
     def popover_open(self, id: str) -> None:
         """Open, close, toggle or read a popover by the id it began with, from its id scope. Close, toggle and read also work from inside its block and from the popovers in it; open there opens a popover of that id declared in the block. Once that one exists, all four use it, also while it is closed."""
-    def popover_close(self, id: str) -> None: ...
-    def popover_toggle(self, id: str) -> None: ...
-    def popover_is_open(self, id: str) -> bool: ...
-    def menu_item(self, label: str, *, icon: str | None = None, shortcut: str | None = None, danger: bool | None = None, disabled: bool | None = None, checked: bool | None = None, font: int | None = None, text_size: float | None = None) -> bool: ...
-    def menu_separator(self) -> None: ...
-    def menu_label(self, text: str) -> None: ...
+    def popover_close(self, id: str) -> None:
+        """Closes the popover named `id`."""
+    def popover_toggle(self, id: str) -> None:
+        """Opens the popover named `id`, or closes it."""
+    def popover_is_open(self, id: str) -> bool:
+        """True while the popover named `id` is open."""
+    def menu_item(self, label: str, *, icon: str | None = None, shortcut: str | None = None, danger: bool | None = None, disabled: bool | None = None, checked: bool | None = None, font: int | None = None, text_size: float | None = None) -> bool:
+        """One entry of a menu. True when chosen; the menu then closes."""
+    def menu_separator(self) -> None:
+        """A line between menu entries."""
+    def menu_label(self, text: str) -> None:
+        """A heading inside a menu."""
     def tooltip(self, text: str) -> None:
         """Tooltip for the previous component. The first hover waits for the delay, measured in elapsed time even when the app sleeps between frames. The text is copied, up to 255 bytes, and ends before a UTF-8 character that does not fit whole."""
     def toast(self, title: str, *, description: str | None = None, tone: int | None = None, duration: float | None = None, action: str | None = None, show_timer: bool | None = None) -> int:
         """Queue a toast. Returns a handle; cui_toast_action_clicked(handle) tells whether its action button was pressed before the toast started closing."""
-    def toast_action_clicked(self, handle: int) -> bool: ...
-    def toast_dismiss(self, handle: int) -> None: ...
+    def toast_action_clicked(self, handle: int) -> bool:
+        """True once after the user pressed the toast's action button."""
+    def toast_dismiss(self, handle: int) -> None:
+        """Closes a toast before its time is up."""
     def alert(self, title: str, *, description: str | None = None, tone: int | None = None, icon: str | None = None, dismissible: bool | None = None) -> bool:
         """Inline alert. Returns false once dismissed (when dismissible)."""
-    def progress(self, value: float, *, indeterminate: bool | None = None, tone: int | None = None, height: float | None = None, label: str | None = None, show_value: bool | None = None, width: SizeLike | None = None, dither: bool | None = None) -> None: ...
+    def progress(self, value: float, *, indeterminate: bool | None = None, tone: int | None = None, height: float | None = None, label: str | None = None, show_value: bool | None = None, width: SizeLike | None = None, dither: bool | None = None) -> None:
+        """A bar filled from 0 to 1."""
     def spinner(self, size: float, *, style: int | None = None, color: ColorLike | None = None, track: ColorLike | None = None) -> None:
         """most styles are square; upload and download are 25/32 as wide as tall, transfer 50/32, bounce 40/28, scan 28/32"""
-    def skeleton(self, width: SizeLike, height: float) -> None: ...
-    def badge(self, text: str, *, tone: int | None = None, dot: bool | None = None, solid: bool | None = None, icon: str | None = None, size: int | None = None) -> None: ...
-    def avatar(self, name: str, *, size: float | None = None, image: int | None = None, status: str | None = None, square: bool | None = None) -> None: ...
-    def avatar_group(self, names: Sequence[str], max_visible: int, size: float) -> None: ...
+    def skeleton(self, width: SizeLike, height: float) -> None:
+        """A gray shape that stands in for content still loading."""
+    def badge(self, text: str, *, tone: int | None = None, dot: bool | None = None, solid: bool | None = None, icon: str | None = None, size: int | None = None) -> None:
+        """A small colored label."""
+    def avatar(self, name: str, *, size: float | None = None, image: int | None = None, status: str | None = None, square: bool | None = None) -> None:
+        """A round picture, or the initials of `name`."""
+    def avatar_group(self, names: Sequence[str], max_visible: int, size: float) -> None:
+        """Overlapping avatars; those past `max_visible` become a count."""
     def empty_state(self, title: str, *, icon: str | None = None, description: str | None = None, action: str | None = None) -> bool:
         """Empty state. Returns true when its action button is clicked."""
-    def metric(self, label: str, value: str, *, delta: float | None = None, delta_label: str | None = None, spark: Sequence[float] | None = None, icon: str | None = None, width: SizeLike | None = None, lower_is_better: bool | None = None, color: ColorLike | None = None) -> None: ...
-    def meter(self, label: str, used: float, total: float, unit: str) -> None: ...
-    def tree_clicked(self) -> bool: ...
-    def list_item(self, title: str, *, icon: str | None = None, subtitle: str | None = None, trailing: str | None = None, selected: bool | None = None, avatar: str | None = None) -> bool: ...
+    def metric(self, label: str, value: str, *, delta: float | None = None, delta_label: str | None = None, spark: Sequence[float] | None = None, icon: str | None = None, width: SizeLike | None = None, lower_is_better: bool | None = None, color: ColorLike | None = None) -> None:
+        """A number with its label and, as an option, its change."""
+    def meter(self, label: str, used: float, total: float, unit: str) -> None:
+        """A bar of `used` out of `total`, with both as text."""
+    def tree_clicked(self) -> bool:
+        """True when the row of the tree node just begun was clicked."""
+    def list_item(self, title: str, *, icon: str | None = None, subtitle: str | None = None, trailing: str | None = None, selected: bool | None = None, avatar: str | None = None) -> bool:
+        """List item: a selectable row with optional icon, subtitle and trailing text."""
     def table_row(self, selected: bool) -> bool:
         """Begin a row. Returns true when the row is clicked."""
     def table_reveal_row(self, row: int) -> None:
         """Inside a cui_table block: keeps row `row` (0 for the first cui_table_row call) in view with the least movement, as cui_scroll_reveal does, from the latest layout. Only a table with `height` scrolls; others, and a row not laid out yet, are left alone."""
-    def table_group_row(self, open: bool, *, disabled: bool | None = None) -> tuple[bool, bool]: ...
+    def table_group_row(self, open: bool, *, disabled: bool | None = None) -> tuple[bool, bool]:
+        """Inside a cui_table block: a group header row whose cells follow, as after cui_table_row. It draws a chevron at the start of its first cell, before the cells you add (the group's name, its totals). A click, Enter or Space toggles *open; Right opens and Left closes (the other way round right to left). It always takes keyboard focus, whatever `selectable` says, and is never drawn selected. It takes no row number, so cui_table_reveal_row counts only cui_table_row calls, and the stripes start again after it. Add the group's rows only while *open is true, sorted as you like. Returns true on the frame *open changes. The keys it acts on are taken: cui_key_pressed reports Left, Right, Enter and Space as not pressed after it, also when *open was already as asked. Ctrl, Alt and Super chords neither fold it nor are taken."""
     def table_cell(self) -> None:
         """Next cell; put any components inside, or use cui_table_cell_text."""
-    def table_cell_text(self, text: str) -> None: ...
-    def line_chart(self, id: str, series: Sequence[Series | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, labels: Sequence[str] | None = None, area: bool | None = None, no_grid: bool | None = None, no_legend: bool | None = None, stacked: bool | None = None, smooth: bool | None = None, format: str | None = None, min: float | None = None, max: float | None = None, annotations: Sequence[ChartAnnotation | Collection[Any]] | None = None, dither: bool | None = None, x_min: float | None = None, x_max: float | None = None) -> None: ...
-    def bar_chart(self, id: str, series: Sequence[Series | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, labels: Sequence[str] | None = None, area: bool | None = None, no_grid: bool | None = None, no_legend: bool | None = None, stacked: bool | None = None, smooth: bool | None = None, format: str | None = None, min: float | None = None, max: float | None = None, annotations: Sequence[ChartAnnotation | Collection[Any]] | None = None, dither: bool | None = None, x_min: float | None = None, x_max: float | None = None) -> None: ...
-    def donut_chart(self, id: str, values: Sequence[float], labels: Sequence[str], *, width: SizeLike | None = None, height: float | None = None, labels_: Sequence[str] | None = None, area: bool | None = None, no_grid: bool | None = None, no_legend: bool | None = None, stacked: bool | None = None, smooth: bool | None = None, format: str | None = None, min: float | None = None, max: float | None = None, annotations: Sequence[ChartAnnotation | Collection[Any]] | None = None, dither: bool | None = None, x_min: float | None = None, x_max: float | None = None) -> None: ...
-    def sparkline(self, values: Sequence[float], width: SizeLike, height: float, color: ColorLike) -> None: ...
-    def gauge(self, label: str, value: float, size: float) -> None: ...
-    def pattern_meter(self, id: str, parts: Sequence[MeterPart | Collection[Any]], *, total: float | None = None, label: str | None = None, unit: str | None = None, format: str | None = None, free_label: str | None = None, grayscale: bool | None = None, no_legend: bool | None = None, height: float | None = None, width: SizeLike | None = None) -> int: ...
-    def image(self, tex: int, *, width: SizeLike | None = None, height: SizeLike | None = None, radius: float | None = None, tint: ColorLike | None = None) -> None: ...
+    def table_cell_text(self, text: str) -> None:
+        """The next cell of the row, as text."""
+    def line_chart(self, id: str, series: Sequence[Series | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, labels: Sequence[str] | None = None, area: bool | None = None, no_grid: bool | None = None, no_legend: bool | None = None, stacked: bool | None = None, smooth: bool | None = None, format: str | None = None, min: float | None = None, max: float | None = None, annotations: Sequence[ChartAnnotation | Collection[Any]] | None = None, dither: bool | None = None, x_min: float | None = None, x_max: float | None = None) -> None:
+        """Lines, thresholds and points drawn over a chart, each with a two-line label that moves out of the way of the others."""
+    def bar_chart(self, id: str, series: Sequence[Series | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, labels: Sequence[str] | None = None, area: bool | None = None, no_grid: bool | None = None, no_legend: bool | None = None, stacked: bool | None = None, smooth: bool | None = None, format: str | None = None, min: float | None = None, max: float | None = None, annotations: Sequence[ChartAnnotation | Collection[Any]] | None = None, dither: bool | None = None, x_min: float | None = None, x_max: float | None = None) -> None:
+        """Vertical bars, grouped by category."""
+    def donut_chart(self, id: str, values: Sequence[float], labels: Sequence[str], *, width: SizeLike | None = None, height: float | None = None, labels_: Sequence[str] | None = None, area: bool | None = None, no_grid: bool | None = None, no_legend: bool | None = None, stacked: bool | None = None, smooth: bool | None = None, format: str | None = None, min: float | None = None, max: float | None = None, annotations: Sequence[ChartAnnotation | Collection[Any]] | None = None, dither: bool | None = None, x_min: float | None = None, x_max: float | None = None) -> None:
+        """A ring divided by value, with a legend."""
+    def sparkline(self, values: Sequence[float], width: SizeLike, height: float, color: ColorLike) -> None:
+        """A small line chart without axes."""
+    def gauge(self, label: str, value: float, size: float) -> None:
+        """A dial that shows a value from 0 to 1. `size` 0 is 140 points."""
+    def pattern_meter(self, id: str, parts: Sequence[MeterPart | Collection[Any]], *, total: float | None = None, label: str | None = None, unit: str | None = None, format: str | None = None, free_label: str | None = None, grayscale: bool | None = None, no_legend: bool | None = None, height: float | None = None, width: SizeLike | None = None) -> int:
+        """A stacked usage bar for storage, budgets and quotas. Every part has a color and its own density of dots, so the bar still reads in grayscale, in print and for people who cannot tell the hues apart."""
+    def image(self, tex: int, *, width: SizeLike | None = None, height: SizeLike | None = None, radius: float | None = None, tint: ColorLike | None = None) -> None:
+        """Draws an image made by `image_load` or `image_create`."""
     def image_viewer(self, id: str, tex: int, image_w: int, image_h: int, view: ImageView | Collection[Any], *, width: SizeLike | None = None, height: SizeLike | None = None, max_zoom: float | None = None, no_toolbar: bool | None = None, checkerboard: bool | None = None) -> tuple[bool, ImageView]:
         """Returns true when the view changed."""
     def cropper(self, id: str, tex: int, image_w: int, image_h: int, crop: RectLike, *, width: SizeLike | None = None, height: SizeLike | None = None, aspect: float | None = None, round: bool | None = None, min_size: float | None = None) -> tuple[bool, Rect]:
         """Returns true when the crop changed."""
     def command_palette(self, open: bool, commands: Sequence[Command | Collection[Any]]) -> tuple[int, bool]:
-        """Spotlight style command palette. Returns the index of the chosen command, or -1. Open it with a shortcut: if (cui_shortcut(ui, CUI_MOD_PRIMARY, CUI_KEY_K)) open = true;"""
+        """A command search over the window. Returns the index of the chosen command, or -1."""
     def command_palette_query(self) -> str | None:
         """The text typed into the palette's search field, or "" while it is closed. Call it in the same id scope as cui_command_palette; before that call it is the text as of the last frame. The string is the palette's own and changes with its next call."""
-    def radio_cards(self, id: str, choices: Sequence[Choice | Collection[Any]], index: int, *, columns: int | None = None) -> tuple[bool, int]: ...
+    def radio_cards(self, id: str, choices: Sequence[Choice | Collection[Any]], index: int, *, columns: int | None = None) -> tuple[bool, int]:
+        """One choice out of a few, shown as cards with a title and a line of explanation each."""
     def tag_input(self, id: str, buf: TextBuffer, *, label: str | None = None, placeholder: str | None = None, max_tags: int | None = None, width: SizeLike | None = None) -> bool:
         """max_tags applies to every tag, including a batch separated by commas."""
     def otp_input(self, id: str, code: TextBuffer, length: int) -> bool:
         """One time code input: `length` boxes; code must hold length + 1 bytes. Returns true when all boxes are filled, including when a paste replaces one complete code with a different complete code."""
     def copy_button(self, id: str, text: str) -> bool:
         """Icon button that copies text to the clipboard and confirms with a check. Keyboard focus stays on the button when the check appears or disappears."""
-    def hold_button(self, label: str, *, duration: float | None = None, icon: str | None = None, variant: int | None = None) -> bool: ...
+    def hold_button(self, label: str, *, duration: float | None = None, icon: str | None = None, variant: int | None = None) -> bool:
+        """Hold to confirm: a destructive action that fills while held and fires when full. Returns true once."""
     def password_strength(self, password: str) -> int:
         """Password strength meter (0 weak .. 4 strong). Returns the score."""
-    def timeline_item(self, title: str, *, time: str | None = None, description: str | None = None, icon: str | None = None, tone: int | None = None, last: bool | None = None) -> None: ...
+    def timeline_item(self, title: str, *, time: str | None = None, description: str | None = None, icon: str | None = None, tone: int | None = None, last: bool | None = None) -> None:
+        """Activity timeline item."""
     def progress_ring(self, label: str, value: float, size: float) -> None:
         """Circular progress with the value in the middle."""
-    def split_button(self, label: str, items: Sequence[str], *, variant: int | None = None, size: int | None = None, icon: str | None = None, item_icons: Sequence[str] | None = None, disabled: bool | None = None) -> int: ...
-    def toggle_group(self, id: str, labels: Sequence[str], values: Sequence[bool], *, icons: Sequence[str] | None = None, exclusive: bool | None = None, icon_only: bool | None = None, size: int | None = None) -> tuple[bool, list[bool]]: ...
-    def confirm_button(self, label: str, *, confirm_label: str | None = None, icon: str | None = None, variant: int | None = None, size: int | None = None, timeout: float | None = None) -> bool: ...
-    def status_button(self, label: str, status: int, *, busy_label: str | None = None, success_label: str | None = None, error_label: str | None = None, icon: str | None = None, variant: int | None = None, size: int | None = None) -> bool: ...
-    def status_spinner(self, id: str, status: int, *, size: float | None = None, color: ColorLike | None = None, keep: bool | None = None) -> bool: ...
-    def reactions(self, id: str, items: Sequence[Reaction | Collection[Any]]) -> tuple[int, list[Reaction]]: ...
-    def speed_dial(self, id: str, actions: Sequence[SpeedAction | Collection[Any]], *, icon: str | None = None, placement: int | None = None, tooltip: str | None = None) -> int: ...
+    def split_button(self, label: str, items: Sequence[str], *, variant: int | None = None, size: int | None = None, icon: str | None = None, item_icons: Sequence[str] | None = None, disabled: bool | None = None) -> int:
+        """Split button: a main action with a menu of related actions on the chevron. Returns 0 when the main part is clicked, 1 + i when menu item i is chosen and -1 otherwise."""
+    def toggle_group(self, id: str, labels: Sequence[str], values: Sequence[bool], *, icons: Sequence[str] | None = None, exclusive: bool | None = None, icon_only: bool | None = None, size: int | None = None) -> tuple[bool, list[bool]]:
+        """Toggle group: a row of toggles (bold, italic...). values[i] is toggled when item i is clicked; with exclusive set exactly one stays on. Labels become tooltips when icon_only is set. Left and Right move focus one item. Returns true when a value changed."""
+    def confirm_button(self, label: str, *, confirm_label: str | None = None, icon: str | None = None, variant: int | None = None, size: int | None = None, timeout: float | None = None) -> bool:
+        """Two step destructive button: the first click morphs it into a confirm state with a countdown, the second click confirms. Returns true once."""
+    def status_button(self, label: str, status: int, *, busy_label: str | None = None, success_label: str | None = None, error_label: str | None = None, icon: str | None = None, variant: int | None = None, size: int | None = None) -> bool:
+        """A button that shows the progress of the work it started: a spinner while busy, then a check or an error."""
+    def status_spinner(self, id: str, status: int, *, size: float | None = None, color: ColorLike | None = None, keep: bool | None = None) -> bool:
+        """Status spinner: a dither ring while the status is busy that resolves when the work ends: it fills to a disc in the success color with a check, or the danger color with a cross, holds it for a moment and dissolves away. It keeps its space throughout. Returns true while it shows something, so an app can stop calling it after a result."""
+    def reactions(self, id: str, items: Sequence[Reaction | Collection[Any]]) -> tuple[int, list[Reaction]]:
+        """Reaction buttons with a count each, as under a message or a post."""
+    def speed_dial(self, id: str, actions: Sequence[SpeedAction | Collection[Any]], *, icon: str | None = None, placement: int | None = None, tooltip: str | None = None) -> int:
+        """A round floating button that fans out a few related actions."""
     def theme_switcher(self, mode: int, with_system: bool) -> tuple[bool, int]:
         """Theme switcher: light, dark and (optionally) system, as a compact icon segmented control. mode is 0 light, 1 dark, 2 system. Light and dark are applied for you; for system call cui_set_theme with the OS setting. Returns true when mode changed."""
     def theme_toggle(self) -> bool:
         """Sun and moon icon button that toggles the theme with a morph."""
-    def data_grid_row(self, row: int) -> bool: ...
-    def data_grid_cell(self) -> None: ...
-    def data_grid_cell_text(self, text: str) -> None: ...
+    def data_grid_row(self, row: int) -> bool:
+        """Starts row `index`. Call it for `first` up to `last` of the scope."""
+    def data_grid_cell(self) -> None:
+        """Starts the next cell of the row; build any component in it."""
+    def data_grid_cell_text(self, text: str) -> None:
+        """The next cell of the row, as text."""
     def data_grid_cell_edit(self, buf: TextBuffer) -> bool:
         """Editable text cell: double click (or Enter on the cursor row) to edit, Enter or clicking away commits, Esc reverts. True when committed."""
     def data_grid_edit(self, buf: TextBuffer) -> bool:
         """The same editable text, inside the current cell (after an avatar, say)."""
     def tree_cell(self, label: str, depth: int, has_children: bool, open: bool, icon: str) -> tuple[bool, bool]:
         """Tree cell: indentation, a disclosure chevron and a label, for tree tables (use it in a table or grid cell). Returns true when *open toggled."""
-    def filter_bar(self, id: str, fields: Sequence[FilterField | Collection[Any]], selected: Sequence[int], search: TextBuffer) -> tuple[bool, list[int]]: ...
+    def filter_bar(self, id: str, fields: Sequence[FilterField | Collection[Any]], selected: Sequence[int], search: TextBuffer) -> tuple[bool, list[int]]:
+        """A search field with one menu per field. `selected` holds a bit mask of the choices of each."""
     def tree_table_row(self) -> int:
         """The next row in view: returns its node, or -1 when done. Then build its cells: cui_tree_table_name first, then cui_data_grid_cell(_text)."""
     def tree_table_name(self, label: str, icon: str) -> None:
         """The first cell: indentation, guides, the chevron, an icon and the name (cut short with a tooltip of the whole name when it does not fit)."""
-    def tree_table_depth(self) -> int: ...
-    def path_bar(self, id: str, segments: Sequence[str], *, icon: str | None = None, text: str | None = None, placeholder: str | None = None, size: int | None = None, width: SizeLike | None = None, menus: bool | None = None, no_edit: bool | None = None) -> PathBarResult: ...
+    def tree_table_depth(self) -> int:
+        """The depth of the row just begun; 0 is the top level."""
+    def path_bar(self, id: str, segments: Sequence[str], *, icon: str | None = None, text: str | None = None, placeholder: str | None = None, size: int | None = None, width: SizeLike | None = None, menus: bool | None = None, no_edit: bool | None = None) -> PathBarResult:
+        """Path bar: a breadcrumb for file and scene paths. Segments are clickable, the last one is the current place. Middle segments that do not fit collapse into a "..." menu. With .menus, the chevron after segment k opens a menu you fill with the children of segment k (cui_path_bar_menu_begin). Click the empty part (or the current segment), or press Ctrl+L, to type a path: Enter submits it, Esc or clicking away cancels."""
     def file_browser(self, id: str, path: TextBuffer, *, width: SizeLike | None = None, height: SizeLike | None = None, filter: str | None = None, folders_only: bool | None = None, hidden: bool | None = None, no_places: bool | None = None, places: Sequence[str] | None = None, max_entries: int | None = None) -> FileBrowserResult:
         """path: the folder shown, yours; the browser writes it as you move around."""
     def file_picker(self, id: str, open: bool, out: TextBuffer, *, title: str | None = None, save: bool | None = None, folders: bool | None = None, start: str | None = None, name: str | None = None, filter: str | None = None, filter_label: str | None = None) -> tuple[bool, bool]:
         """True once, with the chosen path in out, when the dialog is confirmed; *open turns false then, or on Cancel and Esc."""
-    def code_block(self, id: str, code: str, *, lang: str | None = None, title: str | None = None, line_numbers: bool | None = None, highlight_from: int | None = None, highlight_to: int | None = None, max_height: float | None = None, size: float | None = None, no_header: bool | None = None) -> None: ...
-    def json_view(self, id: str, json: str, *, expand_depth: int | None = None, max_height: float | None = None, max_nodes: int | None = None, plain: bool | None = None) -> bool: ...
+    def code_block(self, id: str, code: str, *, lang: str | None = None, title: str | None = None, line_numbers: bool | None = None, highlight_from: int | None = None, highlight_to: int | None = None, max_height: float | None = None, size: float | None = None, no_header: bool | None = None) -> None:
+        """Code block with syntax highlighting (lang: "c", "cpp", "js", "ts", "python", "rust", "go", "json", "shell", "sql", or "text" for none), line numbers, a title bar and a copy button. Long lines scroll sideways."""
+    def json_view(self, id: str, json: str, *, expand_depth: int | None = None, max_height: float | None = None, max_nodes: int | None = None, plain: bool | None = None) -> bool:
+        """JSON viewer: a collapsible tree with typed colors and item counts. Returns false when the text is not valid JSON (and shows the error)."""
     def json_view_selected_path(self, id: str) -> str | None:
         """The node a click selected in the JSON viewer, NULL until one is. Its path is dotted keys with [i] for array items, ["..."] for a key that isn't a plain name, and "" for the root: "items[2].name". Its value is a string's text without the quotes and with its escapes decoded, a number, true, false or null as written, or the JSON text of an object or array. Call them in the same id scope as cui_json_view. Before that call in a frame they answer the selection as of the last frame. The strings are the viewer's own and change with its next call."""
-    def json_view_selected_value(self, id: str) -> str | None: ...
-    def markdown(self, id: str, text: str, *, width: SizeLike | None = None, fit_content: bool | None = None, length: int | None = None, size: float | None = None, color: ColorLike | None = None, streaming: bool | None = None, compact: bool | None = None) -> MarkdownResult: ...
-    def code_editor(self, id: str, buf: TextBuffer, *, lang: str | None = None, width: SizeLike | None = None, height: float | None = None, size: float | None = None, tab_size: int | None = None, use_tabs: bool | None = None, read_only: bool | None = None, no_line_numbers: bool | None = None, autofocus: bool | None = None, placeholder: str | None = None, marks: Sequence[TextMark | Collection[Any]] | None = None) -> CodeEditorResult: ...
+    def json_view_selected_value(self, id: str) -> str | None:
+        """The value of the selected node as text, or None."""
+    def markdown(self, id: str, text: str, *, width: SizeLike | None = None, fit_content: bool | None = None, length: int | None = None, size: float | None = None, color: ColorLike | None = None, streaming: bool | None = None, compact: bool | None = None) -> MarkdownResult:
+        """Markdown view: renders your markdown text (UTF-8) as native content, every frame, without keeping a copy:"""
+    def code_editor(self, id: str, buf: TextBuffer, *, lang: str | None = None, width: SizeLike | None = None, height: float | None = None, size: float | None = None, tab_size: int | None = None, use_tabs: bool | None = None, read_only: bool | None = None, no_line_numbers: bool | None = None, autofocus: bool | None = None, placeholder: str | None = None, marks: Sequence[TextMark | Collection[Any]] | None = None) -> CodeEditorResult:
+        """Edits source code, with line numbers and syntax colors."""
     def code_editor_goto(self, id: str, line: int, column: int) -> None:
         """On the editor's next frame: put the caret at a line and column (1 based), focus the editor and scroll there. Call from the same id scope."""
     def code_editor_select(self, id: str, anchor: int, cursor: int) -> None:
         """On the next frame: select bytes anchor..cursor, focus and scroll there."""
     def code_editor_find(self, id: str, query: str) -> None:
         """Opens the find bar with query and selects the next match (NULL closes)."""
-    def diff_view(self, id: str, old_text: str, new_text: str, *, mode: int | None = None, language: str | None = None, old_title: str | None = None, new_title: str | None = None, current: Ref[int] | None = None, context: int | None = None, no_fold: bool | None = None, ignore_eol: bool | None = None, split_min_width: float | None = None, width: SizeLike | None = None, height: float | None = None, size: float | None = None) -> DiffResult: ...
-    def diff_view_rows(self, id: str, first: int, cap: int) -> tuple[int, list[DiffRow]]: ...
-    def chat_message(self, text: str, *, mine: bool | None = None, author: str | None = None, time: str | None = None, status: str | None = None, grouped: bool | None = None, last_in_group: bool | None = None, avatar: int | None = None, markdown: bool | None = None) -> None: ...
-    def chat_divider(self, label: str) -> None: ...
-    def typing_indicator(self, name: str) -> None: ...
-    def comment(self, id: str, author: str, text: str, *, time: str | None = None, depth: int | None = None, likes: Ref[int] | None = None, liked: Ref[bool] | None = None, edited: bool | None = None, badge: str | None = None) -> int: ...
-    def presence(self, id: str, users: Sequence[PresenceUser | Collection[Any]], max_visible: int, size: float) -> None: ...
-    def image_compare(self, id: str, before: int, after: int, pos: float, *, width: SizeLike | None = None, height: float | None = None, before_label: str | None = None, after_label: str | None = None, aspect: float | None = None) -> tuple[bool, float]: ...
-    def counter(self, id: str, value: float, *, format: str | None = None, size: float | None = None, font: int | None = None, color: ColorLike | None = None, group_thousands: bool | None = None) -> None: ...
-    def ticker(self, id: str, items: Sequence[TickerItem | Collection[Any]], *, speed: float | None = None, height: float | None = None) -> None: ...
-    def heatmap(self, id: str, values: Sequence[float], rows: int, cols: int, *, cell: float | None = None, min: float | None = None, max: float | None = None, color: ColorLike | None = None, format: str | None = None, width: SizeLike | None = None) -> int: ...
-    def calendar_heatmap(self, id: str, start: DateLike, values: Sequence[float], *, cell: float | None = None, color: ColorLike | None = None, format: str | None = None, unit: str | None = None) -> int: ...
-    def treemap(self, id: str, items: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, selected: Ref[int] | None = None) -> int: ...
-    def radar_chart(self, id: str, series: Sequence[Series | Collection[Any]], axes: Sequence[str], *, size: float | None = None, max: float | None = None, format: str | None = None, no_legend: bool | None = None) -> int: ...
-    def funnel(self, id: str, stages: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, color: ColorLike | None = None) -> int: ...
+    def diff_view(self, id: str, old_text: str, new_text: str, *, mode: int | None = None, language: str | None = None, old_title: str | None = None, new_title: str | None = None, current: Ref[int] | None = None, context: int | None = None, no_fold: bool | None = None, ignore_eol: bool | None = None, split_min_width: float | None = None, width: SizeLike | None = None, height: float | None = None, size: float | None = None) -> DiffResult:
+        """Shows what changed between two texts."""
+    def diff_view_rows(self, id: str, first: int, cap: int) -> tuple[int, list[DiffRow]]:
+        """Rows `first` onward of the diff the view last showed. The count is that of all rows."""
+    def chat_message(self, text: str, *, mine: bool | None = None, author: str | None = None, time: str | None = None, status: str | None = None, grouped: bool | None = None, last_in_group: bool | None = None, avatar: int | None = None, markdown: bool | None = None) -> None:
+        """Chat message bubble. Consecutive messages from one person set grouped so they stack tightly and show the avatar once."""
+    def chat_divider(self, label: str) -> None:
+        """A line with a label between messages, such as a date."""
+    def typing_indicator(self, name: str) -> None:
+        """Moving dots that show `name` is typing."""
+    def comment(self, id: str, author: str, text: str, *, time: str | None = None, depth: int | None = None, likes: Ref[int] | None = None, liked: Ref[bool] | None = None, edited: bool | None = None, badge: str | None = None) -> int:
+        """A comment with its author, time, replies indented under it and a like button."""
+    def presence(self, id: str, users: Sequence[PresenceUser | Collection[Any]], max_visible: int, size: float) -> None:
+        """Avatars of the people who are here, with a status ring."""
+    def image_compare(self, id: str, before: int, after: int, pos: float, *, width: SizeLike | None = None, height: float | None = None, before_label: str | None = None, after_label: str | None = None, aspect: float | None = None) -> tuple[bool, float]:
+        """Before and after: drag the divider to compare two images. *pos is 0..1."""
+    def counter(self, id: str, value: float, *, format: str | None = None, size: float | None = None, font: int | None = None, color: ColorLike | None = None, group_thousands: bool | None = None) -> None:
+        """Odometer: a number whose digits roll to their new values."""
+    def ticker(self, id: str, items: Sequence[TickerItem | Collection[Any]], *, speed: float | None = None, height: float | None = None) -> None:
+        """Items that scroll past."""
+    def heatmap(self, id: str, values: Sequence[float], rows: int, cols: int, *, cell: float | None = None, min: float | None = None, max: float | None = None, color: ColorLike | None = None, format: str | None = None, width: SizeLike | None = None) -> int:
+        """Heatmap: a rows x cols matrix (values[row * cols + col]) in five steps from the empty surface to the accent, with the range and a Less / More key below."""
+    def calendar_heatmap(self, id: str, start: DateLike, values: Sequence[float], *, cell: float | None = None, color: ColorLike | None = None, format: str | None = None, unit: str | None = None) -> int:
+        """Calendar heatmap: one cell per day from start, weeks as columns, in five levels, with month and weekday labels and a Less / More legend."""
+    def treemap(self, id: str, items: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, selected: Ref[int] | None = None) -> int:
+        """Rectangles sized by value. Returns the index of the one clicked, or -1."""
+    def radar_chart(self, id: str, series: Sequence[Series | Collection[Any]], axes: Sequence[str], *, size: float | None = None, max: float | None = None, format: str | None = None, no_legend: bool | None = None) -> int:
+        """Radar chart: series over shared axes (series[i].values[axis]), light fills with crisp outlines on hairline rings. The last series shows its points, or the one nearest the pointer, with a chip of the hovered value."""
+    def funnel(self, id: str, stages: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, color: ColorLike | None = None) -> int:
+        """Funnel: stages narrowing by value, with the conversion between them."""
     def sankey(self, id: str, nodes: Sequence[str], links: Sequence[SankeyLink | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, node_width: float | None = None, node_colors: Sequence[ColorLike] | None = None) -> int:
         """Returns the clicked node index, node_count + the clicked input link index, or -1."""
-    def waffle(self, id: str, items: Sequence[VizItem | Collection[Any]], *, cell: float | None = None, columns: int | None = None, rows: int | None = None, format: str | None = None) -> int: ...
-    def split_bar(self, id: str, items: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, no_legend: bool | None = None) -> int: ...
-    def bar_list(self, id: str, items: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, format: str | None = None, max_rows: int | None = None, keep_order: bool | None = None, color: ColorLike | None = None) -> int: ...
-    def activity_rings(self, id: str, rings: Sequence[VizItem | Collection[Any]], *, size: float | None = None, thickness: float | None = None, center: str | None = None, caption: str | None = None, legend: bool | None = None) -> int: ...
-    def scatter_chart(self, id: str, series: Sequence[ScatterSeries | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, x_label: str | None = None, y_label: str | None = None, x_format: str | None = None, y_format: str | None = None, no_legend: bool | None = None) -> int: ...
-    def radial_gauge(self, id: str, value: float, min: float, max: float, *, label: str | None = None, format: str | None = None, unit: str | None = None, size: float | None = None, sweep: float | None = None, bands: Sequence[GaugeBand | Collection[Any]] | None = None, ticks: int | None = None, target: float | None = None, show_target: bool | None = None, no_needle: bool | None = None, style: int | None = None, detail: str | None = None, color: ColorLike | None = None) -> None: ...
+    def waffle(self, id: str, items: Sequence[VizItem | Collection[Any]], *, cell: float | None = None, columns: int | None = None, rows: int | None = None, format: str | None = None) -> int:
+        """Waffle: a 10 x 10 grid of squares split by share, with a legend."""
+    def split_bar(self, id: str, items: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, format: str | None = None, no_legend: bool | None = None) -> int:
+        """Split bar: one bar split into parts, with a legend of values and shares."""
+    def bar_list(self, id: str, items: Sequence[VizItem | Collection[Any]], *, width: SizeLike | None = None, format: str | None = None, max_rows: int | None = None, keep_order: bool | None = None, color: ColorLike | None = None) -> int:
+        """Bar list: ranked horizontal bars. Rows are keyed by label, so when the values change the bars grow and the rows slide to their new rank."""
+    def activity_rings(self, id: str, rings: Sequence[VizItem | Collection[Any]], *, size: float | None = None, thickness: float | None = None, center: str | None = None, caption: str | None = None, legend: bool | None = None) -> int:
+        """Activity rings: concentric progress rings; values past 1 keep winding."""
+    def scatter_chart(self, id: str, series: Sequence[ScatterSeries | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, x_label: str | None = None, y_label: str | None = None, x_format: str | None = None, y_format: str | None = None, no_legend: bool | None = None) -> int:
+        """Points on two axes, with an optional third value as the size of each bubble."""
+    def radial_gauge(self, id: str, value: float, min: float, max: float, *, label: str | None = None, format: str | None = None, unit: str | None = None, size: float | None = None, sweep: float | None = None, bands: Sequence[GaugeBand | Collection[Any]] | None = None, ticks: int | None = None, target: float | None = None, show_target: bool | None = None, no_needle: bool | None = None, style: int | None = None, detail: str | None = None, color: ColorLike | None = None) -> None:
+        """One value on an arc, for dashboards: load, speed, temperature, a score against a goal. The number is the hero; the arc around it says how full."""
     def candlestick(self, id: str, candles: Sequence[Candle | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, labels: Sequence[str] | None = None, format: str | None = None, overlays: Sequence[Series | Collection[Any]] | None = None, no_volume: bool | None = None, ohlc: bool | None = None, up: ColorLike | None = None, down: ColorLike | None = None) -> int:
         """Returns the candle under the crosshair (pointer or keys), or -1."""
     def shimmer_text(self, text: str, *, font: int | None = None, size: float | None = None, color: ColorLike | None = None, width: SizeLike | None = None, nowrap: bool | None = None, speed: float | None = None, delay: float | None = None, caret: bool | None = None) -> None:
@@ -2373,82 +2554,133 @@ class _GenContext:
         """One word at a time; the next one rolls up into place and the width follows."""
     def number_roll(self, id: str, text: str, *, font: int | None = None, size: float | None = None, color: ColorLike | None = None, width: SizeLike | None = None, nowrap: bool | None = None, speed: float | None = None, delay: float | None = None, caret: bool | None = None) -> None:
         """A figure whose changed digits roll into place: up when the value rises, down when it falls, a beat apart from the left; unchanged characters stay still. Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
-    def gradient_text(self, text: str, *, font: int | None = None, size: float | None = None, from_: ColorLike | None = None, to: ColorLike | None = None, animate: bool | None = None, width: SizeLike | None = None) -> None: ...
-    def loader(self, *, style: int | None = None, size: float | None = None, color: ColorLike | None = None) -> None: ...
-    def dock_item(self, icon: str, label: str, *, color: ColorLike | None = None, running: bool | None = None, badge: int | None = None) -> bool: ...
-    def dock_separator(self) -> None: ...
-    def tab_bar(self, id: str, items: Sequence[TabBarItem | Collection[Any]], selected: int, *, width: SizeLike | None = None, labels_on_selected_only: bool | None = None) -> tuple[bool, int]: ...
-    def control_tile(self, label: str, on: bool, *, icon: str | None = None, detail: str | None = None, color: ColorLike | None = None, width: SizeLike | None = None, wide: bool | None = None) -> tuple[bool, bool]: ...
-    def waveform(self, id: str, peaks: Sequence[float], progress: float, *, width: SizeLike | None = None, height: float | None = None, bar: float | None = None, gap: float | None = None, color: ColorLike | None = None) -> tuple[bool, float]: ...
-    def now_playing(self, id: str, np: NowPlaying | Collection[Any], *, width: SizeLike | None = None, compact: bool | None = None) -> tuple[int, NowPlaying]: ...
-    def tool_call(self, id: str, name: str, *, status: int | None = None, icon: str | None = None, detail: str | None = None, input: str | None = None, output: str | None = None, seconds: float | None = None) -> None: ...
-    def agent_plan(self, id: str, steps: Sequence[PlanStep | Collection[Any]], *, title: str | None = None) -> int: ...
-    def agent_status(self, text: str, *, status: int | None = None, seconds: float | None = None, icon: str | None = None) -> None: ...
-    def source_list(self, id: str, sources: Sequence[Source | Collection[Any]]) -> int: ...
-    def citation(self, number: int, source: Source | Collection[Any]) -> bool: ...
-    def context_meter(self, id: str, used: float, limit: float, *, parts: Sequence[VizItem | Collection[Any]] | None = None, unit: str | None = None) -> None: ...
-    def response_actions(self, id: str, *, copy_text: str | None = None, vote: Ref[int] | None = None, no_regenerate: bool | None = None, no_share: bool | None = None) -> int: ...
-    def prompt_suggestions(self, id: str, items: Sequence[PromptSuggestion | Collection[Any]], *, columns: int | None = None) -> int: ...
+    def gradient_text(self, text: str, *, font: int | None = None, size: float | None = None, from_: ColorLike | None = None, to: ColorLike | None = None, animate: bool | None = None, width: SizeLike | None = None) -> None:
+        """Text painted with a gradient from one color to another; animate makes it drift."""
+    def loader(self, *, style: int | None = None, size: float | None = None, color: ColorLike | None = None) -> None:
+        """Animated indicators for work in progress, in five styles."""
+    def dock_item(self, icon: str, label: str, *, color: ColorLike | None = None, running: bool | None = None, badge: int | None = None) -> bool:
+        """One icon of a `dock`. True when clicked."""
+    def dock_separator(self) -> None:
+        """A line between dock items."""
+    def tab_bar(self, id: str, items: Sequence[TabBarItem | Collection[Any]], selected: int, *, width: SizeLike | None = None, labels_on_selected_only: bool | None = None) -> tuple[bool, int]:
+        """A floating bar of icon tabs, as at the bottom of a phone app."""
+    def control_tile(self, label: str, on: bool, *, icon: str | None = None, detail: str | None = None, color: ColorLike | None = None, width: SizeLike | None = None, wide: bool | None = None) -> tuple[bool, bool]:
+        """Control tile: a large toggle with an icon, a label and a state line."""
+    def waveform(self, id: str, peaks: Sequence[float], progress: float, *, width: SizeLike | None = None, height: float | None = None, bar: float | None = None, gap: float | None = None, color: ColorLike | None = None) -> tuple[bool, float]:
+        """Waveform: bars from peaks (0..1). With progress, the played part is colored and clicking or dragging seeks; returns true when it did."""
+    def now_playing(self, id: str, np: NowPlaying | Collection[Any], *, width: SizeLike | None = None, compact: bool | None = None) -> tuple[int, NowPlaying]:
+        """A media player card. Returns `PLAYER_*` flags and the new state."""
+    def tool_call(self, id: str, name: str, *, status: int | None = None, icon: str | None = None, detail: str | None = None, input: str | None = None, output: str | None = None, seconds: float | None = None) -> None:
+        """One tool an agent called, with its status, input and output."""
+    def agent_plan(self, id: str, steps: Sequence[PlanStep | Collection[Any]], *, title: str | None = None) -> int:
+        """The steps of an agent's plan with their status. Returns the index of the one clicked, or -1."""
+    def agent_status(self, text: str, *, status: int | None = None, seconds: float | None = None, icon: str | None = None) -> None:
+        """Agent status pill: what the agent is doing right now and for how long."""
+    def source_list(self, id: str, sources: Sequence[Source | Collection[Any]]) -> int:
+        """Cards of the sources used. Returns the index of the one clicked, or -1."""
+    def citation(self, number: int, source: Source | Collection[Any]) -> bool:
+        """A numbered reference in a text; hover shows the source. True when clicked."""
+    def context_meter(self, id: str, used: float, limit: float, *, parts: Sequence[VizItem | Collection[Any]] | None = None, unit: str | None = None) -> None:
+        """Context meter: a small ring of how full the context is; hover for a breakdown. It turns amber past 80% and red past 95%."""
+    def response_actions(self, id: str, *, copy_text: str | None = None, vote: Ref[int] | None = None, no_regenerate: bool | None = None, no_share: bool | None = None) -> int:
+        """Copy, retry and rate buttons under an answer. Returns `RESPONSE_*` flags."""
+    def prompt_suggestions(self, id: str, items: Sequence[PromptSuggestion | Collection[Any]], *, columns: int | None = None) -> int:
+        """Prompts to start from. Returns the index of the one clicked, or -1."""
     def model_picker(self, id: str, models: Sequence[Model | Collection[Any]], selected: int, *, ghost: bool | None = None, placement: int | None = None) -> tuple[bool, int]:
         """Enter selects the highlighted model only while the menu is open and enabled."""
-    def chat_composer(self, id: str, buf: TextBuffer, *, placeholder: str | None = None, busy: bool | None = None, attachments: Sequence[str] | None = None, removed: Ref[int] | None = None, models: Sequence[Model | Collection[Any]] | None = None, model: Ref[int] | None = None, max_lines: int | None = None, width: SizeLike | None = None, mic: bool | None = None, recording: bool | None = None, levels: Sequence[float] | None = None, record_seconds: float | None = None) -> int: ...
+    def chat_composer(self, id: str, buf: TextBuffer, *, placeholder: str | None = None, busy: bool | None = None, attachments: Sequence[str] | None = None, removed: Ref[int] | None = None, models: Sequence[Model | Collection[Any]] | None = None, model: Ref[int] | None = None, max_lines: int | None = None, width: SizeLike | None = None, mic: bool | None = None, recording: bool | None = None, levels: Sequence[float] | None = None, record_seconds: float | None = None) -> int:
+        """A message field with its buttons. Returns `COMPOSER_*` flags."""
     @deprecated("use the voice session (cui_voice_session), the voice waveform (cui_voice_wave) or the composer's recorder instead.")
-    def voice_orb(self, id: str, state: int, level: float, *, size: float | None = None, color: ColorLike | None = None) -> bool: ...
-    def voice_wave(self, id: str, levels: Sequence[float], *, clip: bool | None = None, progress: Ref[float] | None = None, owners: Sequence[int] | None = None, owner: int | None = None, color: ColorLike | None = None, pitch: float | None = None, step: float | None = None, width: SizeLike | None = None) -> bool: ...
-    def voice_note(self, id: str, note: VoiceNote | Collection[Any], *, mine: bool | None = None, width: SizeLike | None = None) -> tuple[int, VoiceNote]: ...
-    def voice_session(self, id: str, state: int, levels: Sequence[float], *, owners: Sequence[int] | None = None, label: str | None = None, transcript: str | None = None, upcoming: str | None = None, speaker: int | None = None, you: str | None = None, assistant: str | None = None, muted: Ref[bool] | None = None, no_end: bool | None = None, width: SizeLike | None = None) -> int: ...
+    def voice_orb(self, id: str, state: int, level: float, *, size: float | None = None, color: ColorLike | None = None) -> bool:
+        """Deprecated: use the voice session (cui_voice_session), the voice waveform (cui_voice_wave) or the composer's recorder instead. Kept so existing code builds; it gets no new features. Voice orb: a living shape for voice modes. level is the input or output loudness (0..1). Returns true when clicked."""
+    def voice_wave(self, id: str, levels: Sequence[float], *, clip: bool | None = None, progress: Ref[float] | None = None, owners: Sequence[int] | None = None, owner: int | None = None, color: ColorLike | None = None, pitch: float | None = None, step: float | None = None, width: SizeLike | None = None) -> bool:
+        """A strip of dots that shows the level of a voice, or a clip with its played part."""
+    def voice_note(self, id: str, note: VoiceNote | Collection[Any], *, mine: bool | None = None, width: SizeLike | None = None) -> tuple[int, VoiceNote]:
+        """A recorded message in a bubble, with play and pause, its waveform as the seek bar, the time and a speed chip."""
+    def voice_session(self, id: str, state: int, levels: Sequence[float], *, owners: Sequence[int] | None = None, label: str | None = None, transcript: str | None = None, upcoming: str | None = None, speaker: int | None = None, you: str | None = None, assistant: str | None = None, muted: Ref[bool] | None = None, no_end: bool | None = None, width: SizeLike | None = None) -> int:
+        """The panel of a spoken conversation. Returns `VOICE_SESSION_*` flags."""
     def week_calendar(self, id: str, week_start: DateLike, events: Sequence[CalEvent | Collection[Any]], *, start_hour: float | None = None, end_hour: float | None = None, hour_height: float | None = None, height: SizeLike | None = None, read_only: bool | None = None, plain: bool | None = None) -> tuple[int, list[CalEvent]]:
         """Returns the activated event index or -1. Read-only events still activate. Pointer activation requires staying within the drag threshold through release. A drag ends when the event list shrinks, the calendar is disabled or `read_only` changes; moving the event again takes a new press."""
-    def month_calendar(self, id: str, month: DateLike, events: Sequence[MonthEvent | Collection[Any]], *, selected: Ref[datetime.date | None] | None = None, first_weekday: int | None = None, cell_height: float | None = None, month_names: Sequence[str] | None = None, day_names: Sequence[str] | None = None, hour12: bool | None = None, today: DateLike | None = None) -> tuple[MonthResult, datetime.date | None]: ...
+    def month_calendar(self, id: str, month: DateLike, events: Sequence[MonthEvent | Collection[Any]], *, selected: Ref[datetime.date | None] | None = None, first_weekday: int | None = None, cell_height: float | None = None, month_names: Sequence[str] | None = None, day_names: Sequence[str] | None = None, hour12: bool | None = None, today: DateLike | None = None) -> tuple[MonthResult, datetime.date | None]:
+        """A month grid with the events of each day, for schedules and planners."""
     def gantt(self, id: str, tasks: Sequence[GanttTask | Collection[Any]], origin: DateLike, days: int, *, day_width: float | None = None, row_height: float | None = None, height: SizeLike | None = None, today: int | None = None, read_only: bool | None = None, plain: bool | None = None) -> tuple[int, list[GanttTask]]:
         """Returns the activated task index or -1. Read-only tasks still activate. A drag ends when the task list shrinks, the chart is disabled or `read_only` changes; moving the bar again takes a new press."""
-    def confirm_popover(self, id: str, *, title: str | None = None, description: str | None = None, confirm_label: str | None = None, cancel_label: str | None = None, danger: bool | None = None, placement: int | None = None) -> bool: ...
-    def expandable_text(self, id: str, text: str, *, lines: int | None = None, size: float | None = None, color: ColorLike | None = None, fade_to: ColorLike | None = None) -> bool: ...
-    def toc(self, scroll_id: str, items: Sequence[TocItem | Collection[Any]]) -> int: ...
-    def toc_anchor(self, anchor: str) -> None: ...
-    def banner(self, text: str, open: bool, *, tone: int | None = None, icon: str | None = None, action: str | None = None, dismissible: bool | None = None) -> tuple[bool, bool]: ...
-    def countdown(self, id: str, seconds_left: float, *, hide_days: bool | None = None, compact: bool | None = None) -> None: ...
-    def checklist(self, id: str, steps: Sequence[CheckStep | Collection[Any]], *, title: str | None = None, description: str | None = None) -> tuple[int, list[CheckStep]]: ...
+    def confirm_popover(self, id: str, *, title: str | None = None, description: str | None = None, confirm_label: str | None = None, cancel_label: str | None = None, danger: bool | None = None, placement: int | None = None) -> bool:
+        """A small question anchored to the previous component. `popover_open(id)` opens it. Returns True when confirmed."""
+    def expandable_text(self, id: str, text: str, *, lines: int | None = None, size: float | None = None, color: ColorLike | None = None, fade_to: ColorLike | None = None) -> bool:
+        """Text clamped to a few lines with a fade and Show more / Show less."""
+    def toc(self, scroll_id: str, items: Sequence[TocItem | Collection[Any]]) -> int:
+        """Links to the headings of a scroll area. Returns the index of the one in view."""
+    def toc_anchor(self, anchor: str) -> None:
+        """Marks the place in the scroll area that a `TocItem` points to."""
+    def banner(self, text: str, open: bool, *, tone: int | None = None, icon: str | None = None, action: str | None = None, dismissible: bool | None = None) -> tuple[bool, bool]:
+        """Announcement banner across the top of a view. Collapses smoothly when dismissed (*open becomes false). Returns true when the action is clicked."""
+    def countdown(self, id: str, seconds_left: float, *, hide_days: bool | None = None, compact: bool | None = None) -> None:
+        """Countdown: days, hours, minutes and seconds as tiles whose digits roll."""
+    def checklist(self, id: str, steps: Sequence[CheckStep | Collection[Any]], *, title: str | None = None, description: str | None = None) -> tuple[int, list[CheckStep]]:
+        """A card with a progress ring and steps; the first unfinished step opens to show its description and action button."""
     def multi_select(self, id: str, items: Sequence[str], selected: Sequence[bool], *, label: str | None = None, placeholder: str | None = None, icons: Sequence[str] | None = None, searchable: bool | None = None, max_chips: int | None = None, width: SizeLike | None = None) -> tuple[bool, list[bool]]:
         """A disabled or closing list ignores Enter and Space."""
     def range_calendar(self, id: str, range: DateRange | Collection[Any], months: int) -> tuple[bool, DateRange]:
         """One or two months side by side; click a start and an end."""
-    def date_range_picker(self, id: str, range: DateRange | Collection[Any], *, label: str | None = None, placeholder: str | None = None, width: SizeLike | None = None, no_presets: bool | None = None) -> tuple[bool, DateRange]: ...
-    def time_picker(self, id: str, hour: int, minute: int, *, label: str | None = None, twelve_hour: bool | None = None, minute_step: int | None = None, width: SizeLike | None = None) -> tuple[bool, int, int]: ...
-    def wheel_picker(self, id: str, items: Sequence[str], index: int, *, rows: int | None = None, width: SizeLike | None = None, loop: bool | None = None, join_left: bool | None = None, join_right: bool | None = None) -> tuple[bool, int]: ...
+    def date_range_picker(self, id: str, range: DateRange | Collection[Any], *, label: str | None = None, placeholder: str | None = None, width: SizeLike | None = None, no_presets: bool | None = None) -> tuple[bool, DateRange]:
+        """A field that opens a calendar to pick the first and last day."""
+    def time_picker(self, id: str, hour: int, minute: int, *, label: str | None = None, twelve_hour: bool | None = None, minute_step: int | None = None, width: SizeLike | None = None) -> tuple[bool, int, int]:
+        """Time picker: a field that opens hour and minute columns. hour is 0..23."""
+    def wheel_picker(self, id: str, items: Sequence[str], index: int, *, rows: int | None = None, width: SizeLike | None = None, loop: bool | None = None, join_left: bool | None = None, join_right: bool | None = None) -> tuple[bool, int]:
+        """join_left / join_right square off the selection band so wheels placed side by side share one continuous band."""
     def time_dial(self, id: str, hour: int, minute: int, size: float) -> tuple[bool, int, int]:
         """Time dial: a clock face. Drag the hand to set hours, then minutes."""
-    def ruler_slider(self, label: str, value: float, min: float, max: float, *, step: float | None = None, major_every: int | None = None, spacing: float | None = None, format: str | None = None, unit: str | None = None, width: SizeLike | None = None) -> tuple[bool, float]: ...
-    def histogram_slider(self, label: str, bins: Sequence[float], lo: float, hi: float, min: float, max: float, *, height: float | None = None, format: str | None = None) -> tuple[bool, float, float]: ...
-    def knob(self, id: str, value: float, min: float, max: float, *, label: str | None = None, format: str | None = None, unit: str | None = None, size: float | None = None, step: float | None = None, reset: float | None = None, bipolar: bool | None = None, log_scale: bool | None = None, hide_value: bool | None = None, disabled: bool | None = None, color: ColorLike | None = None) -> tuple[bool, float]: ...
-    def fader(self, id: str, value: float, min: float, max: float, *, label: str | None = None, format: str | None = None, unit: str | None = None, length: float | None = None, horizontal: bool | None = None, step: float | None = None, reset: float | None = None, ticks: Sequence[float] | None = None, meter: Sequence[float] | None = None, hide_value: bool | None = None, disabled: bool | None = None) -> tuple[bool, float]: ...
+    def ruler_slider(self, label: str, value: float, min: float, max: float, *, step: float | None = None, major_every: int | None = None, spacing: float | None = None, format: str | None = None, unit: str | None = None, width: SizeLike | None = None) -> tuple[bool, float]:
+        """Ruler slider: a tape measure that slides under a fixed marker, with momentum and snapping to step."""
+    def histogram_slider(self, label: str, bins: Sequence[float], lo: float, hi: float, min: float, max: float, *, height: float | None = None, format: str | None = None) -> tuple[bool, float, float]:
+        """Range slider over a histogram of the data it filters."""
+    def knob(self, id: str, value: float, min: float, max: float, *, label: str | None = None, format: str | None = None, unit: str | None = None, size: float | None = None, step: float | None = None, reset: float | None = None, bipolar: bool | None = None, log_scale: bool | None = None, hide_value: bool | None = None, disabled: bool | None = None, color: ColorLike | None = None) -> tuple[bool, float]:
+        """Knob, fader and level meter: the controls of audio, synth and mixer panels."""
+    def fader(self, id: str, value: float, min: float, max: float, *, label: str | None = None, format: str | None = None, unit: str | None = None, length: float | None = None, horizontal: bool | None = None, step: float | None = None, reset: float | None = None, ticks: Sequence[float] | None = None, meter: Sequence[float] | None = None, hide_value: bool | None = None, disabled: bool | None = None) -> tuple[bool, float]:
+        """A vertical slider, as on a mixing desk."""
     def level_meter(self, id: str, levels: Sequence[float], *, min_db: float | None = None, max_db: float | None = None, length: float | None = None, thickness: float | None = None, horizontal: bool | None = None, scale: bool | None = None, segmented: bool | None = None, hold: float | None = None, decay: float | None = None) -> bool:
         """Returns true when the clip light was clicked to clear it."""
-    def signature_pad(self, id: str, *, width: SizeLike | None = None, height: float | None = None, placeholder: str | None = None, ink: ColorLike | None = None) -> bool: ...
-    def signature_points(self, id: str) -> tuple[int, list[Vec2], list[int]]: ...
-    def signature_clear(self, id: str) -> None: ...
-    def dropzone(self, id: str, *, title: str | None = None, description: str | None = None, icon: str | None = None, accept: str | None = None, height: float | None = None, width: SizeLike | None = None, compact: bool | None = None) -> int: ...
+    def signature_pad(self, id: str, *, width: SizeLike | None = None, height: float | None = None, placeholder: str | None = None, ink: ColorLike | None = None) -> bool:
+        """Signature pad: draw with the mouse or a pen. The strokes are kept for you; read them with cui_signature_points (stroke_ends[i] is one past the last point of stroke i)."""
+    def signature_points(self, id: str) -> tuple[int, list[Vec2], list[int]]:
+        """The strokes: the number of points, the points, and how many belong to each stroke."""
+    def signature_clear(self, id: str) -> None:
+        """Clears the pad."""
+    def dropzone(self, id: str, *, title: str | None = None, description: str | None = None, icon: str | None = None, accept: str | None = None, height: float | None = None, width: SizeLike | None = None, compact: bool | None = None) -> int:
+        """Dropzone: drop files from the OS, or click to browse. Returns the number of files dropped on it this frame (read them with cui_dropped_file), -1 when clicked (open a file dialog), 0 otherwise. accept filters by extension, e.g. "png;jpg;pdf"."""
     def avatar_upload(self, id: str, name: str, image: int, size: float) -> tuple[int, int]:
         """Avatar upload: a round avatar that takes a dropped image, with a camera badge on hover. Returns 1 when *image changed, -1 when clicked (browse), 0 otherwise. A dropped image is loaded with cui_image_load."""
-    def inline_edit(self, id: str, buf: TextBuffer, *, font: int | None = None, size: float | None = None, placeholder: str | None = None, width: SizeLike | None = None) -> int: ...
-    def scrub(self, label: str, value: float, min: float, max: float, *, step: float | None = None, format: str | None = None, suffix: str | None = None, icon: str | None = None, width: SizeLike | None = None) -> tuple[bool, float]: ...
-    def money_input(self, id: str, value: float, *, label: str | None = None, symbol: str | None = None, code: str | None = None, decimals: int | None = None, width: SizeLike | None = None, hint: str | None = None) -> tuple[bool, float]: ...
-    def shortcut_recorder(self, id: str, combo: KeyCombo | Collection[Any], *, placeholder: str | None = None, width: SizeLike | None = None) -> tuple[bool, KeyCombo]: ...
-    def shortcut_label(self, combo: KeyCombo | Collection[Any]) -> str | None: ...
-    def node_input(self, pin_id: int, label: str, *, type: int | None = None) -> bool: ...
-    def node_output(self, pin_id: int, label: str, *, type: int | None = None) -> bool: ...
+    def inline_edit(self, id: str, buf: TextBuffer, *, font: int | None = None, size: float | None = None, placeholder: str | None = None, width: SizeLike | None = None) -> int:
+        """Inline edit: text that turns into a field in place. Click (or Enter when focused) to edit, Enter or clicking away saves, Esc cancels. Returns CUI_CHANGED when an edit is committed."""
+    def scrub(self, label: str, value: float, min: float, max: float, *, step: float | None = None, format: str | None = None, suffix: str | None = None, icon: str | None = None, width: SizeLike | None = None) -> tuple[bool, float]:
+        """Scrub field: drag sideways anywhere on it to change the value (Shift for fine steps), or click to type a number. Arrow keys step when focused."""
+    def money_input(self, id: str, value: float, *, label: str | None = None, symbol: str | None = None, code: str | None = None, decimals: int | None = None, width: SizeLike | None = None, hint: str | None = None) -> tuple[bool, float]:
+        """Money field: shows the amount with thousands separators, edits as plain digits, keeps a fixed number of decimals."""
+    def shortcut_recorder(self, id: str, combo: KeyCombo | Collection[Any], *, placeholder: str | None = None, width: SizeLike | None = None) -> tuple[bool, KeyCombo]:
+        """Click it and press keys to record a combination. Backspace clears, Escape cancels."""
+    def shortcut_label(self, combo: KeyCombo | Collection[Any]) -> str | None:
+        """The combination as text, such as `Ctrl Shift K`."""
+    def node_input(self, pin_id: int, label: str, *, type: int | None = None) -> bool:
+        """A row with a pin on the left (input) or right (output). type picks the pin color from the series palette and limits links to pins of the same type (0 connects to anything). Returns true when the pin has a link."""
+    def node_output(self, pin_id: int, label: str, *, type: int | None = None) -> bool:
+        """A row with a pin on the left (input) or right (output). type picks the pin color from the series palette and limits links to pins of the same type (0 connects to anything). Returns true when the pin has a link."""
     def node_link(self, link_id: int, from_pin: int, to_pin: int) -> bool:
         """A link from an output pin to an input pin. Returns true while it is selected."""
     def node_link_created(self) -> tuple[bool, int, int]:
         """What the user did this frame, one event per call; call them after cui_node_editor_begin (and up to the end of the frame)."""
-    def node_link_removed(self) -> tuple[bool, int]: ...
-    def node_deleted(self) -> tuple[bool, int]: ...
+    def node_link_removed(self) -> tuple[bool, int]:
+        """True once for each link the user deleted, with its id."""
+    def node_deleted(self) -> tuple[bool, int]:
+        """True once for each node the user deleted, with its id."""
     def board_selected(self, item_id: int) -> bool:
         """Inside a board: the item is selected."""
-    def board_link(self, link_id: int, from_item: int, to_item: int, *, path: int | None = None, dash: int | None = None, start_cap: int | None = None, end_cap: int | None = None, label: str | None = None, label_edit: TextBuffer | None = None, width: float | None = None, color: ColorLike | None = None, tone: int | None = None) -> bool: ...
+    def board_link(self, link_id: int, from_item: int, to_item: int, *, path: int | None = None, dash: int | None = None, start_cap: int | None = None, end_cap: int | None = None, label: str | None = None, label_edit: TextBuffer | None = None, width: float | None = None, color: ColorLike | None = None, tone: int | None = None) -> bool:
+        """A line between two items, drawn under them. Returns true while it is selected."""
     def board_item_deleted(self) -> tuple[bool, int]:
         """What the user deleted, one id per call; call them right after cui_board_begin. Delete is weighed against the frame it was pressed in (its items, their locks and its lines) and reported in the next one. Deleting an item also removes its lines."""
-    def board_link_removed(self) -> tuple[bool, int]: ...
+    def board_link_removed(self) -> tuple[bool, int]:
+        """True once for each link the user deleted, with its id."""
     def board_label_changed(self) -> tuple[bool, int]:
         """A line whose `label_edit` was changed and kept, one per call, reported in the frame after; call it right after cui_board_begin, like the events below."""
     def board_link_created(self) -> tuple[bool, int, int]:
@@ -2457,121 +2689,192 @@ class _GenContext:
         """A line pulled from an item's handle and dropped on the empty canvas at (*x, *y), canvas points: the place for a new item joined to it."""
     def board_activated(self) -> tuple[bool, int, float, float]:
         """An item double-clicked or given Enter, with (*x, *y) the canvas point clicked (its centre for Enter), reported in the frame after; *item_id -1 for a double click on the empty canvas: the place for a new item."""
-    def toolbar_button(self, icon: str, *, label: str | None = None, tooltip: str | None = None, shortcut: str | None = None, toggle: Ref[bool] | None = None, disabled: bool | None = None, tone: int | None = None, flyout: bool | None = None) -> bool: ...
-    def toolbar_separator(self) -> None: ...
-    def toolbar_spacer(self) -> None: ...
-    def toolbar_radio(self, id: str, icons: Sequence[str], index: int, *, labels: Sequence[str] | None = None) -> tuple[bool, int]: ...
+    def toolbar_button(self, icon: str, *, label: str | None = None, tooltip: str | None = None, shortcut: str | None = None, toggle: Ref[bool] | None = None, disabled: bool | None = None, tone: int | None = None, flyout: bool | None = None) -> bool:
+        """One icon button of a toolbar. True when clicked."""
+    def toolbar_separator(self) -> None:
+        """A line between toolbar buttons."""
+    def toolbar_spacer(self) -> None:
+        """pushes the following items to the right"""
+    def toolbar_radio(self, id: str, icons: Sequence[str], index: int, *, labels: Sequence[str] | None = None) -> tuple[bool, int]:
+        """An inset set of icons of which one is on, like a segmented control. Left and Right move the choice. Returns true when *index changed. In the overflow menu each icon is an item named by its label."""
     def toolbar_primary(self, icon: str, *, label: str | None = None, tooltip: str | None = None, shortcut: str | None = None, toggle: Ref[bool] | None = None, disabled: bool | None = None, tone: int | None = None, flyout: bool | None = None) -> bool:
         """The main action at the end of a grouped toolbar: a larger button filled with the text color."""
     def toolbar_cycle(self, id: str, items: Sequence[str], index: int, *, label: str | None = None, tooltip: str | None = None, shortcut: str | None = None, toggle: Ref[bool] | None = None, disabled: bool | None = None, tone: int | None = None, flyout: bool | None = None) -> tuple[bool, int]:
         """A small picker that steps through its choices on each click ("1x", "2x", "4x"). Returns true when *index changed."""
     def flyout_mark(self) -> None:
         """A small triangle in the corner of the previous component (at the end side) that says it opens a flyout or a menu. Any button can take it."""
-    def status_bar_spacer(self) -> None: ...
+    def status_bar_spacer(self) -> None:
+        """Pushes the items that follow to the right."""
     def status_bar_text(self, text: str, *, icon: str | None = None, tone: int | None = None, tooltip: str | None = None, disabled: bool | None = None) -> None:
         """A message; `tone` colors its icon."""
     def status_bar_item(self, label: str, *, icon: str | None = None, tone: int | None = None, tooltip: str | None = None, disabled: bool | None = None) -> bool:
         """A small clickable item ("Ln 12, Col 4", "UTF-8"). Returns true when clicked."""
-    def status_bar_progress(self, value: float, *, label: str | None = None, indeterminate: bool | None = None, width: float | None = None) -> None: ...
-    def doc_tabs(self, id: str, tabs: Sequence[DocTab | Collection[Any]], selected: int, *, shortcuts: bool | None = None, no_close: bool | None = None, no_reorder: bool | None = None) -> tuple[DocTabsResult, int]: ...
+    def status_bar_progress(self, value: float, *, label: str | None = None, indeterminate: bool | None = None, width: float | None = None) -> None:
+        """A small progress bar with an optional label. value is 0..1."""
+    def doc_tabs(self, id: str, tabs: Sequence[DocTab | Collection[Any]], selected: int, *, shortcuts: bool | None = None, no_close: bool | None = None, no_reorder: bool | None = None) -> tuple[DocTabsResult, int]:
+        """Closable tabs for open documents that can be dragged into a new order, as in an editor."""
     def dock_save(self, id: str, buf: TextBuffer) -> int:
         """Saved layout: one line, e.g.     dock1 h0.22([*Scene tree,Assets],v0.7([*Viewport],[*Log,-Console])) h splits side by side and v stacks, the number is the first child's share, [..] is a leaf's tabs in order, * the selected tab, - a closed panel; a backslash escapes , [ ] ( ) and itself in names. cui_dock_save returns the full length (as snprintf does) and writes what fits, or 0 when there is no layout. cui_dock_load replaces the layout (and sets each panel's *open from it on its next frame); names it does not know yet are kept for when they appear. Malformed text returns false and changes nothing."""
-    def dock_load(self, id: str, text: str) -> bool: ...
+    def dock_load(self, id: str, text: str) -> bool:
+        """Restores a layout that `dock_save` returned. False if the text is not one."""
     def inspector_group(self, title: str, open: bool) -> tuple[bool, bool]:
         """A folding group header. Build its rows only when this returns true (it stays true while the group animates closed). open may be NULL for a plain section that does not fold."""
-    def prop_float(self, label: str, value: float, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, float]: ...
-    def prop_int(self, label: str, value: int, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, int]: ...
-    def prop_text(self, label: str, buf: TextBuffer, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> bool: ...
-    def prop_bool(self, label: str, value: bool, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, bool]: ...
-    def prop_enum(self, label: str, items: Sequence[str], index: int, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, int]: ...
+    def prop_float(self, label: str, value: float, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, float]:
+        """An inspector row with a number to drag or type."""
+    def prop_int(self, label: str, value: int, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, int]:
+        """An inspector row with a whole number to drag or type."""
+    def prop_text(self, label: str, buf: TextBuffer, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> bool:
+        """An inspector row with a text field. True when the text changed."""
+    def prop_bool(self, label: str, value: bool, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, bool]:
+        """An inspector row with a checkbox."""
+    def prop_enum(self, label: str, items: Sequence[str], index: int, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, int]:
+        """An inspector row with a list of choices."""
     def prop_color(self, label: str, value: ColorLike, *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, Color]:
         """A swatch and hex value that opens the color picker."""
     def prop_vec(self, label: str, value: Sequence[float], *, min: float | None = None, max: float | None = None, step: float | None = None, format: str | None = None, suffix: str | None = None, placeholder: str | None = None, tooltip: str | None = None, disabled: bool | None = None, checkbox: bool | None = None) -> tuple[bool, list[float]]:
         """Compact X, Y (Z, W) scrub fields side by side; value holds 2, 3 or 4 floats."""
     def log_view(self, id: str, buf: LogBuffer, *, width: SizeLike | None = None, height: float | None = None, timestamps: bool | None = None, no_toolbar: bool | None = None, size: float | None = None) -> None:
         """Toolbar: level filters, a search field that filters and highlights, Follow (keeps the newest line in view; scrolling up turns it off, reaching the bottom turns it back on), Copy (selected lines, or all shown) and Clear. Click a line to select it, Shift+click for a range; with the list focused, arrows move, Shift+arrows extend, Ctrl+A selects all, Ctrl+C copies, Esc clears the selection, End follows again."""
-    def terminal(self, id: str, t: TerminalBuffer, *, width: SizeLike | None = None, height: float | None = None, size: float | None = None, prompt: str | None = None, no_input: bool | None = None) -> TerminalResult: ...
+    def terminal(self, id: str, t: TerminalBuffer, *, width: SizeLike | None = None, height: float | None = None, size: float | None = None, prompt: str | None = None, no_input: bool | None = None) -> TerminalResult:
+        """Shows a `TerminalBuffer`, with an input line below it when asked."""
     def emoji_font_load_file(self, path: str) -> bool:
-        """---- Emoji ---- Color emoji come from an emoji font: the system's (cui_emoji_font_load_system, which the picker calls by itself when nothing is loaded) or one the app ships. Bitmap color fonts (sbix as on macOS, CBDT as on Linux and Android) and layered ones (COLR version 0, as on Windows) are read, as is a plain outline font for one-color emoji. Sequences with skin tones, joined people and flags are looked up through the font's ligatures. Big fonts are read from the file as needed rather than loaded whole. Drawn emoji are kept in one texture and reused."""
-    def emoji_font_load_system(self) -> bool: ...
-    def emoji_supported(self, utf8: str) -> bool: ...
-    def draw_emoji(self, utf8: str, r: RectLike) -> None: ...
-    def emoji(self, utf8: str, size: float) -> None: ...
-    def emoji_picker(self, id: str, *, width: SizeLike | None = None, height: float | None = None, size: float | None = None, recent_cap: int | None = None, tone: Ref[int] | None = None, placeholder: str | None = None, empty_text: str | None = None, hint: str | None = None, group_names: Sequence[str] | None = None, no_search: bool | None = None, no_preview: bool | None = None, no_tone: bool | None = None) -> str | None: ...
-    def hex_view(self, id: str, data: bytes, sel: HexSelection | Collection[Any], *, width: SizeLike | None = None, height: float | None = None, base: int | None = None, bytes_per_row: int | None = None, range_count: int | None = None, no_ascii: bool | None = None, no_header: bool | None = None, size_: float | None = None) -> tuple[HexResult, HexSelection]:
+        """Color emoji come from an emoji font: the system's (cui_emoji_font_load_system, which the picker calls by itself when nothing is loaded) or one the app ships. Bitmap color fonts (sbix as on macOS, CBDT as on Linux and Android) and layered ones (COLR version 0, as on Windows) are read, as is a plain outline font for one-color emoji. Sequences with skin tones, joined people and flags are looked up through the font's ligatures. Big fonts are read from the file as needed rather than loaded whole. Drawn emoji are kept in one texture and reused."""
+    def emoji_font_load_system(self) -> bool:
+        """Loads the system's color emoji font. True if it has one CUI can read."""
+    def emoji_supported(self, utf8: str) -> bool:
+        """the font (or platform) can draw it"""
+    def draw_emoji(self, utf8: str, r: RectLike) -> None:
+        """Draws one emoji centered in `r`. Works inside a paint callback."""
+    def emoji(self, utf8: str, size: float) -> None:
+        """one emoji as a component"""
+    def emoji_picker(self, id: str, *, width: SizeLike | None = None, height: float | None = None, size: float | None = None, recent_cap: int | None = None, tone: Ref[int] | None = None, placeholder: str | None = None, empty_text: str | None = None, hint: str | None = None, group_names: Sequence[str] | None = None, no_search: bool | None = None, no_preview: bool | None = None, no_tone: bool | None = None) -> str | None:
+        """Emoji picker: search, groups with tabs, recent emoji, skin tones and a preview with the name. Returns the emoji picked this frame (UTF-8, valid until the next frame) or NULL. Put it in a popover to open it from a button."""
+    def hex_view(self, id: str, data: bytes, sel: HexSelection | Collection[Any], *, width: SizeLike | None = None, height: float | None = None, base: int | None = None, bytes_per_row: int | None = None, no_ascii: bool | None = None, no_header: bool | None = None, size_: float | None = None) -> tuple[HexResult, HexSelection]:
         """sel may be NULL: the view then keeps the selection itself."""
     def hex_view_goto(self, id: str, offset: int) -> None:
         """Go to offset: on the view's next frame its cursor moves to offset, that byte becomes the selection and it scrolls into view (to the middle when it was out of sight). Wire a "Go to" field to it; it is safe to call every frame."""
     def flame_graph(self, id: str, spans: Sequence[FlameSpan | Collection[Any]], view: FlameView | Collection[Any], selected: int, *, width: SizeLike | None = None, height: float | None = None, row_height: float | None = None, min_range: float | None = None, colors: Sequence[ColorLike] | None = None, clock_epoch: float | None = None, utc: bool | None = None) -> tuple[FlameResult, FlameView, int]:
         """selected: index into spans, -1 for none (may be NULL)."""
     def flame_span_rect(self, flame: int, span: FlameSpan | Collection[Any]) -> Rect:
-        """Where a span was drawn in the latest frame, in points (zero size when out of view). flame is the graph's id: cui_last_id(ui) right after the call."""
-    def curve_editor(self, id: str, keys: Sequence[CurveKey | Collection[Any]], capacity: int, *, x_min: float | None = None, x_max: float | None = None, y_min: float | None = None, y_max: float | None = None, width: SizeLike | None = None, height: float | None = None, x_format: str | None = None, y_format: str | None = None, x_label: str | None = None, y_label: str | None = None, selected: Ref[int] | None = None, snap: bool | None = None, show_playhead: bool | None = None, playhead: float | None = None) -> tuple[CurveResult, list[CurveKey]]: ...
-    def gradient_editor(self, id: str, stops: Sequence[GradientStop | Collection[Any]], capacity: int, *, width: SizeLike | None = None, height: float | None = None, selected: Ref[int] | None = None) -> tuple[GradientResult, list[GradientStop]]: ...
-    def status_tag(self, label: str, status: int, *, size: int | None = None, removable: bool | None = None, icon: str | None = None, tone: int | None = None, id: str | None = None) -> bool: ...
-    def ratio_slider(self, first: str, second: str, ratio: float, *, tone: int | None = None, step: float | None = None, height: float | None = None, width: SizeLike | None = None, disabled: bool | None = None) -> tuple[bool, float]: ...
-    def gradient_slider(self, label: str, value: float, min: float, max: float, *, track: int | None = None, stops: Sequence[GradientStop | Collection[Any]] | None = None, color: ColorLike | None = None, color_out: Ref[Color] | None = None, step: float | None = None, format: str | None = None, value_: str | None = None, swatch: bool | None = None, tool: str | None = None, tool_tooltip: str | None = None, tool_on: bool | None = None, plain: bool | None = None, disabled: bool | None = None) -> tuple[int, float]: ...
-    def step_slider(self, label: str, value: int, min: int, max: int, *, labels: Sequence[str] | None = None, format: str | None = None, value_: str | None = None, tool: str | None = None, tool_tooltip: str | None = None, tool_on: bool | None = None, plain: bool | None = None, disabled: bool | None = None) -> tuple[int, int]: ...
-    def palette_strip(self, label: str, colors: Sequence[ColorLike], locked: Sequence[bool], *, value: str | None = None, no_shuffle: bool | None = None, height: float | None = None, plain: bool | None = None) -> tuple[int, list[Color], list[bool]]: ...
-    def aspect_picker(self, label: str, index: int, *, ratios: Sequence[Aspect | Collection[Any]] | None = None, custom: bool | None = None, custom_label: str | None = None, base: int | None = None, value: str | None = None, plain: bool | None = None) -> tuple[bool, int]: ...
-    def option_action(self, label: str, items: Sequence[str], index: int, icon: str, *, tooltip: str | None = None, action_on: bool | None = None, action_disabled: bool | None = None, value: str | None = None, plain: bool | None = None) -> tuple[int, int]: ...
-    def seed_field(self, label: str, seed: int, locked: bool, *, value: str | None = None, random_text: str | None = None, fixed_text: str | None = None, plain: bool | None = None) -> tuple[int, int, bool]: ...
+        """Where a span was drawn in the latest frame, in points, or zero size out of view. `flame` is `last_id()` right after `flame_graph`."""
+    def curve_editor(self, id: str, keys: Sequence[CurveKey | Collection[Any]], capacity: int, *, x_min: float | None = None, x_max: float | None = None, y_min: float | None = None, y_max: float | None = None, width: SizeLike | None = None, height: float | None = None, x_format: str | None = None, y_format: str | None = None, x_label: str | None = None, y_label: str | None = None, selected: Ref[int] | None = None, snap: bool | None = None, show_playhead: bool | None = None, playhead: float | None = None) -> tuple[CurveResult, list[CurveKey]]:
+        """Edits a curve by its keys and tangents."""
+    def gradient_editor(self, id: str, stops: Sequence[GradientStop | Collection[Any]], capacity: int, *, width: SizeLike | None = None, height: float | None = None, selected: Ref[int] | None = None) -> tuple[GradientResult, list[GradientStop]]:
+        """Edits the color stops of a gradient."""
+    def status_tag(self, label: str, status: int, *, size: int | None = None, removable: bool | None = None, icon: str | None = None, tone: int | None = None, id: str | None = None) -> bool:
+        """A tag with an icon, a label and a fill tinted by its state, for a table cell, a card header or a group of tags."""
+    def ratio_slider(self, first: str, second: str, ratio: float, *, tone: int | None = None, step: float | None = None, height: float | None = None, width: SizeLike | None = None, disabled: bool | None = None) -> tuple[bool, float]:
+        """Ratio slider: a whole split into two named parts, with a bar between them to drag. *ratio is the first part's share, 0..1. Both names and percentages stay readable: the split stops where a part would get too narrow for them. Arrows move one step (Shift: ten), Home and End go to the limits."""
+    def gradient_slider(self, label: str, value: float, min: float, max: float, *, track: int | None = None, stops: Sequence[GradientStop | Collection[Any]] | None = None, color: ColorLike | None = None, color_out: Ref[Color] | None = None, step: float | None = None, format: str | None = None, value_: str | None = None, swatch: bool | None = None, tool: str | None = None, tool_tooltip: str | None = None, tool_on: bool | None = None, plain: bool | None = None, disabled: bool | None = None) -> tuple[int, float]:
+        """A slider whose track is the value itself, with a thumb filled with the color under it."""
+    def step_slider(self, label: str, value: int, min: int, max: int, *, labels: Sequence[str] | None = None, format: str | None = None, value_: str | None = None, tool: str | None = None, tool_tooltip: str | None = None, tool_on: bool | None = None, plain: bool | None = None, disabled: bool | None = None) -> tuple[int, int]:
+        """Step slider: a few discrete stops marked with dots; the thumb snaps to each and glides between them. Arrows move one stop, Home and End go to the ends. Returns CUI_WELL_* flags."""
+    def palette_strip(self, label: str, colors: Sequence[ColorLike], locked: Sequence[bool], *, value: str | None = None, no_shuffle: bool | None = None, height: float | None = None, plain: bool | None = None) -> tuple[int, list[Color], list[bool]]:
+        """Palette strip: a joined row of color swatches (up to 16). A click on a swatch locks or unlocks it, and the shuffle button after the row recolors the unlocked ones. The swatch under the pointer widens and shows its hex code. Tab reaches the swatches, Left and Right move between them, Space or Enter locks. Returns CUI_WELL_CHANGED when a lock or a color changed and CUI_WELL_ACTION when shuffle was pressed."""
+    def aspect_picker(self, label: str, index: int, *, ratios: Sequence[Aspect | Collection[Any]] | None = None, custom: bool | None = None, custom_label: str | None = None, base: int | None = None, value: str | None = None, plain: bool | None = None) -> tuple[bool, int]:
+        """Aspect ratio picker: each choice drawn as a rectangle of its own proportions with its ratio under it, and an optional dashed "Custom". The value at the right of the label is the size in pixels. Tab reaches the choices, Left and Right move between them."""
+    def option_action(self, label: str, items: Sequence[str], index: int, icon: str, *, tooltip: str | None = None, action_on: bool | None = None, action_disabled: bool | None = None, value: str | None = None, plain: bool | None = None) -> tuple[int, int]:
+        """Option field with action: a compact segmented choice and the icon button of the action it feeds (save as png, jpg or webp, then download). Returns CUI_WELL_* flags."""
+    def seed_field(self, label: str, seed: int, locked: bool, *, value: str | None = None, random_text: str | None = None, fixed_text: str | None = None, plain: bool | None = None) -> tuple[int, int, bool]:
+        """Seed field: a random seed in the monospaced font. The dice rolls a new one, its digits rolling into place, and the lock keeps it fixed (the dice is off while locked). Returns CUI_WELL_CHANGED when the seed or the lock changed and CUI_WELL_ACTION on a roll."""
     def timeline_editor(self, id: str, tracks: Sequence[TimelineTrack | Collection[Any]], time: float, *, start: float | None = None, end: float | None = None, fps: float | None = None, ruler: int | None = None, width: SizeLike | None = None, height: float | None = None, row_height: float | None = None, track_width: float | None = None, toggles: bool | None = None, free_drag: bool | None = None) -> tuple[TimelineEditorResult, list[TimelineTrack], float]:
         """time: the playhead in seconds (may be NULL)."""
-    def kv_editor(self, id: str, pairs: Sequence[KvPair | Collection[Any]], capacity: int, *, key_placeholder: str | None = None, value_placeholder: str | None = None, no_toggles: bool | None = None, no_secrets: bool | None = None, read_only: bool | None = None, width: SizeLike | None = None) -> tuple[bool, list[KvPair]]: ...
-    def problems(self, id: str, diags: Sequence[Diagnostic | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, no_toolbar: bool | None = None) -> ProblemsResult: ...
-    def pipeline(self, id: str, stages: Sequence[str], jobs: Sequence[PipelineJob | Collection[Any]], *, width: SizeLike | None = None, selected: Ref[int] | None = None) -> PipelineResult: ...
+    def kv_editor(self, id: str, pairs: Sequence[KvPair | Collection[Any]], capacity: int, *, key_placeholder: str | None = None, value_placeholder: str | None = None, no_toggles: bool | None = None, no_secrets: bool | None = None, read_only: bool | None = None, width: SizeLike | None = None) -> tuple[bool, list[KvPair]]:
+        """Rows of key and value fields for HTTP headers, query parameters or environment variables."""
+    def problems(self, id: str, diags: Sequence[Diagnostic | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, no_toolbar: bool | None = None) -> ProblemsResult:
+        """Compiler and linter output grouped by file, with each file's count."""
+    def pipeline(self, id: str, stages: Sequence[str], jobs: Sequence[PipelineJob | Collection[Any]], *, width: SizeLike | None = None, selected: Ref[int] | None = None) -> PipelineResult:
+        """A CI or CD run: each stage is a column of its jobs with their status and duration, and connectors run between the stages."""
     def query_builder(self, id: str, fields: Sequence[QueryField | Collection[Any]], nodes: Sequence[QueryNode | Collection[Any]], capacity: int, *, width: SizeLike | None = None, max_depth: int | None = None, read_only: bool | None = None) -> tuple[bool, list[QueryNode]]:
         """Read-only and disabled builders preserve the input rules and count."""
-    def schedule_picker(self, id: str, cron: TextBuffer, *, width: SizeLike | None = None, now: int | None = None, utc: bool | None = None, next_count: int | None = None) -> ScheduleResult: ...
+    def schedule_picker(self, id: str, cron: TextBuffer, *, width: SizeLike | None = None, now: int | None = None, utc: bool | None = None, next_count: int | None = None) -> ScheduleResult:
+        """A cron schedule edited the friendly way: every N minutes, hourly at a minute, daily at a time, weekly on chosen days, monthly on a day, or a custom expression. It reads and writes `cron` (five fields: minute hour day month weekday) and shows what it means and when it runs next. Weekday and month names come from cui_set_strings."""
     def cron_describe(self, cron: str) -> str | None:
         """"Every weekday at 09:30", in frame memory; NULL when invalid."""
-    def keymap(self, id: str, bindings: Sequence[KeymapBinding | Collection[Any]], *, width: SizeLike | None = None, categories: Sequence[str] | None = None, mods: Ref[int] | None = None, no_function_row: bool | None = None) -> KeymapResult: ...
-    def commit_graph(self, id: str, commits: Sequence[Commit | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None) -> CommitGraphResult: ...
-    def graph_view(self, id: str, nodes: Sequence[GraphNode | Collection[Any]], edges: Sequence[GraphEdge | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, top_down: bool | None = None, selected: Ref[int] | None = None, plain: bool | None = None) -> GraphResult: ...
-    def waterfall(self, id: str, requests: Sequence[NetRequest | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, dom_loaded: float | None = None, loaded: float | None = None) -> WaterfallResult: ...
-    def trace_view(self, id: str, tracks: Sequence[TraceTrack | Collection[Any]], spans: Sequence[TraceSpan | Collection[Any]], view: TraceView | Collection[Any], selected: int, *, width: SizeLike | None = None, height: float | None = None, row_height: float | None = None, markers: Sequence[TraceMarker | Collection[Any]] | None = None, links: Sequence[TraceLink | Collection[Any]] | None = None, colors: Sequence[ColorLike] | None = None, clock_epoch: float | None = None, utc: bool | None = None, gutter_width: float | None = None) -> tuple[TraceResult, list[TraceTrack], TraceView, int]: ...
+    def keymap(self, id: str, bindings: Sequence[KeymapBinding | Collection[Any]], *, width: SizeLike | None = None, categories: Sequence[str] | None = None, mods: Ref[int] | None = None, no_function_row: bool | None = None) -> KeymapResult:
+        """A keyboard with the shortcuts on it."""
+    def commit_graph(self, id: str, commits: Sequence[Commit | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None) -> CommitGraphResult:
+        """Version history with its branch lanes."""
+    def graph_view(self, id: str, nodes: Sequence[GraphNode | Collection[Any]], edges: Sequence[GraphEdge | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, top_down: bool | None = None, selected: Ref[int] | None = None, plain: bool | None = None) -> GraphResult:
+        """Nodes and directed edges laid out in layers, for build targets, packages, services or call graphs."""
+    def waterfall(self, id: str, requests: Sequence[NetRequest | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, dom_loaded: float | None = None, loaded: float | None = None) -> WaterfallResult:
+        """HTTP requests as a table with a timing bar each."""
+    def trace_view(self, id: str, tracks: Sequence[TraceTrack | Collection[Any]], spans: Sequence[TraceSpan | Collection[Any]], view: TraceView | Collection[Any], selected: int, *, width: SizeLike | None = None, height: float | None = None, row_height: float | None = None, markers: Sequence[TraceMarker | Collection[Any]] | None = None, links: Sequence[TraceLink | Collection[Any]] | None = None, colors: Sequence[ColorLike] | None = None, clock_epoch: float | None = None, utc: bool | None = None, gutter_width: float | None = None) -> tuple[TraceResult, list[TraceTrack], TraceView, int]:
+        """Spans of time on tracks, to zoom and pan."""
     def trace_span_rect(self, trace: int, span: TraceSpan | Collection[Any]) -> Rect:
-        """Where a span is drawn, in points (zero size when out of view or in a folded lane below its top row): its time extent and row, as cui_flame_span_rect gives one; the bar inside is a point narrower, the gap between neighbours, and a selected sliver is widened to 3 points. trace is the view's id: cui_last_id(ui) right after the call. Asked right after the call, it answers at this frame's view in the rectangle of the previous frame, as this frame is not laid out yet; after cui_end_frame, where this frame drew it, until the next frame begins."""
-    def regex_tester(self, id: str, pattern: TextBuffer, text: TextBuffer, *, width: SizeLike | None = None, height: float | None = None, flags: Ref[int] | None = None) -> RegexTesterResult: ...
-    def test_explorer(self, id: str, items: Sequence[TestItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None) -> TestExplorerResult: ...
-    def stack_trace(self, id: str, frames: Sequence[StackFrame | Collection[Any]], *, width: SizeLike | None = None, title: str | None = None, message: str | None = None, lang: str | None = None) -> StackTraceResult: ...
-    def request_bar(self, id: str, method: int, url: TextBuffer, *, width: SizeLike | None = None, loading: bool | None = None, placeholder: str | None = None) -> tuple[RequestBarResult, int]: ...
-    def response_status(self, status: int, seconds: float, bytes: float) -> None: ...
-    def uptime(self, id: str, services: Sequence[UptimeService | Collection[Any]], *, width: SizeLike | None = None, last_day: DateLike | None = None) -> UptimeResult: ...
-    def time_histogram(self, id: str, start: float, bucket_seconds: float, buckets: int, series: Sequence[HistogramSeries | Collection[Any]], sel_start: float, sel_end: float, *, width: SizeLike | None = None, height: float | None = None, utc: bool | None = None) -> tuple[TimeHistogramResult, float, float]: ...
-    def coverage(self, id: str, files: Sequence[CoverageFile | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, low: float | None = None, high: float | None = None, plain: bool | None = None) -> CoverageResult: ...
-    def blame(self, id: str, lines: Sequence[str], line_commit: Sequence[int], commits: Sequence[BlameCommit | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, lang: str | None = None, now: int | None = None, first_line: int | None = None) -> BlameResult: ...
-    def feature_flags(self, id: str, flags: Sequence[FeatureFlag | Collection[Any]], envs: Sequence[str], *, width: SizeLike | None = None, height: float | None = None) -> tuple[FeatureFlagsResult, list[FeatureFlag]]: ...
-    def api_explorer(self, id: str, endpoints: Sequence[ApiEndpoint | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None) -> ApiExplorerResult: ...
-    def dot_chart(self, id: str, series: Sequence[DotSeries | Collection[Any]], count: int, *, width: SizeLike | None = None, height: float | None = None, x_min: float | None = None, x_max: float | None = None, x_units: int | None = None, x_format: str | None = None, x_step: float | None = None, min: float | None = None, max: float | None = None, format: str | None = None, unit: str | None = None, pitch: float | None = None, no_grid: bool | None = None, no_axis: bool | None = None, no_readout: bool | None = None, annotation_count: int | None = None) -> DotChartResult: ...
-    def event_track(self, id: str, times: Sequence[float], capacity: int, min: float, max: float, *, width: SizeLike | None = None, step: float | None = None, units: int | None = None, format: str | None = None, label_step: float | None = None, selected: Ref[int] | None = None, no_add: bool | None = None, no_remove: bool | None = None, no_axis: bool | None = None) -> tuple[EventTrackResult, list[float]]: ...
-    def readout(self, label: str, value: str, *, unit: str | None = None, detail: str | None = None, size: int | None = None, tone: int | None = None, accent: bool | None = None, align: int | None = None, width: SizeLike | None = None) -> None: ...
-    def dot_display(self, text: str, *, pitch: float | None = None, color: ColorLike | None = None, accent: bool | None = None, no_dim: bool | None = None, marquee: bool | None = None, align: int | None = None, width: SizeLike | None = None) -> None: ...
+        """Where a span is drawn, in points, or zero size when out of view or folded. `trace` is `last_id()` right after `trace_view`."""
+    def regex_tester(self, id: str, pattern: TextBuffer, text: TextBuffer, *, width: SizeLike | None = None, height: float | None = None, flags: Ref[int] | None = None) -> RegexTesterResult:
+        """A pattern field with flags over a test text: every match is highlighted in the text and its groups in their own colors, and the list below shows each match with its groups. Errors show under the pattern. Both buffers are yours and edited in place."""
+    def test_explorer(self, id: str, items: Sequence[TestItem | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None) -> TestExplorerResult:
+        """Test results as a tree of suites and tests, each with its status and time."""
+    def stack_trace(self, id: str, frames: Sequence[StackFrame | Collection[Any]], *, width: SizeLike | None = None, title: str | None = None, message: str | None = None, lang: str | None = None) -> StackTraceResult:
+        """An exception with its call stack."""
+    def request_bar(self, id: str, method: int, url: TextBuffer, *, width: SizeLike | None = None, loading: bool | None = None, placeholder: str | None = None) -> tuple[RequestBarResult, int]:
+        """A method, a URL and a Send button, for an HTTP client."""
+    def response_status(self, status: int, seconds: float, bytes: float) -> None:
+        """The status, time and size of an HTTP response."""
+    def uptime(self, id: str, services: Sequence[UptimeService | Collection[Any]], *, width: SizeLike | None = None, last_day: DateLike | None = None) -> UptimeResult:
+        """A status page: each service's current state and a bar for each day of its history."""
+    def time_histogram(self, id: str, start: float, bucket_seconds: float, buckets: int, series: Sequence[HistogramSeries | Collection[Any]], sel_start: float, sel_end: float, *, width: SizeLike | None = None, height: float | None = None, utc: bool | None = None) -> tuple[TimeHistogramResult, float, float]:
+        """Event counts over time, stacked by series, as above a log search, with a legend that shows each series' total."""
+    def coverage(self, id: str, files: Sequence[CoverageFile | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, low: float | None = None, high: float | None = None, plain: bool | None = None) -> CoverageResult:
+        """Test coverage as a tree built from the files' paths."""
+    def blame(self, id: str, lines: Sequence[str], line_commit: Sequence[int], commits: Sequence[BlameCommit | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None, lang: str | None = None, now: int | None = None, first_line: int | None = None) -> BlameResult:
+        """Source with who last changed each line."""
+    def feature_flags(self, id: str, flags: Sequence[FeatureFlag | Collection[Any]], envs: Sequence[str], *, width: SizeLike | None = None, height: float | None = None) -> tuple[FeatureFlagsResult, list[FeatureFlag]]:
+        """Flags against environments, edited in place."""
+    def api_explorer(self, id: str, endpoints: Sequence[ApiEndpoint | Collection[Any]], *, width: SizeLike | None = None, height: float | None = None) -> ApiExplorerResult:
+        """The endpoints of an API grouped by tag, each opening to show its parameters."""
+    def dot_chart(self, id: str, series: Sequence[DotSeries | Collection[Any]], count: int, *, width: SizeLike | None = None, height: float | None = None, x_min: float | None = None, x_max: float | None = None, x_units: int | None = None, x_format: str | None = None, x_step: float | None = None, min: float | None = None, max: float | None = None, format: str | None = None, unit: str | None = None, pitch: float | None = None, no_grid: bool | None = None, no_axis: bool | None = None, no_readout: bool | None = None) -> DotChartResult:
+        """A chart that draws values as a grid of dots, lit up to each column's value and dim above it, with a readout under the pointer."""
+    def event_track(self, id: str, times: Sequence[float], capacity: int, min: float, max: float, *, width: SizeLike | None = None, step: float | None = None, units: int | None = None, format: str | None = None, label_step: float | None = None, selected: Ref[int] | None = None, no_add: bool | None = None, no_remove: bool | None = None, no_axis: bool | None = None) -> tuple[EventTrackResult, list[float]]:
+        """Event track: moments on a time axis, as dots you drag along it. A click on an empty spot adds an event there and a double-click on one removes it. You own the array: the track keeps it sorted, edits it in place and never grows it past `capacity`."""
+    def readout(self, label: str, value: str, *, unit: str | None = None, detail: str | None = None, size: int | None = None, tone: int | None = None, accent: bool | None = None, align: int | None = None, width: SizeLike | None = None) -> None:
+        """Readout: one figure as an instrument shows it. A small label, the value in the monospaced font with its unit, and a muted line of context under it."""
+    def dot_display(self, text: str, *, pitch: float | None = None, color: ColorLike | None = None, accent: bool | None = None, no_dim: bool | None = None, marquee: bool | None = None, align: int | None = None, width: SizeLike | None = None) -> None:
+        """Dot-matrix display: text drawn with a 5 by 7 dot font, for clocks, counters and status lines. Printable ASCII, the degree sign and the middle dot have glyphs; anything else is a box. Unlit dots show dimly unless `no_dim` is set. In a box narrower than the text, the dots shrink to fit, or with `marquee` the text scrolls."""
     def format_bar(self, id: str, format: TextFormat | Collection[Any], *, styles: Sequence[TextStyle | Collection[Any]] | None = None, colors: Sequence[int] | None = None, footer: str | None = None, footer_keys: str | None = None, delete_question: str | None = None, no_delete: bool | None = None, no_more: bool | None = None) -> tuple[int, TextFormat]:
         """Returns CUI_FORMAT_* flags."""
-    def live_cursors(self, id: str, users: Sequence[LiveUser | Collection[Any]], *, view: NodeView | Collection[Any] | None = None, no_glide: bool | None = None) -> None: ...
-    def presence_pill(self, id: str, users: Sequence[LiveUser | Collection[Any]], *, size: float | None = None, max_visible: int | None = None) -> None: ...
-    def selection_ring(self, color: ColorLike, *, name: str | None = None, radius: float | None = None) -> None: ...
-    def canvas_controls(self, id: str, view: NodeView | Collection[Any], *, steps: Sequence[float] | None = None, content: RectLike | None = None, toggle_count: int | None = None, no_fit: bool | None = None, start_side: bool | None = None) -> tuple[int, NodeView]:
+    def live_cursors(self, id: str, users: Sequence[LiveUser | Collection[Any]], *, view: NodeView | Collection[Any] | None = None, no_glide: bool | None = None) -> None:
+        """The pointers of other users, drawn over the previous component and clipped to it."""
+    def presence_pill(self, id: str, users: Sequence[LiveUser | Collection[Any]], *, size: float | None = None, max_visible: int | None = None) -> None:
+        """Presence pill: who is here, as overlapping avatars in their colors. Whoever is speaking gets a ring, and the pill shows moving level bars and their name."""
+    def selection_ring(self, color: ColorLike, *, name: str | None = None, radius: float | None = None) -> None:
+        """Selection ring: a ring in someone's color around the previous component, for "this item is selected by Kate", with an optional name flag on its corner."""
+    def canvas_controls(self, id: str, view: NodeView | Collection[Any], *, steps: Sequence[float] | None = None, content: RectLike | None = None, no_fit: bool | None = None, start_side: bool | None = None) -> tuple[int, NodeView]:
         """Returns CUI_CANVAS_* flags."""
-    def result_card(self, id: str, image: int, title: str, *, caption: str | None = None, badge: str | None = None, badge_tone: int | None = None, image_w: int | None = None, image_h: int | None = None, width: SizeLike | None = None, aspect: float | None = None) -> bool: ...
+    def result_card(self, id: str, image: int, title: str, *, caption: str | None = None, badge: str | None = None, badge_tone: int | None = None, image_w: int | None = None, image_h: int | None = None, width: SizeLike | None = None, aspect: float | None = None) -> bool:
+        """Result card: a picture with rounded corners, an optional status chip in the top corner, and a title and caption on a soft fade at the bottom, for a render, an export or a generated image. Put its actions under it in a floating toolbar (cui_toolbar with CUI_TOOLBAR_FLOATING, cycle pickers for choices like 2x or PNG). The picture fills the card and is cropped to it. The card is focusable; a click, Enter or Space returns true (open it large)."""
     def selection_bar(self, id: str, count: int, actions: Sequence[SelectionAction | Collection[Any]], *, selected: Ref[list[bool]] | None = None, count_format: str | None = None, anchor: int | None = None, no_escape: bool | None = None) -> int:
         """Returns the action picked, CUI_SELECTION_CLEARED when the clear button or Esc cleared the selection, or CUI_SELECTION_NONE."""
-    def draw_rect(self, r: RectLike, radius: CornersLike, fill: ColorLike) -> None: ...
-    def draw_rect_border(self, r: RectLike, radius: CornersLike, fill: ColorLike, border: ColorLike, border_width: float) -> None: ...
-    def draw_rect_gradient(self, r: RectLike, radius: CornersLike, top: ColorLike, bottom: ColorLike) -> None: ...
-    def draw_shadow(self, r: RectLike, radius: CornersLike, blur: float, spread: float, offset: Vec2Like, color: ColorLike) -> None: ...
-    def draw_line(self, a: Vec2Like, b: Vec2Like, thickness: float, color: ColorLike) -> None: ...
-    def draw_polyline(self, points: Sequence[Vec2Like], thickness: float, color: ColorLike, closed: bool) -> None: ...
-    def draw_polygon(self, points: Sequence[Vec2Like], color: ColorLike) -> None: ...
-    def draw_circle(self, center: Vec2Like, radius: float, color: ColorLike) -> None: ...
-    def draw_arc(self, center: Vec2Like, radius: float, a0: float, a1: float, thickness: float, color: ColorLike) -> None: ...
-    def draw_text(self, font: int, size: float, pos: Vec2Like, color: ColorLike, text: str) -> None: ...
-    def draw_icon(self, icon: str, r: RectLike, size: float, color: ColorLike) -> None: ...
-    def draw_image(self, tex: int, r: RectLike, uv: RectLike, radius: CornersLike, tint: ColorLike) -> None: ...
-    def push_clip(self, r: RectLike) -> None: ...
-    def pop_clip(self) -> None: ...
+    def draw_rect(self, r: RectLike, radius: CornersLike, fill: ColorLike) -> None:
+        """Draws a filled rectangle with rounded corners."""
+    def draw_rect_border(self, r: RectLike, radius: CornersLike, fill: ColorLike, border: ColorLike, border_width: float) -> None:
+        """Draws a filled rectangle with a border inside its edge."""
+    def draw_rect_gradient(self, r: RectLike, radius: CornersLike, top: ColorLike, bottom: ColorLike) -> None:
+        """Draws a rectangle filled from `top` to `bottom`."""
+    def draw_shadow(self, r: RectLike, radius: CornersLike, blur: float, spread: float, offset: Vec2Like, color: ColorLike) -> None:
+        """Draws the shadow of a rectangle. Draw it before the rectangle."""
+    def draw_line(self, a: Vec2Like, b: Vec2Like, thickness: float, color: ColorLike) -> None:
+        """Draws a line."""
+    def draw_polyline(self, points: Sequence[Vec2Like], thickness: float, color: ColorLike, closed: bool) -> None:
+        """Draws connected lines. `closed` joins the last point to the first."""
+    def draw_polygon(self, points: Sequence[Vec2Like], color: ColorLike) -> None:
+        """convex"""
+    def draw_circle(self, center: Vec2Like, radius: float, color: ColorLike) -> None:
+        """Draws a filled circle."""
+    def draw_arc(self, center: Vec2Like, radius: float, a0: float, a1: float, thickness: float, color: ColorLike) -> None:
+        """Draws an arc from angle `a0` to `a1`, in radians, clockwise from the right."""
+    def draw_text(self, font: int, size: float, pos: Vec2Like, color: ColorLike, text: str) -> None:
+        """Draws one line of text with its top left corner at `pos`."""
+    def draw_icon(self, icon: str, r: RectLike, size: float, color: ColorLike) -> None:
+        """Draws an icon centered in `r`."""
+    def draw_image(self, tex: int, r: RectLike, uv: RectLike, radius: CornersLike, tint: ColorLike) -> None:
+        """Draws an image. `uv` is the part to show, `(0, 0, 1, 1)` for all of it; `tint` multiplies its colors."""
+    def push_clip(self, r: RectLike) -> None:
+        """Limits drawing to `r` until `pop_clip`."""
+    def pop_clip(self) -> None:
+        """Ends the last `push_clip`."""
     def request_component_focus(self, id: int) -> None:
         """Request focus for a submitted canvas with component_input enabled. The last request wins at end_frame and expires there. An absent, disabled, or nonparticipating target leaves the current focus unchanged. Removal revokes participating focus; built-in forward-focus behavior is unchanged."""
     def component_has_input(self, id: int) -> bool:
@@ -2580,7 +2883,8 @@ class _GenContext:
         """Current owner, including built-ins. Ownership alone does not imply eligibility."""
     def focus_id(self, id: int) -> None:
         """Request keyboard focus for any focusable control by id (takes effect when that control is next built; pass 0 to clear focus)."""
-    def window_focused(self) -> bool: ...
+    def window_focused(self) -> bool:
+        """True while the window has the keyboard focus."""
     def focus_visible(self, id: int) -> bool:
         """Whether `id` has keyboard focus with its ring showing; for a painter."""
     def wheel_region(self, id: int, rect: RectLike) -> None:
@@ -2589,7 +2893,8 @@ class _GenContext:
         """Returns the wheel aimed at a cui_wheel_region id this frame, in lines with +y up as cui_input_scroll gives it, and consumes it, so call it once per frame. Returns false and leaves *delta alone when no wheel came, and in a disabled scope: call it in the scope the canvas was built in."""
     def animate(self, id: int, target: float) -> float:
         """Animation helpers. Values move toward target with a spring and request frames while moving. Reduced motion makes them snap."""
-    def animate_spring(self, id: int, target: float, duration: float, bounce: float) -> float: ...
+    def animate_spring(self, id: int, target: float, duration: float, bounce: float) -> float:
+        """Like `animate`, with a spring of `duration` seconds. `bounce` above 0 overshoots."""
 
 
 
@@ -2712,39 +3017,50 @@ def tree_sort(nodes: Sequence[TreeNode | Collection[Any]], root: int,
     """Sorts every sibling list (stable) by `cmp(a, b)`, which compares node indices."""
 
 
-def accent_name(accent: int) -> str | None: ...
+def accent_name(accent: int) -> str | None:
+    """The name of an `ACCENT_*`."""
 
 def oklch(l: float, c: float, h_degrees: float, alpha: float) -> Color:
     """Color helpers. Mixing is done in OKLab, like CSS color-mix(in oklab)."""
 
-def mix(a: ColorLike, b: ColorLike, t: float) -> Color: ...
+def mix(a: ColorLike, b: ColorLike, t: float) -> Color:
+    """The color between `a` and `b`; `t` 0 is `a` and 1 is `b`."""
 
-def alpha(c: ColorLike, alpha_multiplier: float) -> Color: ...
+def alpha(c: ColorLike, alpha_multiplier: float) -> Color:
+    """The color `c` with its opacity multiplied."""
 
-def date_today() -> datetime.date | None: ...
+def date_today() -> datetime.date | None:
+    """Today's date in local time."""
 
 def tree_move(nodes: Sequence[TreeNode | Collection[Any]], root: int, move: Sequence[int], target: int, where: int) -> tuple[int, list[TreeNode]]:
     """Moves nodes, each with its subtree, before, into (after the last child) or after target, keeping their order, and relinks the nodes. Returns the new first top level node. A target that is one of the nodes or inside one, or a node listed twice, moves nothing. Flags stay as they are: open the target yourself if you want the moved nodes in view."""
 
-def fs_list(path: str, cap: int, hidden: bool) -> tuple[int, list[FileEntry]]: ...
+def fs_list(path: str, cap: int, hidden: bool) -> tuple[int, list[FileEntry]]:
+    """Lists a folder: the number of entries, or -1 if it cannot be read, then up to `cap` of them."""
 
 def markdown_apply_task(text: str, result: MarkdownResult | Collection[Any]) -> tuple[bool, str]:
     """Writes a reported task toggle into text ('x' or ' ' between the brackets). Returns false when nothing was toggled or text no longer has a box there."""
 
-def diff_compute(old_text: str, new_text: str, flags: int, cap: int) -> tuple[int, list[DiffHunk], DiffStats]: ...
+def diff_compute(old_text: str, new_text: str, flags: int, cap: int) -> tuple[int, list[DiffHunk], DiffStats]:
+    """Compares two texts line by line: the number of hunks, the hunks and the totals."""
 
-def diff_words(old_line: str, new_line: str, cap: int) -> tuple[bool, list[DiffRange], list[DiffRange]]: ...
+def diff_words(old_line: str, new_line: str, cap: int) -> tuple[bool, list[DiffRange], list[DiffRange]]:
+    """Compares two versions of a line. False when they differ too much for marks to help."""
 
 def voice_resample(levels: Sequence[float], out: Sequence[float]) -> tuple[int, list[float]]:
     """Resamples a clip to `columns` levels the way the clip strip does (the loudest level of each stretch; a stretch with no audio stays CUI_VOICE_SILENT), for keeping a short waveform with a message. Returns the number written."""
 
-def date_to_days(d: DateLike) -> int: ...
+def date_to_days(d: DateLike) -> int:
+    """Days from 1970-01-01 to the date."""
 
-def date_from_days(days: int) -> datetime.date | None: ...
+def date_from_days(days: int) -> datetime.date | None:
+    """The date `days` after 1970-01-01."""
 
-def path_has_extension(path: str, accept: str) -> bool: ...
+def path_has_extension(path: str, accept: str) -> bool:
+    """True if the path ends in one of the extensions in `accept`."""
 
-def key_name(key: int) -> str | None: ...
+def key_name(key: int) -> str | None:
+    """The name of a `KEY_*`."""
 
 def flame_sort(spans: Sequence[FlameSpan | Collection[Any]]) -> list[FlameSpan]:
     """Sorts spans into the order the graph needs: by depth, then start (longer first on ties)."""
@@ -2758,7 +3074,8 @@ def gradient_eval(stops: Sequence[GradientStop | Collection[Any]], t: float) -> 
 def query_op_name(type: int, op: int) -> str | None:
     """the operators of a type: text "is", "is not", "contains", "does not contain", "starts with", "ends with"; number "=", "!=", ">", ">=", "<", "<="; choice "is", "is not"; bool "is true", "is false". NULL past the last."""
 
-def query_text(fields: Sequence[QueryField | Collection[Any]], nodes: Sequence[QueryNode | Collection[Any]], out: TextBuffer) -> int: ...
+def query_text(fields: Sequence[QueryField | Collection[Any]], nodes: Sequence[QueryNode | Collection[Any]], out: TextBuffer) -> int:
+    """Writes a query of `ui.query_builder` as text into `out`. Returns its length."""
 
 def query_match(fields: Sequence[QueryField | Collection[Any]], nodes: Sequence[QueryNode | Collection[Any]], values: Sequence[str]) -> bool:
     """values[i] is the record's value for field i, as text ("1", "true", "open")."""
@@ -2766,14 +3083,20 @@ def query_match(fields: Sequence[QueryField | Collection[Any]], nodes: Sequence[
 def cron_next(cron: str, after: int, utc_offset: int) -> tuple[bool, int]:
     """The first time after `after` (Unix seconds) the expression matches, in the time zone that is utc_offset minutes east of UTC. Supports *, lists, ranges, steps and the names JAN-DEC and SUN-SAT. False when it is invalid or never runs in the next five years."""
 
-def trace_sort(spans: Sequence[TraceSpan | Collection[Any]]) -> list[TraceSpan]: ...
+def trace_sort(spans: Sequence[TraceSpan | Collection[Any]]) -> list[TraceSpan]:
+    """The spans in the order `ui.trace_view` needs."""
 
-def regex_search(pattern: str, flags: int, text: str, from_: int) -> tuple[int, RegexMatch, str | None]: ...
+def regex_search(pattern: str, flags: int, text: str, from_: int) -> tuple[int, RegexMatch, str | None]:
+    """Finds the first match in `text` from byte `from_` on. Returns its result, the match and an error message."""
 
-def http_reason(status: int) -> str | None: ...
+def http_reason(status: int) -> str | None:
+    """The reason phrase of a status code, such as `Not Found` for 404."""
 
-def http_method_name(method: int) -> str | None: ...
+def http_method_name(method: int) -> str | None:
+    """The name of an `HTTP_*` method, such as `GET`."""
 
-def url_params(url: str, cap: int) -> tuple[int, list[KvPair]]: ...
+def url_params(url: str, cap: int) -> tuple[int, list[KvPair]]:
+    """The names and values in the query string of a URL."""
 
-def url_set_params(url: TextBuffer, pairs: Sequence[KvPair | Collection[Any]]) -> bool: ...
+def url_set_params(url: TextBuffer, pairs: Sequence[KvPair | Collection[Any]]) -> bool:
+    """Replaces the query string of `url` in place with the enabled pairs. False when it does not fit."""

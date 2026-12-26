@@ -15,6 +15,7 @@ The output is committed, so building the package does not need libclang.
 
 from __future__ import annotations
 
+import json
 import keyword
 import re
 import subprocess
@@ -24,9 +25,13 @@ from pathlib import Path
 
 from clang import cindex as ci
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves it out
+from doc_lines import LINES
+
 ROOT = Path(__file__).resolve().parents[1]
 INC = ROOT / "thirdparty" / "cui" / "include"
 OUT = ROOT / "src" / "cui"
+API = json.loads((ROOT / "thirdparty" / "cui-api.json").read_text(encoding="utf-8"))
 HEADERS = ["cui/cui.h", "cui/cui_render.h", "cui/cui_app.h"]
 TK = ci.TypeKind
 CK = ci.CursorKind
@@ -502,6 +507,24 @@ def comment(c: ci.Cursor) -> str:
         lines.append(ln.rstrip())
     text = "\n".join(lines).strip()
     return text.replace("\\", "\\\\").replace('"""', "'''")
+
+
+def described(fn: ci.Cursor, name: str) -> str:
+    """Our own line, the comment on `fn` or on its options, or the summary of its page."""
+    entry = API["calls"].get(f"cui_{name}") or API["functions"].get(fn.spelling) or {}
+    doc = LINES.get(name) or comment(fn) or str(entry.get("doc", ""))
+    if doc := re.sub(r"\A-{4}.*-{4}\s*", "", doc):
+        paras = [p for p in doc.split("\n\n") if not p.startswith(("    ", "typedef "))]
+        doc = "\n\n".join(paras).replace('"""', "'''")
+        return f" {doc} " if doc[0] == '"' or doc[-1] == '"' else doc
+    args = list(fn.get_arguments())
+    if args and args[-1].type.kind == TK.POINTER:
+        opts = args[-1].type.get_pointee().get_canonical().get_declaration()
+        if opts.spelling.endswith("_opts") and (doc := comment(opts)):
+            return doc
+    page = entry.get("page")
+    alone = [c["page"] for c in API["calls"].values()].count(page) == 1
+    return str(API["pages"][page]["summary"]) if page and alone else ""
 
 
 def deprecation(fn: ci.Cursor) -> str:
@@ -1151,7 +1174,10 @@ class Planner:
         for c in counts:
             if c not in names:
                 raise Unsupported(f"{rec} has no count field {c}")
-        return out, skipped
+        # CUI reads that many entries, so a count without its array is a NULL read.
+        orphans = {f"{n.removesuffix('s')}_count" for n in skipped} & names
+        skipped += sorted(orphans)
+        return [o for o in out if o[0] not in orphans], skipped
 
     def plan(self, fn: ci.Cursor) -> tuple[list[P], list[str]]:
         """Plans for every parameter, and the opts fields left out."""
@@ -1973,7 +1999,7 @@ class Gen:
         is_method = bool(plans) and plans[0].kind == "ui"
         name = self.method_name(fname)
         parts, sparts = self.sig(plans[1:] if is_method else plans)
-        doc = comment(fn)
+        doc = described(fn, name)
         keep = "self._keep" if is_method else "keep"
         body = [self.guard(fname)] if is_method else ["cdef list keep = []"]
         body += [f"cdef {ty} {nm}" for ty, nm in self.decls(plans)]
@@ -2046,7 +2072,7 @@ class Gen:
             "    cdef readonly object result",
         ]
         attrs += [f"    cdef {ty} {nm}" for ty, nm in self.decls(bplans + eplans[1:])]
-        doc = comment(begin)
+        doc = described(begin, name)
         # CUI may hold pointers into the scope's storage until the frame is painted.
         fbody = [
             "self._need_frame()",

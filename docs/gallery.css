@@ -1,0 +1,8 @@
+/* :not([hidden]) outranks the theme's own rule for lists */
+.md-typeset .gallery ul:not([hidden]) { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); margin: 0; }
+.md-typeset .gallery li { list-style: none; margin: 0 !important; }
+.md-typeset .gallery a { border: .05rem solid var(--md-default-fg-color--lightest); border-radius: .4rem; display: block; overflow: hidden; }
+.md-typeset .gallery a:hover { border-color: var(--md-default-fg-color--light); }
+.gallery img { display: block; height: 6.5rem; object-fit: contain; object-position: center; padding: .3rem; width: 100%; }
+.gallery span { display: block; font-size: .65rem; padding: .4rem .6rem; }
+.md-typeset p > img { border: .05rem solid var(--md-default-fg-color--lightest); border-radius: .4rem; max-width: min(100%, 32rem); }

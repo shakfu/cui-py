@@ -167,3 +167,19 @@ def test_flame_colors_replace_the_theme_series(ctx: cui.Context) -> None:
 def test_buffer_option_takes_a_text_buffer(ctx: cui.Context) -> None:
     with ctx.frame(), ctx.board("b", {}), pytest.raises(TypeError):
         ctx.board_link(1, 1, 2, label_edit="text")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "count"),
+    [
+        ("canvas_controls", ("z", {}), "toggle_count"),
+        ("dot_chart", ("d", [], 0), "annotation_count"),
+        ("hex_view", ("h", b"abc", {}), "range_count"),
+    ],
+)
+def test_a_count_without_its_array_is_not_an_option(
+    ctx: cui.Context, name: str, args: tuple[object, ...], count: str
+) -> None:
+    # CUI would read that many entries through NULL
+    with ctx.frame(), pytest.raises(TypeError, match=count):
+        getattr(ctx, name)(*args, **{count: 1})

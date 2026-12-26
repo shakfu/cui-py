@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A documentation site, built with MkDocs: guides, a page per kind of component, and an API reference. `make docs` writes it to `site/`, `make docs-serve` serves it, and `make docs-deploy` pushes it to the `gh-pages` branch. The component pages, reference and screenshots are generated from the type stub and CUI's `cui-api.json`, so they are not in git.
+
+- `examples/components/`: one program for each of CUI's 176 component pages. `examples/gallery.py` shows them in one window, with their code.
+
+- Docstrings for about 300 `Context` methods that had none.
+
+### Removed
+
+- The options `toggle_count` of `ui.canvas_controls`, `annotation_count` of `ui.dot_chart` and `range_count` of `ui.hex_view`. The array each one counts is not bound, so any value above 0 made CUI read through a null pointer and crash.
+
 ## [0.4.0]
 
 ### Added

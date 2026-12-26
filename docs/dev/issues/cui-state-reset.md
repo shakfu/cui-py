@@ -1,6 +1,6 @@
-# Draft: upstream issue for yappologistic/CUI
+# Upstream issue for yappologistic/CUI
 
-Not filed. Sections follow CUI's bug report form. Attach `docs/dev/issues/cui-state-reset.patch`; it applies to 1.6.0 and to master (604c93f). cui-py carries the same patch as `thirdparty/patches/cui-state-reset.patch`.
+Filed 2026-12-26 as [#251](https://github.com/yappologistic/CUI/issues/251), with the patch inline. Sections follow CUI's bug report form. The patch is `docs/dev/issues/cui-state-reset.patch`; it applies to 1.6.0 and to master (604c93f). cui-py carries the same patch as `thirdparty/patches/cui-state-reset.patch`.
 
 ---
 

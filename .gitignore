@@ -71,6 +71,9 @@ instance/
 
 # Sphinx documentation
 docs/_build/
+# written by tools/gen_docs.py
+docs/components/
+docs/reference/
 
 # PyBuilder
 .pybuilder/

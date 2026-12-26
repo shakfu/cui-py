@@ -6,7 +6,7 @@
 
 .PHONY: all sync build build-pty rebuild test lint lint-check format format-check \
         typecheck qa clean distclean wheel sdist dist check publish-test \
-        publish upgrade coverage coverage-html docs release help \
+        publish upgrade coverage coverage-html docs docs-pages docs-serve docs-deploy release help \
         gen test-window test-asan test-c
 
 # Default target
@@ -123,10 +123,22 @@ coverage-html:
 	@uv run pytest tests/ -v --cov=src/cui --cov-report=html
 	@echo "Coverage report: htmlcov/index.html"
 
-# Build documentation (sphinx is fetched on demand; add it to the dev group
-# to pin a version)
-docs:
-	@uv run --with sphinx sphinx-build -b html docs/ docs/_build/html
+# Write the generated pages, then build the site into site/. The screenshots need
+# the extension, but no window.
+MKDOCS = uv run --group docs mkdocs
+docs-pages:
+	@uv run python tools/gen_docs.py
+
+docs: docs-pages
+	@$(MKDOCS) build --strict
+
+# Serve the site at http://127.0.0.1:8000 and rebuild it when a guide changes
+docs-serve: docs-pages
+	@$(MKDOCS) serve
+
+# Build the site, commit it to the gh-pages branch and push that branch
+docs-deploy: docs-pages
+	@$(MKDOCS) gh-deploy --strict
 
 # Bump the version, commit it and tag it. Needs a clean tree, so the commit holds
 # only the bump. When the version is already set, it only tags.
@@ -191,7 +203,8 @@ help:
 	@echo "  upgrade      - Upgrade all dependencies"
 	@echo "  coverage     - Run tests with coverage"
 	@echo "  coverage-html - Generate HTML coverage report"
-	@echo "  docs         - Build documentation with Sphinx"
+	@echo "  docs         - Build the documentation into site/"
+	@echo "  docs-deploy  - Build the documentation and push it to the gh-pages branch"
 	@echo "  release      - Bump the version, commit and tag (needs a clean tree)"
 	@echo "  clean        - Remove build artifacts"
 	@echo "  distclean    - Remove all generated files"

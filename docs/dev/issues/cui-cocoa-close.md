@@ -1,6 +1,6 @@
-# Draft: upstream issue for yappologistic/CUI
+# Upstream issue for yappologistic/CUI
 
-Not filed. Sections follow CUI's bug report form. Attach `thirdparty/patches/cui-cocoa-close.patch`; it applies to 1.6.0 and to master (604c93f). The program below is `docs/dev/issues/cui-cocoa-close.c`.
+Filed 2026-12-26 as [#252](https://github.com/yappologistic/CUI/issues/252), with the patch inline. Sections follow CUI's bug report form. The patch is `thirdparty/patches/cui-cocoa-close.patch`; it applies to 1.6.0 and to master (604c93f). The program below is `docs/dev/issues/cui-cocoa-close.c`.
 
 ---
 

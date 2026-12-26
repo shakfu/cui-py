@@ -2,7 +2,7 @@
 
 ## Open
 
-- [ ] File `docs/dev/issues/cui-state-reset.md` upstream. Drop `thirdparty/patches/cui-state-reset.patch` once CUI fixes it.
+- [ ] Drop `thirdparty/patches/cui-state-reset.patch` once CUI fixes [#251](https://github.com/yappologistic/CUI/issues/251).
 
 - [ ] Positional string parameters accept `None` only where CUI documents NULL. Today every positional string rejects `None`.
 

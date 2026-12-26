@@ -1107,6 +1107,7 @@ cdef class Context(_GenContext):
 
     @property
     def in_frame(self):
+        """True between `begin_frame` and `end_frame`."""
         return self._in_frame
 
     @property
@@ -1336,6 +1337,7 @@ cdef class Context(_GenContext):
         return t, w, h
 
     def image_destroy(self, tex):
+        """Frees an image. Do not draw it afterwards."""
         self._need_alive()
         self._images.pop(tex, None)
         cui_image_destroy(self.ui, <cui_texture>tex)
@@ -1375,6 +1377,7 @@ cdef class Context(_GenContext):
         return cui_font_load_memory(self.ui, <const char *>data, len(data), True)
 
     def emoji_font_load_memory(self, bytes data not None):
+        """Loads a color emoji font from the bytes of its file. True if it can be used."""
         self._need_alive()
         return cui_emoji_font_load_memory(self.ui, <const char *>data, len(data), True)
 

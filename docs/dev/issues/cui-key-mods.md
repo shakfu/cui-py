@@ -1,6 +1,6 @@
-# Draft: upstream issue for yappologistic/CUI
+# Upstream issue for yappologistic/CUI
 
-Not filed. Sections follow CUI's bug report form. Attach `thirdparty/patches/cui-key-mods.patch`; it applies to 1.6.0 and to master (604c93f).
+Filed 2026-12-26 as [#253](https://github.com/yappologistic/CUI/issues/253), with the patch inline. Sections follow CUI's bug report form. The patch is `thirdparty/patches/cui-key-mods.patch`; it applies to 1.6.0 and to master (604c93f).
 
 ---
 

@@ -4941,6 +4941,7 @@ cdef class _GenContext(_ContextBase):
         return s
 
     def board(self, str id not None, view, *, width=None, height=None, min_zoom=None, max_zoom=None, snap=None, no_grid=None, minimap=None, drag_selects=None, read_only=None, no_connect=None):
+        """A canvas of items the user moves and connects."""
         self._need_frame()
         cdef BoardScope s = BoardScope.__new__(BoardScope)
         s.ctx = self
@@ -4961,6 +4962,11 @@ cdef class _GenContext(_ContextBase):
         return s
 
     def board_item(self, item_id, rect, *, fill=None, tone=None, border=None, border_width=None, radius=None, pad=None, min_width=None, min_height=None, fixed_size=None, locked=None):
+        """An item at *rect in canvas points, moved and resized in place. A width of
+0 is 160; a height of 0 follows the content. Returns true when the item is
+in view: build its content then and call cui_board_item_end (the macro
+does both); otherwise it is only drawn as a box in the minimap and its
+lines still meet it."""
         self._need_frame()
         cdef BoardItemScope s = BoardItemScope.__new__(BoardItemScope)
         s.ctx = self
@@ -4993,6 +4999,7 @@ A board whose caller builds no menu opens none."""
         return s
 
     def box(self, *, id=None, dir=None, width=None, height=None, min_width=None, max_width=None, min_height=None, max_height=None, pad=None, pad_x=None, pad_y=None, pad_top=None, pad_right=None, pad_bottom=None, pad_left=None, gap=None, columns=None, min_column_width=None, wrap=None, align=None, justify=None, bg=None, border_color=None, border=None, radius=None, radius_tl=None, radius_tr=None, radius_br=None, radius_bl=None, elevation=None, scroll_x=None, scroll_y=None, clip=None, opacity=None, direction=None):
+        """A container. `dir` sets how it places its children: `COLUMN`, `ROW`, `STACK` or `GRID`."""
         self._need_frame()
         cdef BoxScope s = BoxScope.__new__(BoxScope)
         s.ctx = self
@@ -5044,6 +5051,7 @@ A board whose caller builds no menu opens none."""
         return s
 
     def card(self, *, id=None, width=None, height=None, min_width=None, max_width=None, pad=None, pad_x=None, pad_y=None, gap=None, dir=None, align=None, wrap=None, hoverable=None, muted=None, selected=None):
+        """returns true when clicked (hoverable)"""
         self._need_frame()
         cdef CardScope s = CardScope.__new__(CardScope)
         s.ctx = self
@@ -5067,6 +5075,9 @@ A board whose caller builds no menu opens none."""
         return s
 
     def card_stack(self, str id not None, count, *, width=None, height=None, visible=None):
+        """Card stack: a deck where the top card can be flicked away left or right.
+Build `count` cards; card 0 is the top. end returns -1 or 1 on the frame
+the top card leaves (to the left or right), else 0."""
         self._need_frame()
         cdef CardStackScope s = CardStackScope.__new__(CardStackScope)
         s.ctx = self
@@ -5080,6 +5091,7 @@ A board whose caller builds no menu opens none."""
         return s
 
     def card_stack_item(self, depth):
+        """One card of a `card_stack`; `depth` 0 is the top."""
         self._need_frame()
         cdef CardStackItemScope s = CardStackItemScope.__new__(CardStackItemScope)
         s.ctx = self
@@ -5088,6 +5100,7 @@ A board whose caller builds no menu opens none."""
         return s
 
     def carousel(self, str id not None, count, index, *, height=None, auto_advance=None, gap=None, no_arrows=None, no_dots=None, loop=None):
+        """Slides the user swipes, drags, scrolls or pages with the arrows and dots. Build every slide in it with `carousel_slide`."""
         self._need_frame()
         cdef CarouselScope s = CarouselScope.__new__(CarouselScope)
         s.ctx = self
@@ -5105,6 +5118,7 @@ A board whose caller builds no menu opens none."""
         return s
 
     def carousel_slide(self):
+        """One slide of a `carousel`."""
         self._need_frame()
         cdef CarouselSlideScope s = CarouselSlideScope.__new__(CarouselSlideScope)
         s.ctx = self
@@ -5124,6 +5138,7 @@ fit; further pushes keep the current mode and still require matching pops."""
         return s
 
     def column(self, *, id=None, dir=None, width=None, height=None, min_width=None, max_width=None, min_height=None, max_height=None, pad=None, pad_x=None, pad_y=None, pad_top=None, pad_right=None, pad_bottom=None, pad_left=None, gap=None, columns=None, min_column_width=None, wrap=None, align=None, justify=None, bg=None, border_color=None, border=None, radius=None, radius_tl=None, radius_tr=None, radius_br=None, radius_bl=None, elevation=None, scroll_x=None, scroll_y=None, clip=None, opacity=None, direction=None):
+        """A container that places its children from top to bottom."""
         self._need_frame()
         cdef ColumnScope s = ColumnScope.__new__(ColumnScope)
         s.ctx = self
@@ -5240,6 +5255,8 @@ scopes nest; a push past that keeps the state around it and still needs its pop.
         return s
 
     def dock(self, str id not None, *, size=None, magnify=None):
+        """Dock: a row of icons that grow as the pointer passes, with labels and a
+dot under the running ones. Each item returns true when clicked."""
         self._need_frame()
         cdef DockScope s = DockScope.__new__(DockScope)
         s.ctx = self
@@ -5251,6 +5268,8 @@ scopes nest; a push past that keeps the state around it and still needs its pop.
         return s
 
     def dock_panel(self, str title not None, open, *, icon=None, dirty=None):
+        """Returns true while the panel's content should be built; then call
+cui_dock_panel_end."""
         self._need_frame()
         cdef DockPanelScope s = DockPanelScope.__new__(DockPanelScope)
         s.ctx = self
@@ -5263,6 +5282,26 @@ scopes nest; a push past that keeps the state around it and still needs its pop.
         return s
 
     def dockspace(self, str id not None, *, layout=None, width=None, height=None, min_panel_width=None, min_panel_height=None, shortcuts=None):
+        """Dockspace: an IDE style workspace that lays out your panels in a tree of
+resizable splits whose leaves hold one or more panels as document tabs.
+Submit every panel each frame between cui_dockspace_begin and
+cui_dockspace_end; the dockspace decides where it goes, and a panel's
+content is built only while its tab is the one showing:
+
+Drag a divider to resize. Drag a tab out of its strip to re-dock it: drop
+targets appear over the leaf under the pointer (the middle stacks it as a
+tab, the four sides split the leaf) and along the dockspace's outer edges,
+with a tinted preview of where it will land; Esc cancels. A leaf that loses
+its last panel collapses into its neighbour. The x on a tab writes
+*open = false; set it back to true (from a View menu) and the panel
+returns to its last place, or as a tab in the largest leaf. Pass NULL for a
+panel that cannot be closed. Panels are identified by title ("Log (3)###log"
+keeps the identity while the label changes), unique within a dockspace and
+at most 63 bytes; a dockspace holds up to 48 panels. The id is global (it
+ignores cui_push_id), so cui_dock_save and cui_dock_load can be called from
+anywhere. Dockspaces lay out from the previous frame's size, so a panel
+that appears or reopens shows from the next frame (one is requested).
+After cui_dock_panel_begin, cui_last_rect gives the panel's tab."""
         self._need_frame()
         cdef DockspaceScope s = DockspaceScope.__new__(DockspaceScope)
         s.ctx = self
@@ -5278,6 +5317,7 @@ scopes nest; a push past that keeps the state around it and still needs its pop.
         return s
 
     def expandable_card(self, str title not None, open, *, description=None, icon=None, badge=None, badge_tone=None):
+        """Expandable card: a card whose header opens a body with a height spring."""
         self._need_frame()
         cdef ExpandableCardScope s = ExpandableCardScope.__new__(ExpandableCardScope)
         s.ctx = self
@@ -5305,6 +5345,9 @@ scope, Tab visits unscoped controls. An open modal takes precedence."""
         return s
 
     def hover_card(self, str id not None, *, placement=None, width=None, delay=None):
+        """Hover card: rich content that appears when the pointer rests on the
+previous component, and stays while the pointer is over either.
+Holding the left mouse button defers opening until release."""
         self._need_frame()
         cdef HoverCardScope s = HoverCardScope.__new__(HoverCardScope)
         s.ctx = self
@@ -5328,6 +5371,14 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def inspector(self, str id not None, *, width=None, label_width=None):
+        """Property inspector: labelled rows in folding groups, a label column on the
+left (drag the line between the columns to resize it) and an editor on the
+right. Every row returns true when its value changed. Groups end at the
+next group or at cui_inspector_end.
+
+Number rows are scrub fields: drag the field or its label sideways (Shift
+for fine steps), click to type, arrows step. Rows can also be used outside
+an inspector."""
         self._need_frame()
         cdef InspectorScope s = InspectorScope.__new__(InspectorScope)
         s.ctx = self
@@ -5339,6 +5390,7 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def kanban(self, str id not None):
+        """Columns of cards the user drags between stages."""
         self._need_frame()
         cdef KanbanScope s = KanbanScope.__new__(KanbanScope)
         s.ctx = self
@@ -5348,6 +5400,7 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def kanban_card(self, card_id):
+        """One card of a `kanban_column`; build its content inside."""
         self._need_frame()
         cdef KanbanCardScope s = KanbanCardScope.__new__(KanbanCardScope)
         s.ctx = self
@@ -5356,6 +5409,7 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def kanban_column(self, str title not None, card_count, *, dot=None, limit=None, width=None):
+        """One stage of a `kanban` board, with its title and number of cards."""
         self._need_frame()
         cdef KanbanColumnScope s = KanbanColumnScope.__new__(KanbanColumnScope)
         s.ctx = self
@@ -5369,6 +5423,7 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def menu(self, str label not None, *, icon=None, variant=None, placement=None, width=None, icon_only=None):
+        """Dropdown menu: a button that opens a menu. Items return true when chosen."""
         self._need_frame()
         cdef MenuScope s = MenuScope.__new__(MenuScope)
         s.ctx = self
@@ -5383,6 +5438,12 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def menu_bar(self, str id not None, *, no_border=None):
+        """Menu bar: File / Edit / View along the top of a window. Each menu holds
+the usual menu items (cui_menu_item, cui_menu_separator, cui_menu_label).
+Once a menu is open, hovering another one switches to it. Alt (on its own)
+or F10 focuses the bar; arrows move between menus and items, Enter
+chooses, Esc steps back. Alt + a menu's mnemonic letter opens it (the
+first letter of its label unless `mnemonic` says otherwise)."""
         self._need_frame()
         cdef MenuBarScope s = MenuBarScope.__new__(MenuBarScope)
         s.ctx = self
@@ -5393,6 +5454,8 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def menu_bar_menu(self, str label not None, *, mnemonic=None, width=None, disabled=None):
+        """One menu of the bar. Returns true while its items should be built; call
+cui_menu_bar_menu_end only then."""
         self._need_frame()
         cdef MenuBarMenuScope s = MenuBarMenuScope.__new__(MenuBarMenuScope)
         s.ctx = self
@@ -5405,6 +5468,7 @@ as in the 64th, and its pop still matches it."""
         return s
 
     def node(self, node_id, x, y, str title not None, *, width=None, icon=None):
+        """A node at a canvas position. The scope's `x` and `y` follow a drag."""
         self._need_frame()
         cdef NodeScope s = NodeScope.__new__(NodeScope)
         s.ctx = self
@@ -5428,6 +5492,7 @@ the view, so their text is sharpest at 100% zoom and below."""
         return s
 
     def node_editor(self, str id not None, view, *, width=None, height=None, min_zoom=None, max_zoom=None, no_grid=None, minimap=None, plain=None):
+        """A canvas of nodes whose pins the user connects."""
         self._need_frame()
         cdef NodeEditorScope s = NodeEditorScope.__new__(NodeEditorScope)
         s.ctx = self
@@ -5456,6 +5521,8 @@ for the children of that segment, then call cui_path_bar_menu_end."""
         return s
 
     def popover(self, str id not None, *, placement=None, width=None, pad=None, gap=None):
+        """Popover anchored to the previous component. Toggle it with
+cui_popover_toggle / cui_popover_open."""
         self._need_frame()
         cdef PopoverScope s = PopoverScope.__new__(PopoverScope)
         s.ctx = self
@@ -5469,6 +5536,9 @@ for the children of that segment, then call cui_path_bar_menu_end."""
         return s
 
     def reasoning(self, str id not None, *, thinking=None, seconds=None, title=None):
+        """Reasoning: a model's thinking. While thinking, the header shimmers and
+counts the seconds; afterwards it reads "Thought for 12s" and the body
+folds away. Click the header to open or close it. Put text inside."""
         self._need_frame()
         cdef ReasoningScope s = ReasoningScope.__new__(ReasoningScope)
         s.ctx = self
@@ -5481,10 +5551,7 @@ for the children of that segment, then call cui_path_bar_menu_end."""
         return s
 
     def reorder(self, str id not None, order):
-        """Reorderable list: drag rows to reorder. `order` holds your item indices in
-display order and is rewritten when a row is dropped. Build the rows in
-display order: for (i...) cui_reorder_item(ui, i) { draw item order[i] }.
-Returns true on the frame the order changes."""
+        """A list whose rows the user drags. `order` holds item indices in display order. Build each row in a `reorder_item`."""
         self._need_frame()
         cdef ReorderScope s = ReorderScope.__new__(ReorderScope)
         s.ctx = self
@@ -5496,6 +5563,7 @@ Returns true on the frame the order changes."""
         return s
 
     def reorder_item(self, position):
+        """One row of a `reorder` list."""
         self._need_frame()
         cdef ReorderItemScope s = ReorderItemScope.__new__(ReorderItemScope)
         s.ctx = self
@@ -5504,6 +5572,7 @@ Returns true on the frame the order changes."""
         return s
 
     def row(self, *, id=None, dir=None, width=None, height=None, min_width=None, max_width=None, min_height=None, max_height=None, pad=None, pad_x=None, pad_y=None, pad_top=None, pad_right=None, pad_bottom=None, pad_left=None, gap=None, columns=None, min_column_width=None, wrap=None, align=None, justify=None, bg=None, border_color=None, border=None, radius=None, radius_tl=None, radius_tr=None, radius_br=None, radius_bl=None, elevation=None, scroll_x=None, scroll_y=None, clip=None, opacity=None, direction=None):
+        """A container that places its children from left to right."""
         self._need_frame()
         cdef RowScope s = RowScope.__new__(RowScope)
         s.ctx = self
@@ -5547,6 +5616,7 @@ Returns true on the frame the order changes."""
         return s
 
     def scroll(self, *, id=None, width=None, height=None, horizontal=None, pad=None, gap=None, fade_edges=None, fade_color=None):
+        """Scroll area with smooth scrolling and overlay scrollbars."""
         self._need_frame()
         cdef ScrollScope s = ScrollScope.__new__(ScrollScope)
         s.ctx = self
@@ -5563,6 +5633,7 @@ Returns true on the frame the order changes."""
         return s
 
     def sheet(self, str title not None, open, *, side=None, size=None, description=None):
+        """A panel that slides in from an edge. Escape or a click outside closes it."""
         self._need_frame()
         cdef SheetScope s = SheetScope.__new__(SheetScope)
         s.ctx = self
@@ -5576,6 +5647,11 @@ Returns true on the frame the order changes."""
         return s
 
     def skeleton_group(self, *, dither=None, width=None, gap=None):
+        """Skeleton group: placeholders for content that is loading, built inside it with
+cui_skeleton (in rows and columns as the content will be), share one shine that passes
+over them together. With `dither` they are drawn in dots and a band of brighter dots
+travels over them, asking for 20 frames a second while on screen; reduced motion holds
+the band still. Groups nest."""
         self._need_frame()
         cdef SkeletonGroupScope s = SkeletonGroupScope.__new__(SkeletonGroupScope)
         s.ctx = self
@@ -5587,6 +5663,8 @@ Returns true on the frame the order changes."""
         return s
 
     def split(self, str id not None, ratio, *, vertical=None, min_first=None, min_second=None, width=None, height=None):
+        """Resizable split view: two panes with a draggable divider. `ratio` is the
+size of the first pane in 0..1. Call cui_split_next between the panes."""
         self._need_frame()
         cdef SplitScope s = SplitScope.__new__(SplitScope)
         s.ctx = self
@@ -5602,6 +5680,8 @@ Returns true on the frame the order changes."""
         return s
 
     def spotlight(self, str id not None, *, width=None, height=None, pad=None, gap=None, color=None, beam=None):
+        """Spotlight card: a soft light follows the pointer across the card and lights
+the nearest stretch of its border. beam sends a light around the edge."""
         self._need_frame()
         cdef SpotlightScope s = SpotlightScope.__new__(SpotlightScope)
         s.ctx = self
@@ -5617,6 +5697,10 @@ Returns true on the frame the order changes."""
         return s
 
     def status_bar(self, str id not None, *, no_border=None):
+        """Status bar: a thin bar along the bottom of a window, with a hairline on
+top and no fill of its own (put it in a box with the background you want).
+Items go left to right; cui_status_bar_spacer sends the rest to the right
+edge."""
         self._need_frame()
         cdef StatusBarScope s = StatusBarScope.__new__(StatusBarScope)
         s.ctx = self
@@ -5627,6 +5711,7 @@ Returns true on the frame the order changes."""
         return s
 
     def swipe_item(self, str id not None, left, right):
+        """A row that slides aside to show action buttons."""
         self._need_frame()
         cdef SwipeItemScope s = SwipeItemScope.__new__(SwipeItemScope)
         s.ctx = self
@@ -5639,6 +5724,7 @@ Returns true on the frame the order changes."""
         return s
 
     def table(self, str id not None, columns, *, sort=None, height=None, striped=None, compact=None, selectable=None, plain=None):
+        """Rows and columns. Call `table_row` for each row, then one `table_cell_text` or `table_cell` per column."""
         self._need_frame()
         cdef TableScope s = TableScope.__new__(TableScope)
         s.ctx = self
@@ -5656,6 +5742,18 @@ Returns true on the frame the order changes."""
         return s
 
     def title_bar(self, str id not None, *, icon=None, title=None, no_border=None, no_window_buttons=None):
+        """Title bar: the top row of a window that draws its own title bar (cui_app_desc.custom_title_bar),
+with an optional icon and title, then the app's controls, and the window buttons (minimize,
+maximize or restore, close) at the end. Its empty space and its title move the window, and a
+double click there maximizes or restores it, as on the system's title bar. The bar is 40 points
+high: give the controls in it CUI_SIZE_SM. Like the other bars it has no fill of its own and a
+hairline under it. The title and the window buttons dim while the window is in the background.
+Where the system draws the title bar (macOS, X11, Wayland, SDL2, GLFW, an app without custom_title_bar)
+it is the same bar without window buttons, so one layout serves both.
+
+A sidebar can reach up into the title bar: put a segment with .no_window_buttons at the top of
+the sidebar and the main one at the top of the content beside it. Each segment moves the
+window; up to four make up the title bar of one frame."""
         self._need_frame()
         cdef TitleBarScope s = TitleBarScope.__new__(TitleBarScope)
         s.ctx = self
@@ -5669,6 +5767,7 @@ Returns true on the frame the order changes."""
         return s
 
     def toolbar(self, str id not None, *, no_border=None, style=None):
+        """A row of tool buttons."""
         self._need_frame()
         cdef ToolbarScope s = ToolbarScope.__new__(ToolbarScope)
         s.ctx = self
@@ -5688,6 +5787,7 @@ Returns true on the frame the order changes."""
         return s
 
     def tree(self, str label not None, open, *, icon=None, leaf=None, selected=None):
+        """Tree view node."""
         self._need_frame()
         cdef TreeScope s = TreeScope.__new__(TreeScope)
         s.ctx = self
@@ -5701,6 +5801,7 @@ Returns true on the frame the order changes."""
         return s
 
     def tree_table(self, str id not None, columns, nodes, *, width=None, height=None, row_height=None, root=None, sort=None, cursor=None, guides=None, draggable=None):
+        """A tree with columns. Call `tree_table_row` until it returns a negative index."""
         self._need_frame()
         cdef TreeTableScope s = TreeTableScope.__new__(TreeTableScope)
         s.ctx = self
@@ -5734,6 +5835,8 @@ cui_menu_item and friends, then call cui_tree_table_menu_end."""
         return s
 
     def user_menu(self, str name not None, *, detail=None, status=None, avatar=None, compact=None, placement=None, width=None):
+        """User menu: an avatar, a name and a line of detail that opens a menu of
+account actions. Put menu items between begin and end."""
         self._need_frame()
         cdef UserMenuScope s = UserMenuScope.__new__(UserMenuScope)
         s.ctx = self
@@ -5749,6 +5852,13 @@ cui_menu_item and friends, then call cui_tree_table_menu_end."""
         return s
 
     def veil(self, str id not None, revealed, *, label=None, hint=None, toggle=None, radius=None, color=None, width=None):
+        """Veil: covers what is built inside it (a picture, a secret such as an API key, a spoiler)
+with a slowly moving dither in muted tones that keeps its space. A click, or Enter or
+Space, reveals it: the veil dissolves dot by dot in about a quarter of a second, and
+comes back the same way when *revealed is set to false again. While covered, the content
+takes no clicks and no keyboard focus. Reduced motion holds the noise still and reveals at once.
+
+cui_veil_begin_ex returns true on the frame a click or a key changed *revealed."""
         self._need_frame()
         cdef VeilScope s = VeilScope.__new__(VeilScope)
         s.ctx = self
@@ -5792,11 +5902,13 @@ rows stay fast. Fills first/last with the visible range for this row count."""
         cui_set_viewport(self.ui, c_width, c_height, c_scale)
 
     def viewport_size(self):
+        """The drawable size in points. Branch on it to change a layout."""
         self._need_alive()
         cdef cui_vec2 r = cui_viewport_size(self.ui)
         return _from_cui_vec2(r)
 
     def dpi_scale(self):
+        """Pixels per point: 2.0 on a typical Retina display."""
         self._need_alive()
         cdef float r = cui_dpi_scale(self.ui)
         return r
@@ -5816,6 +5928,7 @@ Negative means "only on input"."""
         return r
 
     def request_redraw(self):
+        """Asks for another frame after this one, without waiting for input."""
         self._need_alive()
         cui_request_redraw(self.ui)
 
@@ -5830,16 +5943,19 @@ of redrawing continuously."""
         cui_request_wakeup(self.ui, c_seconds)
 
     def time(self):
+        """Seconds since the context was made, as the frames counted them."""
         self._need_alive()
         cdef double r = cui_time(self.ui)
         return r
 
     def delta_time(self):
+        """Seconds since the last frame."""
         self._need_alive()
         cdef float r = cui_delta_time(self.ui)
         return r
 
     def frame_count(self):
+        """Frames built since the context was made."""
         self._need_alive()
         cdef uint64_t r = cui_frame_count(self.ui)
         return r
@@ -5859,6 +5975,7 @@ of redrawing continuously."""
         return r
 
     def input_mouse_move(self, x, y):
+        """Reports the pointer's position, in points."""
         self._need_input()
         cdef float c_x
         cdef float c_y
@@ -5867,6 +5984,7 @@ of redrawing continuously."""
         cui_input_mouse_move(self.ui, c_x, c_y)
 
     def input_mouse_button(self, button, down):
+        """Reports a `MOUSE_*` button going down or up at the last position."""
         self._need_input()
         cdef cui_mouse_button c_button
         cdef cbool c_down
@@ -5875,10 +5993,12 @@ of redrawing continuously."""
         cui_input_mouse_button(self.ui, c_button, c_down)
 
     def input_mouse_leave(self):
+        """Reports that the pointer left the window."""
         self._need_input()
         cui_input_mouse_leave(self.ui)
 
     def input_scroll(self, dx, dy):
+        """Reports the wheel or trackpad, in lines. Positive `dy` scrolls up."""
         self._need_input()
         cdef float c_dx
         cdef float c_dy
@@ -5887,6 +6007,7 @@ of redrawing continuously."""
         cui_input_scroll(self.ui, c_dx, c_dy)
 
     def input_key(self, key, down, mods):
+        """Reports a key going down or up, with the `MOD_*` flags held. `KEY_NONE` reports modifiers alone."""
         self._need_input()
         cdef cui_key c_key
         cdef cbool c_down
@@ -5897,18 +6018,21 @@ of redrawing continuously."""
         cui_input_key(self.ui, c_key, c_down, c_mods)
 
     def input_text(self, str utf8 not None):
+        """Reports typed text."""
         self._need_input()
         cdef const char * c_utf8
         c_utf8 = _cstr(self._keep, utf8)
         cui_input_text(self.ui, c_utf8)
 
     def input_focus(self, window_focused):
+        """Reports that the window gained or lost the keyboard focus."""
         self._need_input()
         cdef cbool c_window_focused
         c_window_focused = <cbool>bool(window_focused)
         cui_input_focus(self.ui, c_window_focused)
 
     def input_touch(self, finger, down, x, y):
+        """Reports a finger going down or up at x, y."""
         self._need_input()
         cdef int c_finger
         cdef cbool c_down
@@ -5921,6 +6045,7 @@ of redrawing continuously."""
         cui_input_touch(self.ui, c_finger, c_down, c_x, c_y)
 
     def input_touch_move(self, finger, x, y):
+        """Reports a new position of a finger that is down."""
         self._need_input()
         cdef int c_finger
         cdef float c_x
@@ -5931,6 +6056,7 @@ of redrawing continuously."""
         cui_input_touch_move(self.ui, c_finger, c_x, c_y)
 
     def input_touch_cancel(self, finger):
+        """Reports that the system took a touch away; nothing is clicked."""
         self._need_input()
         cdef int c_finger
         c_finger = <int>finger
@@ -5946,6 +6072,7 @@ last position in cui_touch_pos for that frame, so a tap can be placed."""
         return r
 
     def touch_down(self, finger):
+        """True while the finger is on the screen."""
         self._need_frame()
         cdef int c_finger
         c_finger = <int>finger
@@ -5953,6 +6080,7 @@ last position in cui_touch_pos for that frame, so a tap can be placed."""
         return r
 
     def touch_pressed(self, finger):
+        """True in the frame the finger goes down."""
         self._need_frame()
         cdef int c_finger
         c_finger = <int>finger
@@ -5960,6 +6088,7 @@ last position in cui_touch_pos for that frame, so a tap can be placed."""
         return r
 
     def touch_released(self, finger):
+        """True in the frame the finger goes up."""
         self._need_frame()
         cdef int c_finger
         c_finger = <int>finger
@@ -5967,6 +6096,7 @@ last position in cui_touch_pos for that frame, so a tap can be placed."""
         return r
 
     def touch_pos(self, finger):
+        """The finger's position, in points."""
         self._need_frame()
         cdef int c_finger
         c_finger = <int>finger
@@ -5986,6 +6116,7 @@ platform reports it), then the drop itself. Paths are UTF-8 and copied."""
         cui_input_file_hover(self.ui, c_hovering, c_x, c_y)
 
     def input_file_drop(self, paths, x, y):
+        """Reports files dropped at x, y."""
         self._need_input()
         cdef _StrArray c_paths
         cdef int c_count
@@ -6005,6 +6136,7 @@ platform reports it), then the drop itself. Paths are UTF-8 and copied."""
         return r
 
     def dropped_file(self, index):
+        """Path number `index` of the files dropped this frame, or None."""
         self._need_frame()
         cdef int c_index
         c_index = <int>index
@@ -6012,6 +6144,7 @@ platform reports it), then the drop itself. Paths are UTF-8 and copied."""
         return _str_or_none(r)
 
     def file_drag_active(self):
+        """True while files are dragged over the window."""
         self._need_frame()
         cdef cbool r = cui_file_drag_active(self.ui)
         return r
@@ -6026,6 +6159,7 @@ with CUI_CURSOR_ARROW."""
         cui_set_cursor(self.ui, c_cursor)
 
     def get_cursor(self):
+        """The `CURSOR_*` shape the last frame asked for."""
         self._need_alive()
         cdef cui_cursor r = cui_get_cursor(self.ui)
         return r
@@ -6041,6 +6175,7 @@ valid until the next call."""
         cui_set_clipboard_text(self.ui, c_text)
 
     def get_clipboard_text(self):
+        """The text on the clipboard; empty when it holds none."""
         self._need_alive()
         cdef const char * r = cui_get_clipboard_text(self.ui)
         return _str_or_none(r)
@@ -6054,6 +6189,7 @@ valid until the next call."""
         return r
 
     def key_down(self, key):
+        """True while the key is down."""
         self._need_alive()
         cdef cui_key c_key
         c_key = <cui_key><int>key
@@ -6061,6 +6197,7 @@ valid until the next call."""
         return r
 
     def shortcut(self, mods, key):
+        """True in the frame `key` goes down with exactly the `MOD_*` flags in `mods`."""
         self._need_frame()
         cdef int c_mods
         cdef cui_key c_key
@@ -6070,16 +6207,19 @@ valid until the next call."""
         return r
 
     def key_mods(self):
+        """The `MOD_*` flags held now."""
         self._need_alive()
         cdef int r = cui_key_mods(self.ui)
         return r
 
     def mouse_pos(self):
+        """The pointer's position, in points."""
         self._need_frame()
         cdef cui_vec2 r = cui_mouse_pos(self.ui)
         return _from_cui_vec2(r)
 
     def mouse_down(self, b):
+        """True while a `MOUSE_*` button is down."""
         self._need_frame()
         cdef cui_mouse_button c_b
         c_b = <cui_mouse_button><int>b
@@ -6087,6 +6227,7 @@ valid until the next call."""
         return r
 
     def mouse_clicked(self, b):
+        """True in the frame a `MOUSE_*` button goes down."""
         self._need_frame()
         cdef cui_mouse_button c_b
         c_b = <cui_mouse_button><int>b
@@ -6102,39 +6243,46 @@ the focused text field is built."""
         return r
 
     def wants_mouse(self):
+        """True while the pointer is over a component or drags one."""
         self._need_alive()
         cdef cbool r = cui_wants_mouse(self.ui)
         return r
 
     def set_theme(self, mode):
+        """Sets the theme to a `THEME_*`."""
         self._need_alive()
         cdef cui_theme_mode c_mode
         c_mode = <cui_theme_mode><int>mode
         cui_set_theme(self.ui, c_mode)
 
     def get_theme_mode(self):
+        """The current `THEME_*`."""
         self._need_alive()
         cdef cui_theme_mode r = cui_get_theme_mode(self.ui)
         return r
 
     def set_accent(self, accent):
+        """Sets the accent color to an `ACCENT_*`."""
         self._need_alive()
         cdef cui_accent c_accent
         c_accent = <cui_accent><int>accent
         cui_set_accent(self.ui, c_accent)
 
     def get_accent(self):
+        """The current `ACCENT_*`."""
         self._need_alive()
         cdef cui_accent r = cui_get_accent(self.ui)
         return r
 
     def set_reduced_motion(self, reduced):
+        """Turns animations off or on."""
         self._need_alive()
         cdef cbool c_reduced
         c_reduced = <cbool>bool(reduced)
         cui_set_reduced_motion(self.ui, c_reduced)
 
     def color_of(self, c):
+        """resolves tokens"""
         self._need_alive()
         cdef cui_color c_c
         c_c = _to_cui_color(c)
@@ -6142,6 +6290,7 @@ the focused text field is built."""
         return _from_cui_color(r)
 
     def token_color(self, token):
+        """The active theme's color for a `TOKEN_*`."""
         self._need_alive()
         cdef cui_token c_token
         c_token = <cui_token><int>token
@@ -6149,6 +6298,7 @@ the focused text field is built."""
         return _from_cui_color(r)
 
     def font_load_file(self, str path not None):
+        """Loads a TTF, OTF or TTC file. Returns the font, or -1 on failure."""
         self._need_alive()
         cdef const char * c_path
         c_path = _cstr(self._keep, path)
@@ -6211,20 +6361,24 @@ bidi formatting are unsupported; the shaper implements an experimental OpenType 
         return _from_cui_text_metrics(r)
 
     def spacer(self):
+        """Empty space that grows, and pushes what follows to the end."""
         self._need_frame()
         cui_spacer(self.ui)
 
     def gap(self, size):
+        """Fixed empty space of `size` points."""
         self._need_frame()
         cdef float c_size
         c_size = <float>size
         cui_gap(self.ui, c_size)
 
     def separator(self):
+        """A thin line: horizontal in a column, vertical in a row."""
         self._need_frame()
         cui_separator(self.ui)
 
     def scroll_to(self, str scroll_id not None, y):
+        """Scrolls the area named `scroll_id` to `y` points from its top."""
         self._need_frame()
         cdef const char * c_scroll_id
         cdef float c_y
@@ -6245,13 +6399,12 @@ edge; a row taller than the view gets its top at the top. For keyboard selection
         cui_scroll_reveal(self.ui, c_scroll_id, c_row)
 
     def split_next(self):
+        """Starts the second pane of a `split`."""
         self._need_frame()
         cui_split_next(self.ui)
 
     def make_id(self, str str not None):
-        """------------------------------------------------------------------------
-Identity
-------------------------------------------------------------------------"""
+        """The id CUI gives `str` in the current id scope."""
         self._need_frame()
         cdef const char * c_str
         c_str = _cstr(self._keep, str)
@@ -6259,6 +6412,7 @@ Identity
         return r
 
     def push_id_int(self, value):
+        """Makes the ids that follow depend on `value`, to the end of the frame. In a loop use `id_scope(str(i))`, which ends with its block."""
         self._need_frame()
         cdef int c_value
         c_value = <int>value
@@ -6271,6 +6425,7 @@ Identity
         return r
 
     def last_rect(self):
+        """Where the component built just before was in the last layout."""
         self._need_frame()
         cdef cui_rect r = cui_last_rect(self.ui)
         return _from_cui_rect(r)
@@ -6284,11 +6439,13 @@ Identity
         return _from_cui_rect(r)
 
     def last_hovered(self):
+        """True while the pointer is over the component built just before."""
         self._need_frame()
         cdef cbool r = cui_last_hovered(self.ui)
         return r
 
     def is_disabled(self):
+        """True inside `disabled_scope(True)`."""
         self._need_frame()
         cdef cbool r = cui_is_disabled(self.ui)
         return r
@@ -6311,6 +6468,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return r
 
     def text(self, str text not None, *, font=None, size=None, color=None, align=None, nowrap=None, tabular=None, selectable=None, width=None, line_height=None, direction=None):
+        """Text that wraps to the width it gets."""
         self._need_frame()
         cdef const char * c_text
         cdef cui_text_opts c_opts
@@ -6329,6 +6487,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         cui_text_ex(self.ui, c_text, &c_opts)
 
     def heading(self, str text not None, level):
+        """A title. `level` 1 to 4 is 36, 28, 22 or 17 points."""
         self._need_frame()
         cdef const char * c_text
         cdef int c_level
@@ -6337,36 +6496,42 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         cui_heading(self.ui, c_text, c_level)
 
     def label(self, str text not None):
+        """Text in medium weight, as above a field."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
         cui_label(self.ui, c_text)
 
     def secondary(self, str text not None):
+        """Supporting text in the secondary color."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
         cui_secondary(self.ui, c_text)
 
     def muted(self, str text not None):
+        """Small text in the muted color."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
         cui_muted(self.ui, c_text)
 
     def code(self, str text not None):
+        """Inline code."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
         cui_code(self.ui, c_text)
 
     def kbd(self, str keys not None):
+        """A key or key combination, drawn as keycaps."""
         self._need_frame()
         cdef const char * c_keys
         c_keys = _cstr(self._keep, keys)
         cui_kbd(self.ui, c_keys)
 
     def link(self, str text not None):
+        """Text that looks and acts as a link. True when clicked; open the page yourself."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
@@ -6374,6 +6539,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return r
 
     def icon(self, str icon not None, size, color):
+        """The Lucide icon set embedded as a font, used by name through CUI_ICON_* constants."""
         self._need_frame()
         cdef const char * c_icon
         cdef float c_size
@@ -6384,6 +6550,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         cui_icon(self.ui, c_icon, c_size, c_color)
 
     def button(self, str label not None, *, variant=None, size=None, icon=None, icon_right=None, disabled=None, loading=None, full_width=None, selected=None, tooltip=None, shortcut=None, width=None, color=None):
+        """Starts an action when clicked. It comes in six variants and three sizes, with an optional icon and a loading state."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_button_opts c_opts
@@ -6427,6 +6594,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return r
 
     def segmented(self, str id not None, items, index, *, size=None, full_width=None, icons=None):
+        """Segmented control: a row of options with a gliding highlight."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_items
@@ -6450,6 +6618,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return (r, c_index)
 
     def checkbox(self, str label not None, value, *, description=None, disabled=None, indeterminate=None):
+        """A box to tick."""
         self._need_frame()
         cdef const char * c_label
         cdef cbool c_value
@@ -6464,6 +6633,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return (r, c_value)
 
     def switch(self, str label not None, value, *, description=None, disabled=None, indeterminate=None):
+        """An on/off switch."""
         self._need_frame()
         cdef const char * c_label
         cdef cbool c_value
@@ -6478,6 +6648,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return (r, c_value)
 
     def radio(self, str label not None, value, option, *, description=None, disabled=None, indeterminate=None):
+        """One choice of several. Give each its own `option` and all the same `value`."""
         self._need_frame()
         cdef const char * c_label
         cdef int c_value
@@ -6494,6 +6665,7 @@ click-on-press scope stack, or the global setting if no scope is active)."""
         return (r, c_value)
 
     def radio_group(self, str id not None, items, index):
+        """A column of radio buttons."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_items
@@ -6546,6 +6718,7 @@ selects the other thumb, and the slider keys adjust the focused thumb."""
         return (r, c_lo, c_hi)
 
     def rating(self, str id not None, value, max):
+        """A row of `max` stars."""
         self._need_frame()
         cdef const char * c_id
         cdef int c_value
@@ -6557,6 +6730,7 @@ selects the other thumb, and the slider keys adjust the focused thumb."""
         return (r, c_value)
 
     def chip(self, str label not None, selected, *, icon=None, disabled=None):
+        """A small toggle, for filters and tags."""
         self._need_frame()
         cdef const char * c_label
         cdef cbool c_selected
@@ -6706,6 +6880,7 @@ returns focus to its trigger when its list closes."""
         return (r, c_index)
 
     def calendar(self, str id not None, value):
+        """A month to pick a day from."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_date c_value
@@ -6715,6 +6890,7 @@ returns focus to its trigger when its list closes."""
         return (r, _from_cui_date(c_value))
 
     def date_picker(self, str id not None, value, *, label=None, placeholder=None, width=None):
+        """A field that opens a calendar."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_date c_value
@@ -6729,6 +6905,7 @@ returns focus to its trigger when its list closes."""
         return (r, _from_cui_date(c_value))
 
     def color_picker(self, str id not None, value):
+        """A swatch that opens a saturation and brightness square, a hue bar and preset swatches."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_color c_value
@@ -6738,6 +6915,7 @@ returns focus to its trigger when its list closes."""
         return (r, _from_cui_color(c_value))
 
     def tabs(self, str id not None, items, index, *, variant=None, icons=None, full_width=None, badges=None, size=None):
+        """Switches between views with a row of labels and an underline that slides to the active one."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_items
@@ -6767,6 +6945,8 @@ returns focus to its trigger when its list closes."""
         return (r, c_index)
 
     def nav_item(self, str label not None, *, icon=None, badge=None, selected=None, group=None):
+        """Sidebar navigation item with a gliding selection highlight shared by all
+items in the same group."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_nav_opts c_opts
@@ -6780,6 +6960,7 @@ returns focus to its trigger when its list closes."""
         return r
 
     def nav_section(self, str title not None):
+        """A heading between sidebar items."""
         self._need_frame()
         cdef const char * c_title
         c_title = _cstr(self._keep, title)
@@ -6855,18 +7036,21 @@ also while it is closed."""
         cui_popover_open(self.ui, c_id)
 
     def popover_close(self, str id not None):
+        """Closes the popover named `id`."""
         self._need_alive()
         cdef const char * c_id
         c_id = _cstr(self._keep, id)
         cui_popover_close(self.ui, c_id)
 
     def popover_toggle(self, str id not None):
+        """Opens the popover named `id`, or closes it."""
         self._need_alive()
         cdef const char * c_id
         c_id = _cstr(self._keep, id)
         cui_popover_toggle(self.ui, c_id)
 
     def popover_is_open(self, str id not None):
+        """True while the popover named `id` is open."""
         self._need_frame()
         cdef const char * c_id
         c_id = _cstr(self._keep, id)
@@ -6874,6 +7058,7 @@ also while it is closed."""
         return r
 
     def menu_item(self, str label not None, *, icon=None, shortcut=None, danger=None, disabled=None, checked=None, font=None, text_size=None):
+        """One entry of a menu. True when chosen; the menu then closes."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_menu_item_opts c_opts
@@ -6890,10 +7075,12 @@ also while it is closed."""
         return r
 
     def menu_separator(self):
+        """A line between menu entries."""
         self._need_frame()
         cui_menu_separator(self.ui)
 
     def menu_label(self, str text not None):
+        """A heading inside a menu."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
@@ -6925,6 +7112,7 @@ whether its action button was pressed before the toast started closing."""
         return r
 
     def toast_action_clicked(self, handle):
+        """True once after the user pressed the toast's action button."""
         self._need_frame()
         cdef int c_handle
         c_handle = <int>handle
@@ -6932,6 +7120,7 @@ whether its action button was pressed before the toast started closing."""
         return r
 
     def toast_dismiss(self, handle):
+        """Closes a toast before its time is up."""
         self._need_frame()
         cdef int c_handle
         c_handle = <int>handle
@@ -6952,6 +7141,7 @@ whether its action button was pressed before the toast started closing."""
         return r
 
     def progress(self, value, *, indeterminate=None, tone=None, height=None, label=None, show_value=None, width=None, dither=None):
+        """A bar filled from 0 to 1."""
         self._need_frame()
         cdef float c_value
         cdef cui_progress_opts c_opts
@@ -6979,6 +7169,7 @@ whether its action button was pressed before the toast started closing."""
         cui_spinner_ex(self.ui, c_size, &c_opts)
 
     def skeleton(self, width, height):
+        """A gray shape that stands in for content still loading."""
         self._need_frame()
         cdef cui_size c_width
         cdef float c_height
@@ -6987,6 +7178,7 @@ whether its action button was pressed before the toast started closing."""
         cui_skeleton(self.ui, c_width, c_height)
 
     def badge(self, str text not None, *, tone=None, dot=None, solid=None, icon=None, size=None):
+        """A small colored label."""
         self._need_frame()
         cdef const char * c_text
         cdef cui_badge_opts c_opts
@@ -7000,6 +7192,7 @@ whether its action button was pressed before the toast started closing."""
         cui_badge_ex(self.ui, c_text, &c_opts)
 
     def avatar(self, str name not None, *, size=None, image=None, status=None, square=None):
+        """A round picture, or the initials of `name`."""
         self._need_frame()
         cdef const char * c_name
         cdef cui_avatar_opts c_opts
@@ -7012,6 +7205,7 @@ whether its action button was pressed before the toast started closing."""
         cui_avatar_ex(self.ui, c_name, &c_opts)
 
     def avatar_group(self, names, max_visible, size):
+        """Overlapping avatars; those past `max_visible` become a count."""
         self._need_frame()
         cdef _StrArray c_names
         cdef int c_count
@@ -7038,6 +7232,7 @@ whether its action button was pressed before the toast started closing."""
         return r
 
     def metric(self, str label not None, str value not None, *, delta=None, delta_label=None, spark=None, icon=None, width=None, lower_is_better=None, color=None):
+        """A number with its label and, as an option, its change."""
         self._need_frame()
         cdef const char * c_label
         cdef const char * c_value
@@ -7059,6 +7254,7 @@ whether its action button was pressed before the toast started closing."""
         cui_metric_ex(self.ui, c_label, c_value, &c_opts)
 
     def meter(self, str label not None, used, total, str unit not None):
+        """A bar of `used` out of `total`, with both as text."""
         self._need_frame()
         cdef const char * c_label
         cdef float c_used
@@ -7071,11 +7267,13 @@ whether its action button was pressed before the toast started closing."""
         cui_meter(self.ui, c_label, c_used, c_total, c_unit)
 
     def tree_clicked(self):
+        """True when the row of the tree node just begun was clicked."""
         self._need_frame()
         cdef cbool r = cui_tree_clicked(self.ui)
         return r
 
     def list_item(self, str title not None, *, icon=None, subtitle=None, trailing=None, selected=None, avatar=None):
+        """List item: a selectable row with optional icon, subtitle and trailing text."""
         self._need_frame()
         cdef const char * c_title
         cdef cui_list_item_opts c_opts
@@ -7107,6 +7305,17 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_table_reveal_row(self.ui, c_row)
 
     def table_group_row(self, open, *, disabled=None):
+        """Inside a cui_table block: a group header row whose cells follow, as after
+cui_table_row. It draws a chevron at the start of its first cell, before the
+cells you add (the group's name, its totals). A click, Enter or Space toggles
+*open; Right opens and Left closes (the other way round right to left). It
+always takes keyboard focus, whatever `selectable` says, and is never drawn
+selected. It takes no row number, so cui_table_reveal_row counts only
+cui_table_row calls, and the stripes start again after it. Add the group's
+rows only while *open is true, sorted as you like. Returns true on the frame
+*open changes. The keys it acts on are taken: cui_key_pressed reports Left,
+Right, Enter and Space as not pressed after it, also when *open was already
+as asked. Ctrl, Alt and Super chords neither fold it nor are taken."""
         self._need_frame()
         cdef cbool c_open
         cdef cui_table_group_row_opts c_opts
@@ -7122,12 +7331,14 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_table_cell(self.ui)
 
     def table_cell_text(self, str text not None):
+        """The next cell of the row, as text."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
         cui_table_cell_text(self.ui, c_text)
 
     def line_chart(self, str id not None, series, *, width=None, height=None, labels=None, area=None, no_grid=None, no_legend=None, stacked=None, smooth=None, format=None, min=None, max=None, annotations=None, dither=None, x_min=None, x_max=None):
+        """Lines, thresholds and points drawn over a chart, each with a two-line label that moves out of the way of the others."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_series
@@ -7162,6 +7373,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_line_chart_ex(self.ui, c_id, <cui_series *>c_series.ptr, c_count, &c_opts)
 
     def bar_chart(self, str id not None, series, *, width=None, height=None, labels=None, area=None, no_grid=None, no_legend=None, stacked=None, smooth=None, format=None, min=None, max=None, annotations=None, dither=None, x_min=None, x_max=None):
+        """Vertical bars, grouped by category."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_series
@@ -7196,6 +7408,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_bar_chart_ex(self.ui, c_id, <cui_series *>c_series.ptr, c_count, &c_opts)
 
     def donut_chart(self, str id not None, values, labels, *, width=None, height=None, labels_=None, area=None, no_grid=None, no_legend=None, stacked=None, smooth=None, format=None, min=None, max=None, annotations=None, dither=None, x_min=None, x_max=None):
+        """A ring divided by value, with a legend."""
         self._need_frame()
         cdef const char * c_id
         cdef _FloatArray c_values
@@ -7235,6 +7448,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_donut_chart_ex(self.ui, c_id, c_values.ptr, c_labels.ptr, c_count, &c_opts)
 
     def sparkline(self, values, width, height, color):
+        """A small line chart without axes."""
         self._need_frame()
         cdef _FloatArray c_values
         cdef int c_count
@@ -7250,6 +7464,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_sparkline(self.ui, c_values.ptr, c_count, c_width, c_height, c_color)
 
     def gauge(self, str label not None, value, size):
+        """A dial that shows a value from 0 to 1. `size` 0 is 140 points."""
         self._need_frame()
         cdef const char * c_label
         cdef float c_value
@@ -7260,6 +7475,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         cui_gauge(self.ui, c_label, c_value, c_size)
 
     def pattern_meter(self, str id not None, parts, *, total=None, label=None, unit=None, format=None, free_label=None, grayscale=None, no_legend=None, height=None, width=None):
+        """A stacked usage bar for storage, budgets and quotas. Every part has a color and its own density of dots, so the bar still reads in grayscale, in print and for people who cannot tell the hues apart."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_parts
@@ -7282,6 +7498,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         return r
 
     def image(self, tex, *, width=None, height=None, radius=None, tint=None):
+        """Draws an image made by `image_load` or `image_create`."""
         self._need_frame()
         cdef cui_texture c_tex
         cdef cui_image_opts c_opts
@@ -7340,8 +7557,7 @@ Only a table with `height` scrolls; others, and a row not laid out yet, are left
         return (r, _from_cui_rect(c_crop))
 
     def command_palette(self, open, commands):
-        """Spotlight style command palette. Returns the index of the chosen command,
-or -1. Open it with a shortcut: if (cui_shortcut(ui, CUI_MOD_PRIMARY, CUI_KEY_K)) open = true;"""
+        """A command search over the window. Returns the index of the chosen command, or -1."""
         self._need_frame()
         cdef cbool c_open
         cdef _Mem c_commands
@@ -7361,6 +7577,7 @@ string is the palette's own and changes with its next call."""
         return _str_or_none(r)
 
     def radio_cards(self, str id not None, choices, index, *, columns=None):
+        """One choice out of a few, shown as cards with a title and a line of explanation each."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_choices
@@ -7421,6 +7638,8 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return r
 
     def hold_button(self, str label not None, *, duration=None, icon=None, variant=None):
+        """Hold to confirm: a destructive action that fills while held and fires when
+full. Returns true once."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_hold_opts c_opts
@@ -7441,6 +7660,7 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return r
 
     def timeline_item(self, str title not None, *, time=None, description=None, icon=None, tone=None, last=None):
+        """Activity timeline item."""
         self._need_frame()
         cdef const char * c_title
         cdef cui_timeline_opts c_opts
@@ -7465,6 +7685,9 @@ Keyboard focus stays on the button when the check appears or disappears."""
         cui_progress_ring(self.ui, c_label, c_value, c_size)
 
     def split_button(self, str label not None, items, *, variant=None, size=None, icon=None, item_icons=None, disabled=None):
+        """Split button: a main action with a menu of related actions on the chevron.
+Returns 0 when the main part is clicked, 1 + i when menu item i is chosen
+and -1 otherwise."""
         self._need_frame()
         cdef const char * c_label
         cdef _StrArray c_items
@@ -7488,6 +7711,10 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return r
 
     def toggle_group(self, str id not None, labels, values, *, icons=None, exclusive=None, icon_only=None, size=None):
+        """Toggle group: a row of toggles (bold, italic...). values[i] is toggled
+when item i is clicked; with exclusive set exactly one stays on. Labels
+become tooltips when icon_only is set. Left and Right move focus one item.
+Returns true when a value changed."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_labels
@@ -7514,6 +7741,8 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return (r, c_values.tolist())
 
     def confirm_button(self, str label not None, *, confirm_label=None, icon=None, variant=None, size=None, timeout=None):
+        """Two step destructive button: the first click morphs it into a confirm
+state with a countdown, the second click confirms. Returns true once."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_confirm_opts c_opts
@@ -7528,6 +7757,7 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return r
 
     def status_button(self, str label not None, status, *, busy_label=None, success_label=None, error_label=None, icon=None, variant=None, size=None):
+        """A button that shows the progress of the work it started: a spinner while busy, then a check or an error."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_status c_status
@@ -7545,6 +7775,12 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return r
 
     def status_spinner(self, str id not None, status, *, size=None, color=None, keep=None):
+        """Status spinner: a dither ring while the status is busy that resolves when the work ends: it
+fills to a disc in the success color with a check, or the danger color with a cross, holds
+it for a moment and dissolves away. It keeps its space throughout. Returns true while it
+shows something, so an app can stop calling it after a result.
+
+Idle shows nothing. Reduced motion shows the ring still and the result at once."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_status c_status
@@ -7559,6 +7795,7 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return r
 
     def reactions(self, str id not None, items):
+        """Reaction buttons with a count each, as under a message or a post."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -7570,6 +7807,7 @@ Keyboard focus stays on the button when the check appears or disappears."""
         return (r, _list_cui_reaction(c_items))
 
     def speed_dial(self, str id not None, actions, *, icon=None, placement=None, tooltip=None):
+        """A round floating button that fans out a few related actions."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_actions
@@ -7605,6 +7843,7 @@ Returns true when mode changed."""
         return r
 
     def data_grid_row(self, row):
+        """Starts row `index`. Call it for `first` up to `last` of the scope."""
         self._need_frame()
         cdef int c_row
         c_row = <int>row
@@ -7612,10 +7851,12 @@ Returns true when mode changed."""
         return r
 
     def data_grid_cell(self):
+        """Starts the next cell of the row; build any component in it."""
         self._need_frame()
         cui_data_grid_cell(self.ui)
 
     def data_grid_cell_text(self, str text not None):
+        """The next cell of the row, as text."""
         self._need_frame()
         cdef const char * c_text
         c_text = _cstr(self._keep, text)
@@ -7658,6 +7899,7 @@ Enter or clicking away commits, Esc reverts. True when committed."""
         return (r, c_open)
 
     def filter_bar(self, str id not None, fields, selected, TextBuffer search not None):
+        """A search field with one menu per field. `selected` holds a bit mask of the choices of each."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_fields
@@ -7693,11 +7935,18 @@ cells: cui_tree_table_name first, then cui_data_grid_cell(_text)."""
         cui_tree_table_name(self.ui, c_label, c_icon)
 
     def tree_table_depth(self):
+        """The depth of the row just begun; 0 is the top level."""
         self._need_frame()
         cdef int r = cui_tree_table_depth(self.ui)
         return r
 
     def path_bar(self, str id not None, segments, *, icon=None, text=None, placeholder=None, size=None, width=None, menus=None, no_edit=None):
+        """Path bar: a breadcrumb for file and scene paths. Segments are clickable,
+the last one is the current place. Middle segments that do not fit
+collapse into a "..." menu. With .menus, the chevron after segment k opens
+a menu you fill with the children of segment k (cui_path_bar_menu_begin).
+Click the empty part (or the current segment), or press Ctrl+L, to type a
+path: Enter submits it, Esc or clicking away cancels."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_segments
@@ -7767,6 +8016,9 @@ cells: cui_tree_table_name first, then cui_data_grid_cell(_text)."""
         return (r, c_open)
 
     def code_block(self, str id not None, str code not None, *, lang=None, title=None, line_numbers=None, highlight_from=None, highlight_to=None, max_height=None, size=None, no_header=None):
+        """Code block with syntax highlighting (lang: "c", "cpp", "js", "ts",
+"python", "rust", "go", "json", "shell", "sql", or "text" for none), line numbers, a title bar and a
+copy button. Long lines scroll sideways."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_code
@@ -7785,6 +8037,8 @@ cells: cui_tree_table_name first, then cui_data_grid_cell(_text)."""
         cui_code_block_ex(self.ui, c_id, c_code, &c_opts)
 
     def json_view(self, str id not None, str json not None, *, expand_depth=None, max_height=None, max_nodes=None, plain=None):
+        """JSON viewer: a collapsible tree with typed colors and item counts.
+Returns false when the text is not valid JSON (and shows the error)."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_json
@@ -7813,6 +8067,7 @@ selection as of the last frame. The strings are the viewer's own and change with
         return _str_or_none(r)
 
     def json_view_selected_value(self, str id not None):
+        """The value of the selected node as text, or None."""
         self._need_frame()
         cdef const char * c_id
         c_id = _cstr(self._keep, id)
@@ -7820,6 +8075,34 @@ selection as of the last frame. The strings are the viewer's own and change with
         return _str_or_none(r)
 
     def markdown(self, str id not None, str text not None, *, width=None, fit_content=None, length=None, size=None, color=None, streaming=None, compact=None):
+        """Markdown view: renders your markdown text (UTF-8) as native content, every
+frame, without keeping a copy:
+
+Supported: ATX headings (# to ######) and setext headings (=== and ---
+under a line), paragraphs (single newlines are soft breaks; two trailing
+spaces, a trailing backslash or <br> break the line), **bold**, *italic*
+(and _ forms), ~~strikethrough~~, `inline code`, [links](url) and
+![images](url) (shown as links to the image), <https://autolinks>, bare
+https:// and www. links, backslash escapes, &amp; &lt; &gt; &quot; &#39;
+&nbsp;, bullet (- * +) and ordered (1. or 1)) lists nested by indentation,
+task items (- [ ] and - [x]), block quotes, fenced code blocks (``` or ~~~
+with a language, drawn by cui_code_block with its highlighter), indented
+code, horizontal rules (--- *** ___) and pipe tables with an alignment row
+(drawn with cui_table, scrolling sideways when narrower than their columns).
+Everything else (HTML, reference links, footnotes, math) shows as plain
+text. Containers nest at most 12 deep; deeper content shows as text.
+
+With .streaming set (text still arriving, as in an AI reply), an unclosed
+**, *, ~~, `, [link] or (url) at the very end renders as if it were
+closed, markers that may still grow are held back, and an unfinished
+table row or heading underline waits for its line, so appending text never
+flickers between styles. An unclosed code fence always runs to the end.
+
+Links use the accent color with an underline that firms up on hover, show
+their URL as a tooltip, take Tab focus and activate with Enter. Text is not
+selectable (CUI text has no selection yet); code blocks have a copy button.
+Parsing allocates only from the frame arena (about 16 bytes a line and a
+few dozen per inline marker), so a long reply re-parses every frame."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_text
@@ -7838,6 +8121,7 @@ selection as of the last frame. The strings are the viewer's own and change with
         return _from_cui_markdown_result(r)
 
     def code_editor(self, str id not None, TextBuffer buf not None, *, lang=None, width=None, height=None, size=None, tab_size=None, use_tabs=None, read_only=None, no_line_numbers=None, autofocus=None, placeholder=None, marks=None):
+        """Edits source code, with line numbers and syntax colors."""
         self._need_frame()
         cdef const char * c_id
         cdef TextBuffer b_buf
@@ -7896,6 +8180,7 @@ focus the editor and scroll there. Call from the same id scope."""
         cui_code_editor_find(self.ui, c_id, c_query)
 
     def diff_view(self, str id not None, str old_text not None, str new_text not None, *, mode=None, language=None, old_title=None, new_title=None, current=None, context=None, no_fold=None, ignore_eol=None, split_min_width=None, width=None, height=None, size=None):
+        """Shows what changed between two texts."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_old_text
@@ -7921,6 +8206,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return _from_cui_diff_result(r)
 
     def diff_view_rows(self, str id not None, first, cap):
+        """Rows `first` onward of the diff the view last showed. The count is that of all rows."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_rows
@@ -7935,6 +8221,8 @@ focus the editor and scroll there. Call from the same id scope."""
         return (r, _list_cui_diff_row(c_rows)[:_clamp_count(r - (<long long>c_first), c_rows.n)])
 
     def chat_message(self, str text not None, *, mine=None, author=None, time=None, status=None, grouped=None, last_in_group=None, avatar=None, markdown=None):
+        """Chat message bubble. Consecutive messages from one person set grouped so
+they stack tightly and show the avatar once."""
         self._need_frame()
         cdef const char * c_text
         cdef cui_chat_opts c_opts
@@ -7951,18 +8239,21 @@ focus the editor and scroll there. Call from the same id scope."""
         cui_chat_message_ex(self.ui, c_text, &c_opts)
 
     def chat_divider(self, str label not None):
+        """A line with a label between messages, such as a date."""
         self._need_frame()
         cdef const char * c_label
         c_label = _cstr(self._keep, label)
         cui_chat_divider(self.ui, c_label)
 
     def typing_indicator(self, str name not None):
+        """Moving dots that show `name` is typing."""
         self._need_frame()
         cdef const char * c_name
         c_name = _cstr(self._keep, name)
         cui_typing_indicator(self.ui, c_name)
 
     def comment(self, str id not None, str author not None, str text not None, *, time=None, depth=None, likes=None, liked=None, edited=None, badge=None):
+        """A comment with its author, time, replies indented under it and a like button."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_author
@@ -7982,6 +8273,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def presence(self, str id not None, users, max_visible, size):
+        """Avatars of the people who are here, with a status ring."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_users
@@ -7996,6 +8288,7 @@ focus the editor and scroll there. Call from the same id scope."""
         cui_presence(self.ui, c_id, <cui_presence_user *>c_users.ptr, c_count, c_max_visible, c_size)
 
     def image_compare(self, str id not None, before, after, pos, *, width=None, height=None, before_label=None, after_label=None, aspect=None):
+        """Before and after: drag the divider to compare two images. *pos is 0..1."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_texture c_before
@@ -8016,6 +8309,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return (r, c_pos)
 
     def counter(self, str id not None, value, *, format=None, size=None, font=None, color=None, group_thousands=None):
+        """Odometer: a number whose digits roll to their new values."""
         self._need_frame()
         cdef const char * c_id
         cdef double c_value
@@ -8031,6 +8325,7 @@ focus the editor and scroll there. Call from the same id scope."""
         cui_counter_ex(self.ui, c_id, c_value, &c_opts)
 
     def ticker(self, str id not None, items, *, speed=None, height=None):
+        """Items that scroll past."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8045,6 +8340,8 @@ focus the editor and scroll there. Call from the same id scope."""
         cui_ticker_ex(self.ui, c_id, <cui_ticker_item *>c_items.ptr, c_count, &c_opts)
 
     def heatmap(self, str id not None, values, rows, cols, *, cell=None, min=None, max=None, color=None, format=None, width=None):
+        """Heatmap: a rows x cols matrix (values[row * cols + col]) in five steps from
+the empty surface to the accent, with the range and a Less / More key below."""
         self._need_frame()
         cdef const char * c_id
         cdef _FloatArray c_values
@@ -8068,6 +8365,8 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def calendar_heatmap(self, str id not None, start, values, *, cell=None, color=None, format=None, unit=None):
+        """Calendar heatmap: one cell per day from start, weeks as columns, in five
+levels, with month and weekday labels and a Less / More legend."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_date c_start
@@ -8088,6 +8387,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def treemap(self, str id not None, items, *, width=None, height=None, format=None, selected=None):
+        """Rectangles sized by value. Returns the index of the one clicked, or -1."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8105,6 +8405,9 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def radar_chart(self, str id not None, series, axes, *, size=None, max=None, format=None, no_legend=None):
+        """Radar chart: series over shared axes (series[i].values[axis]), light fills with crisp
+outlines on hairline rings. The last series shows its points, or the one nearest the
+pointer, with a chip of the hovered value."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_series
@@ -8127,6 +8430,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def funnel(self, str id not None, stages, *, width=None, height=None, format=None, color=None):
+        """Funnel: stages narrowing by value, with the conversion between them."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_stages
@@ -8171,6 +8475,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def waffle(self, str id not None, items, *, cell=None, columns=None, rows=None, format=None):
+        """Waffle: a 10 x 10 grid of squares split by share, with a legend."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8188,6 +8493,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def split_bar(self, str id not None, items, *, width=None, height=None, format=None, no_legend=None):
+        """Split bar: one bar split into parts, with a legend of values and shares."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8205,6 +8511,8 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def bar_list(self, str id not None, items, *, width=None, format=None, max_rows=None, keep_order=None, color=None):
+        """Bar list: ranked horizontal bars. Rows are keyed by label, so when the
+values change the bars grow and the rows slide to their new rank."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8223,6 +8531,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def activity_rings(self, str id not None, rings, *, size=None, thickness=None, center=None, caption=None, legend=None):
+        """Activity rings: concentric progress rings; values past 1 keep winding."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_rings
@@ -8241,6 +8550,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def scatter_chart(self, str id not None, series, *, width=None, height=None, x_label=None, y_label=None, x_format=None, y_format=None, no_legend=None):
+        """Points on two axes, with an optional third value as the size of each bubble."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_series
@@ -8261,6 +8571,7 @@ focus the editor and scroll there. Call from the same id scope."""
         return r
 
     def radial_gauge(self, str id not None, value, min, max, *, label=None, format=None, unit=None, size=None, sweep=None, bands=None, ticks=None, target=None, show_target=None, no_needle=None, style=None, detail=None, color=None):
+        """One value on an arc, for dashboards: load, speed, temperature, a score against a goal. The number is the hero; the arc around it says how full."""
         self._need_frame()
         cdef const char * c_id
         cdef float c_value
@@ -8424,6 +8735,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cui_number_roll_ex(self.ui, c_id, c_text, &c_opts)
 
     def gradient_text(self, str text not None, *, font=None, size=None, from_=None, to=None, animate=None, width=None):
+        """Text painted with a gradient from one color to another; animate makes it drift."""
         self._need_frame()
         cdef const char * c_text
         cdef cui_gradient_text_opts c_opts
@@ -8438,6 +8750,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cui_gradient_text_ex(self.ui, c_text, &c_opts)
 
     def loader(self, *, style=None, size=None, color=None):
+        """Animated indicators for work in progress, in five styles."""
         self._need_frame()
         cdef cui_loader_opts c_opts
         memset(&c_opts, 0, sizeof(c_opts))
@@ -8447,6 +8760,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cui_loader_ex(self.ui, &c_opts)
 
     def dock_item(self, str icon not None, str label not None, *, color=None, running=None, badge=None):
+        """One icon of a `dock`. True when clicked."""
         self._need_frame()
         cdef const char * c_icon
         cdef const char * c_label
@@ -8461,10 +8775,12 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def dock_separator(self):
+        """A line between dock items."""
         self._need_frame()
         cui_dock_separator(self.ui)
 
     def tab_bar(self, str id not None, items, selected, *, width=None, labels_on_selected_only=None):
+        """A floating bar of icon tabs, as at the bottom of a phone app."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8482,6 +8798,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return (r, c_selected)
 
     def control_tile(self, str label not None, on, *, icon=None, detail=None, color=None, width=None, wide=None):
+        """Control tile: a large toggle with an icon, a label and a state line."""
         self._need_frame()
         cdef const char * c_label
         cdef cbool c_on
@@ -8498,6 +8815,8 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return (r, c_on)
 
     def waveform(self, str id not None, peaks, progress, *, width=None, height=None, bar=None, gap=None, color=None):
+        """Waveform: bars from peaks (0..1). With progress, the played part is
+colored and clicking or dragging seeks; returns true when it did."""
         self._need_frame()
         cdef const char * c_id
         cdef _FloatArray c_peaks
@@ -8519,6 +8838,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return (r, c_progress)
 
     def now_playing(self, str id not None, np, *, width=None, compact=None):
+        """A media player card. Returns `PLAYER_*` flags and the new state."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_np
@@ -8532,6 +8852,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return (r, _list_cui_now_playing(c_np)[0])
 
     def tool_call(self, str id not None, str name not None, *, status=None, icon=None, detail=None, input=None, output=None, seconds=None):
+        """One tool an agent called, with its status, input and output."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_name
@@ -8548,6 +8869,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cui_tool_call_ex(self.ui, c_id, c_name, &c_opts)
 
     def agent_plan(self, str id not None, steps, *, title=None):
+        """The steps of an agent's plan with their status. Returns the index of the one clicked, or -1."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_steps
@@ -8562,6 +8884,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def agent_status(self, str text not None, *, status=None, seconds=None, icon=None):
+        """Agent status pill: what the agent is doing right now and for how long."""
         self._need_frame()
         cdef const char * c_text
         cdef cui_agent_status_opts c_opts
@@ -8573,6 +8896,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cui_agent_status_ex(self.ui, c_text, &c_opts)
 
     def source_list(self, str id not None, sources):
+        """Cards of the sources used. Returns the index of the one clicked, or -1."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_sources
@@ -8584,6 +8908,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def citation(self, number, source):
+        """A numbered reference in a text; hover shows the source. True when clicked."""
         self._need_frame()
         cdef int c_number
         cdef _Mem c_source
@@ -8593,6 +8918,8 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def context_meter(self, str id not None, used, limit, *, parts=None, unit=None):
+        """Context meter: a small ring of how full the context is; hover for a
+breakdown. It turns amber past 80% and red past 95%."""
         self._need_frame()
         cdef const char * c_id
         cdef float c_used
@@ -8610,6 +8937,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         cui_context_meter_ex(self.ui, c_id, c_used, c_limit, &c_opts)
 
     def response_actions(self, str id not None, *, copy_text=None, vote=None, no_regenerate=None, no_share=None):
+        """Copy, retry and rate buttons under an answer. Returns `RESPONSE_*` flags."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_response_actions_opts c_opts
@@ -8623,6 +8951,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def prompt_suggestions(self, str id not None, items, *, columns=None):
+        """Prompts to start from. Returns the index of the one clicked, or -1."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -8655,6 +8984,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return (r, c_selected)
 
     def chat_composer(self, str id not None, TextBuffer buf not None, *, placeholder=None, busy=None, attachments=None, removed=None, models=None, model=None, max_lines=None, width=None, mic=None, recording=None, levels=None, record_seconds=None):
+        """A message field with its buttons. Returns `COMPOSER_*` flags."""
         self._need_frame()
         cdef const char * c_id
         cdef TextBuffer b_buf
@@ -8690,6 +9020,11 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def voice_orb(self, str id not None, state, level, *, size=None, color=None):
+        """Deprecated: use the voice session (cui_voice_session), the voice waveform
+(cui_voice_wave) or the composer's recorder instead. Kept so existing code
+builds; it gets no new features.
+Voice orb: a living shape for voice modes. level is the input or output
+loudness (0..1). Returns true when clicked."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_voice_state c_state
@@ -8705,6 +9040,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def voice_wave(self, str id not None, levels, *, clip=None, progress=None, owners=None, owner=None, color=None, pitch=None, step=None, width=None):
+        """A strip of dots that shows the level of a voice, or a clip with its played part."""
         self._need_frame()
         cdef const char * c_id
         cdef _FloatArray c_levels
@@ -8731,6 +9067,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return r
 
     def voice_note(self, str id not None, note, *, mine=None, width=None):
+        """A recorded message in a bubble, with play and pause, its waveform as the seek bar, the time and a speed chip."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_note
@@ -8744,6 +9081,7 @@ Pass the formatted text ("$64,210", "1.2k"); digits are tabular."""
         return (r, _list_cui_voice_note(c_note)[0])
 
     def voice_session(self, str id not None, state, levels, *, owners=None, label=None, transcript=None, upcoming=None, speaker=None, you=None, assistant=None, muted=None, no_end=None, width=None):
+        """The panel of a spoken conversation. Returns `VOICE_SESSION_*` flags."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_voice_state c_state
@@ -8799,6 +9137,7 @@ A drag ends when the event list shrinks, the calendar is disabled or
         return (r, _list_cui_cal_event(c_events))
 
     def month_calendar(self, str id not None, month, events, *, selected=None, first_weekday=None, cell_height=None, month_names=None, day_names=None, hour12=None, today=None):
+        """A month grid with the events of each day, for schedules and planners."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_date c_month
@@ -8855,6 +9194,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, _list_cui_gantt_task(c_tasks))
 
     def confirm_popover(self, str id not None, *, title=None, description=None, confirm_label=None, cancel_label=None, danger=None, placement=None):
+        """A small question anchored to the previous component. `popover_open(id)` opens it. Returns True when confirmed."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_confirm_popover_opts c_opts
@@ -8870,6 +9210,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return r
 
     def expandable_text(self, str id not None, str text not None, *, lines=None, size=None, color=None, fade_to=None):
+        """Text clamped to a few lines with a fade and Show more / Show less."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_text
@@ -8885,6 +9226,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return r
 
     def toc(self, str scroll_id not None, items):
+        """Links to the headings of a scroll area. Returns the index of the one in view."""
         self._need_frame()
         cdef const char * c_scroll_id
         cdef _Mem c_items
@@ -8896,12 +9238,15 @@ A drag ends when the task list shrinks, the chart is disabled or
         return r
 
     def toc_anchor(self, str anchor not None):
+        """Marks the place in the scroll area that a `TocItem` points to."""
         self._need_frame()
         cdef const char * c_anchor
         c_anchor = _cstr(self._keep, anchor)
         cui_toc_anchor(self.ui, c_anchor)
 
     def banner(self, str text not None, open, *, tone=None, icon=None, action=None, dismissible=None):
+        """Announcement banner across the top of a view. Collapses smoothly when
+dismissed (*open becomes false). Returns true when the action is clicked."""
         self._need_frame()
         cdef const char * c_text
         cdef cbool c_open
@@ -8917,6 +9262,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, c_open)
 
     def countdown(self, str id not None, seconds_left, *, hide_days=None, compact=None):
+        """Countdown: days, hours, minutes and seconds as tiles whose digits roll."""
         self._need_frame()
         cdef const char * c_id
         cdef double c_seconds_left
@@ -8929,6 +9275,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         cui_countdown_ex(self.ui, c_id, c_seconds_left, &c_opts)
 
     def checklist(self, str id not None, steps, *, title=None, description=None):
+        """A card with a progress ring and steps; the first unfinished step opens to show its description and action button."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_steps
@@ -8985,6 +9332,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, _from_cui_date_range(c_range))
 
     def date_range_picker(self, str id not None, range, *, label=None, placeholder=None, width=None, no_presets=None):
+        """A field that opens a calendar to pick the first and last day."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_date_range c_range
@@ -9000,6 +9348,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, _from_cui_date_range(c_range))
 
     def time_picker(self, str id not None, hour, minute, *, label=None, twelve_hour=None, minute_step=None, width=None):
+        """Time picker: a field that opens hour and minute columns. hour is 0..23."""
         self._need_frame()
         cdef const char * c_id
         cdef int c_hour
@@ -9017,6 +9366,8 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, c_hour, c_minute)
 
     def wheel_picker(self, str id not None, items, index, *, rows=None, width=None, loop=None, join_left=None, join_right=None):
+        """join_left / join_right square off the selection band so wheels placed
+side by side share one continuous band."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_items
@@ -9052,6 +9403,8 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, c_hour, c_minute)
 
     def ruler_slider(self, str label not None, value, min, max, *, step=None, major_every=None, spacing=None, format=None, unit=None, width=None):
+        """Ruler slider: a tape measure that slides under a fixed marker, with
+momentum and snapping to step."""
         self._need_frame()
         cdef const char * c_label
         cdef float c_value
@@ -9073,6 +9426,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, c_value)
 
     def histogram_slider(self, str label not None, bins, lo, hi, min, max, *, height=None, format=None):
+        """Range slider over a histogram of the data it filters."""
         self._need_frame()
         cdef const char * c_label
         cdef _FloatArray c_bins
@@ -9097,6 +9451,13 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, c_lo, c_hi)
 
     def knob(self, str id not None, value, min, max, *, label=None, format=None, unit=None, size=None, step=None, reset=None, bipolar=None, log_scale=None, hide_value=None, disabled=None, color=None):
+        """Knob, fader and level meter: the controls of audio, synth and mixer panels.
+
+Knobs turn by dragging up and down (Shift for fine steps); the wheel turns a
+focused knob or fader. Double-click, Delete or Backspace go back to `reset`
+(0 unless set, kept within the range: 0 dB, the middle of -1..1, or the
+minimum of 20..20000). Arrows step, Shift+arrows and Page Up/Down step ten
+times as far, Home and End go to the ends."""
         self._need_frame()
         cdef const char * c_id
         cdef float c_value
@@ -9123,6 +9484,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, c_value)
 
     def fader(self, str id not None, value, min, max, *, label=None, format=None, unit=None, length=None, horizontal=None, step=None, reset=None, ticks=None, meter=None, hide_value=None, disabled=None):
+        """A vertical slider, as on a mixing desk."""
         self._need_frame()
         cdef const char * c_id
         cdef float c_value
@@ -9181,6 +9543,9 @@ A drag ends when the task list shrinks, the chart is disabled or
         return r
 
     def signature_pad(self, str id not None, *, width=None, height=None, placeholder=None, ink=None):
+        """Signature pad: draw with the mouse or a pen. The strokes are kept for you;
+read them with cui_signature_points (stroke_ends[i] is one past the last
+point of stroke i)."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_signature_opts c_opts
@@ -9194,6 +9559,7 @@ A drag ends when the task list shrinks, the chart is disabled or
         return r
 
     def signature_points(self, str id not None):
+        """The strokes: the number of points, the points, and how many belong to each stroke."""
         self._need_frame()
         cdef const char * c_id
         cdef const cui_vec2 * c_points
@@ -9207,12 +9573,17 @@ A drag ends when the task list shrinks, the chart is disabled or
         return (r, ([_from_cui_vec2(c_points[j]) for j in range(_clamp_count(r, r))] if c_points != NULL else []), ([c_stroke_ends[j] for j in range(_clamp_count((<long long>c_stroke_count), (<long long>c_stroke_count)))] if c_stroke_ends != NULL else []))
 
     def signature_clear(self, str id not None):
+        """Clears the pad."""
         self._need_frame()
         cdef const char * c_id
         c_id = _cstr(self._keep, id)
         cui_signature_clear(self.ui, c_id)
 
     def dropzone(self, str id not None, *, title=None, description=None, icon=None, accept=None, height=None, width=None, compact=None):
+        """Dropzone: drop files from the OS, or click to browse. Returns the number
+of files dropped on it this frame (read them with cui_dropped_file), -1
+when clicked (open a file dialog), 0 otherwise. accept filters by
+extension, e.g. "png;jpg;pdf"."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_dropzone_opts c_opts
@@ -9245,6 +9616,9 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return (r, c_image)
 
     def inline_edit(self, str id not None, TextBuffer buf not None, *, font=None, size=None, placeholder=None, width=None):
+        """Inline edit: text that turns into a field in place. Click (or Enter when
+focused) to edit, Enter or clicking away saves, Esc cancels. Returns
+CUI_CHANGED when an edit is committed."""
         self._need_frame()
         cdef const char * c_id
         cdef TextBuffer b_buf
@@ -9261,6 +9635,8 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return r
 
     def scrub(self, str label not None, value, min, max, *, step=None, format=None, suffix=None, icon=None, width=None):
+        """Scrub field: drag sideways anywhere on it to change the value (Shift for
+fine steps), or click to type a number. Arrow keys step when focused."""
         self._need_frame()
         cdef const char * c_label
         cdef float c_value
@@ -9281,6 +9657,8 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return (r, c_value)
 
     def money_input(self, str id not None, value, *, label=None, symbol=None, code=None, decimals=None, width=None, hint=None):
+        """Money field: shows the amount with thousands separators, edits as plain
+digits, keeps a fixed number of decimals."""
         self._need_frame()
         cdef const char * c_id
         cdef double c_value
@@ -9298,6 +9676,7 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return (r, c_value)
 
     def shortcut_recorder(self, str id not None, combo, *, placeholder=None, width=None):
+        """Click it and press keys to record a combination. Backspace clears, Escape cancels."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_key_combo c_combo
@@ -9311,6 +9690,7 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return (r, _from_cui_key_combo(c_combo))
 
     def shortcut_label(self, combo):
+        """The combination as text, such as `Ctrl Shift K`."""
         self._need_frame()
         cdef cui_key_combo c_combo
         c_combo = _to_cui_key_combo(combo)
@@ -9318,6 +9698,9 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return _str_or_none(r)
 
     def node_input(self, pin_id, str label not None, *, type=None):
+        """A row with a pin on the left (input) or right (output). type picks the pin
+color from the series palette and limits links to pins of the same type
+(0 connects to anything). Returns true when the pin has a link."""
         self._need_frame()
         cdef int c_pin_id
         cdef const char * c_label
@@ -9330,6 +9713,9 @@ badge on hover. Returns 1 when *image changed, -1 when clicked (browse),
         return r
 
     def node_output(self, pin_id, str label not None, *, type=None):
+        """A row with a pin on the left (input) or right (output). type picks the pin
+color from the series palette and limits links to pins of the same type
+(0 connects to anything). Returns true when the pin has a link."""
         self._need_frame()
         cdef int c_pin_id
         cdef const char * c_label
@@ -9365,6 +9751,7 @@ cui_node_editor_begin (and up to the end of the frame)."""
         return (r, c_from_pin, c_to_pin)
 
     def node_link_removed(self):
+        """True once for each link the user deleted, with its id."""
         self._need_frame()
         cdef int c_link_id
         c_link_id = 0
@@ -9372,6 +9759,7 @@ cui_node_editor_begin (and up to the end of the frame)."""
         return (r, c_link_id)
 
     def node_deleted(self):
+        """True once for each node the user deleted, with its id."""
         self._need_frame()
         cdef int c_node_id
         c_node_id = 0
@@ -9387,6 +9775,7 @@ cui_node_editor_begin (and up to the end of the frame)."""
         return r
 
     def board_link(self, link_id, from_item, to_item, *, path=None, dash=None, start_cap=None, end_cap=None, label=None, label_edit=None, width=None, color=None, tone=None):
+        """A line between two items, drawn under them. Returns true while it is selected."""
         self._need_frame()
         cdef int c_link_id
         cdef int c_from_item
@@ -9423,6 +9812,7 @@ item also removes its lines."""
         return (r, c_item_id)
 
     def board_link_removed(self):
+        """True once for each link the user deleted, with its id."""
         self._need_frame()
         cdef int c_link_id
         c_link_id = 0
@@ -9477,6 +9867,7 @@ place for a new item."""
         return (r, c_item_id, c_x, c_y)
 
     def toolbar_button(self, str icon not None, *, label=None, tooltip=None, shortcut=None, toggle=None, disabled=None, tone=None, flyout=None):
+        """One icon button of a toolbar. True when clicked."""
         self._need_frame()
         cdef const char * c_icon
         cdef cui_tool_opts c_opts
@@ -9493,14 +9884,19 @@ place for a new item."""
         return r
 
     def toolbar_separator(self):
+        """A line between toolbar buttons."""
         self._need_frame()
         cui_toolbar_separator(self.ui)
 
     def toolbar_spacer(self):
+        """pushes the following items to the right"""
         self._need_frame()
         cui_toolbar_spacer(self.ui)
 
     def toolbar_radio(self, str id not None, icons, index, *, labels=None):
+        """An inset set of icons of which one is on, like a segmented control. Left and
+Right move the choice. Returns true when *index changed. In the overflow menu
+each icon is an item named by its label."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_icons
@@ -9570,6 +9966,7 @@ says it opens a flyout or a menu. Any button can take it."""
         cui_flyout_mark(self.ui)
 
     def status_bar_spacer(self):
+        """Pushes the items that follow to the right."""
         self._need_frame()
         cui_status_bar_spacer(self.ui)
 
@@ -9601,6 +9998,7 @@ says it opens a flyout or a menu. Any button can take it."""
         return r
 
     def status_bar_progress(self, value, *, label=None, indeterminate=None, width=None):
+        """A small progress bar with an optional label. value is 0..1."""
         self._need_frame()
         cdef float c_value
         cdef cui_status_progress_opts c_opts
@@ -9612,6 +10010,7 @@ says it opens a flyout or a menu. Any button can take it."""
         cui_status_bar_progress_ex(self.ui, c_value, &c_opts)
 
     def doc_tabs(self, str id not None, tabs, selected, *, shortcuts=None, no_close=None, no_reorder=None):
+        """Closable tabs for open documents that can be dragged into a new order, as in an editor."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_tabs
@@ -9649,6 +10048,7 @@ Malformed text returns false and changes nothing."""
         return r
 
     def dock_load(self, str id not None, str text not None):
+        """Restores a layout that `dock_save` returned. False if the text is not one."""
         self._need_frame()
         cdef const char * c_id
         cdef const char * c_text
@@ -9670,6 +10070,7 @@ section that does not fold."""
         return (r, c_open)
 
     def prop_float(self, str label not None, value, *, min=None, max=None, step=None, format=None, suffix=None, placeholder=None, tooltip=None, disabled=None, checkbox=None):
+        """An inspector row with a number to drag or type."""
         self._need_frame()
         cdef const char * c_label
         cdef float c_value
@@ -9690,6 +10091,7 @@ section that does not fold."""
         return (r, c_value)
 
     def prop_int(self, str label not None, value, *, min=None, max=None, step=None, format=None, suffix=None, placeholder=None, tooltip=None, disabled=None, checkbox=None):
+        """An inspector row with a whole number to drag or type."""
         self._need_frame()
         cdef const char * c_label
         cdef int c_value
@@ -9710,6 +10112,7 @@ section that does not fold."""
         return (r, c_value)
 
     def prop_text(self, str label not None, TextBuffer buf not None, *, min=None, max=None, step=None, format=None, suffix=None, placeholder=None, tooltip=None, disabled=None, checkbox=None):
+        """An inspector row with a text field. True when the text changed."""
         self._need_frame()
         cdef const char * c_label
         cdef TextBuffer b_buf
@@ -9731,6 +10134,7 @@ section that does not fold."""
         return r
 
     def prop_bool(self, str label not None, value, *, min=None, max=None, step=None, format=None, suffix=None, placeholder=None, tooltip=None, disabled=None, checkbox=None):
+        """An inspector row with a checkbox."""
         self._need_frame()
         cdef const char * c_label
         cdef cbool c_value
@@ -9751,6 +10155,7 @@ section that does not fold."""
         return (r, c_value)
 
     def prop_enum(self, str label not None, items, index, *, min=None, max=None, step=None, format=None, suffix=None, placeholder=None, tooltip=None, disabled=None, checkbox=None):
+        """An inspector row with a list of choices."""
         self._need_frame()
         cdef const char * c_label
         cdef _StrArray c_items
@@ -9844,6 +10249,7 @@ clears the selection, End follows again."""
         cui_log_view_ex(self.ui, c_id, &c_buf.buf, &c_opts)
 
     def terminal(self, str id not None, TerminalBuffer t not None, *, width=None, height=None, size=None, prompt=None, no_input=None):
+        """Shows a `TerminalBuffer`, with an input line below it when asked."""
         self._need_frame()
         cdef const char * c_id
         cdef TerminalBuffer c_t
@@ -9862,8 +10268,7 @@ clears the selection, End follows again."""
         return _from_cui_terminal_result(r)
 
     def emoji_font_load_file(self, str path not None):
-        """---- Emoji ----
-Color emoji come from an emoji font: the system's (cui_emoji_font_load_system, which
+        """Color emoji come from an emoji font: the system's (cui_emoji_font_load_system, which
 the picker calls by itself when nothing is loaded) or one the app ships. Bitmap color
 fonts (sbix as on macOS, CBDT as on Linux and Android) and layered ones (COLR version 0,
 as on Windows) are read, as is a plain outline font for one-color emoji. Sequences with
@@ -9877,11 +10282,13 @@ one texture and reused."""
         return r
 
     def emoji_font_load_system(self):
+        """Loads the system's color emoji font. True if it has one CUI can read."""
         self._need_alive()
         cdef cbool r = cui_emoji_font_load_system(self.ui)
         return r
 
     def emoji_supported(self, str utf8 not None):
+        """the font (or platform) can draw it"""
         self._need_frame()
         cdef const char * c_utf8
         cdef int c_len
@@ -9891,6 +10298,7 @@ one texture and reused."""
         return r
 
     def draw_emoji(self, str utf8 not None, r):
+        """Draws one emoji centered in `r`. Works inside a paint callback."""
         self._need_paint()
         cdef const char * c_utf8
         cdef int c_len
@@ -9901,6 +10309,7 @@ one texture and reused."""
         cui_draw_emoji(self.ui, c_utf8, c_len, c_r)
 
     def emoji(self, str utf8 not None, size):
+        """one emoji as a component"""
         self._need_frame()
         cdef const char * c_utf8
         cdef float c_size
@@ -9909,6 +10318,9 @@ one texture and reused."""
         cui_emoji(self.ui, c_utf8, c_size)
 
     def emoji_picker(self, str id not None, *, width=None, height=None, size=None, recent_cap=None, tone=None, placeholder=None, empty_text=None, hint=None, group_names=None, no_search=None, no_preview=None, no_tone=None):
+        """Emoji picker: search, groups with tabs, recent emoji, skin tones and a preview with the
+name. Returns the emoji picked this frame (UTF-8, valid until the next frame) or NULL.
+Put it in a popover to open it from a button."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_emoji_picker_opts c_opts
@@ -9933,7 +10345,7 @@ one texture and reused."""
         cdef const char * r = cui_emoji_picker_ex(self.ui, c_id, &c_opts)
         return _str_or_none(r)
 
-    def hex_view(self, str id not None, data, sel, *, width=None, height=None, base=None, bytes_per_row=None, range_count=None, no_ascii=None, no_header=None, size_=None):
+    def hex_view(self, str id not None, data, sel, *, width=None, height=None, base=None, bytes_per_row=None, no_ascii=None, no_header=None, size_=None):
         """sel may be NULL: the view then keeps the selection itself."""
         self._need_frame()
         cdef const char * c_id
@@ -9950,7 +10362,6 @@ one texture and reused."""
         if height is not None: c_opts.height = <float>height
         if base is not None: c_opts.base = <uint64_t>base
         if bytes_per_row is not None: c_opts.bytes_per_row = <int>bytes_per_row
-        if range_count is not None: c_opts.range_count = <int>range_count
         if no_ascii is not None: c_opts.no_ascii = <cbool>bool(no_ascii)
         if no_header is not None: c_opts.no_header = <cbool>bool(no_header)
         if size_ is not None: c_opts.size = <float>size_
@@ -9998,8 +10409,7 @@ out of sight). Wire a "Go to" field to it; it is safe to call every frame."""
         return (_from_cui_flame_result(r), _from_cui_flame_view(c_view), c_selected)
 
     def flame_span_rect(self, flame, span):
-        """Where a span was drawn in the latest frame, in points (zero size when out
-of view). flame is the graph's id: cui_last_id(ui) right after the call."""
+        """Where a span was drawn in the latest frame, in points, or zero size out of view. `flame` is `last_id()` right after `flame_graph`."""
         self._need_frame()
         cdef cui_id c_flame
         cdef _Mem c_span
@@ -10009,6 +10419,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_rect(r)
 
     def curve_editor(self, str id not None, keys, capacity, *, x_min=None, x_max=None, y_min=None, y_max=None, width=None, height=None, x_format=None, y_format=None, x_label=None, y_label=None, selected=None, snap=None, show_playhead=None, playhead=None):
+        """Edits a curve by its keys and tangents."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_keys
@@ -10039,6 +10450,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (_from_cui_curve_result(r), _list_cui_curve_key(c_keys)[:_clamp_count(c_count, c_keys.n)])
 
     def gradient_editor(self, str id not None, stops, capacity, *, width=None, height=None, selected=None):
+        """Edits the color stops of a gradient."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_stops
@@ -10058,6 +10470,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (_from_cui_gradient_result(r), _list_cui_gradient_stop(c_stops)[:_clamp_count(c_count, c_stops.n)])
 
     def status_tag(self, str label not None, status, *, size=None, removable=None, icon=None, tone=None, id=None):
+        """A tag with an icon, a label and a fill tinted by its state, for a table cell, a card header or a group of tags."""
         self._need_frame()
         cdef const char * c_label
         cdef cui_tag_status c_status
@@ -10074,6 +10487,10 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return r
 
     def ratio_slider(self, str first not None, str second not None, ratio, *, tone=None, step=None, height=None, width=None, disabled=None):
+        """Ratio slider: a whole split into two named parts, with a bar between them to drag.
+*ratio is the first part's share, 0..1. Both names and percentages stay readable: the
+split stops where a part would get too narrow for them. Arrows move one step (Shift:
+ten), Home and End go to the limits."""
         self._need_frame()
         cdef const char * c_first
         cdef const char * c_second
@@ -10092,6 +10509,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, c_ratio)
 
     def gradient_slider(self, str label not None, value, min, max, *, track=None, stops=None, color=None, color_out=None, step=None, format=None, value_=None, swatch=None, tool=None, tool_tooltip=None, tool_on=None, plain=None, disabled=None):
+        """A slider whose track is the value itself, with a thumb filled with the color under it."""
         self._need_frame()
         cdef const char * c_label
         cdef float c_value
@@ -10123,6 +10541,8 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, c_value)
 
     def step_slider(self, str label not None, value, min, max, *, labels=None, format=None, value_=None, tool=None, tool_tooltip=None, tool_on=None, plain=None, disabled=None):
+        """Step slider: a few discrete stops marked with dots; the thumb snaps to each and glides
+between them. Arrows move one stop, Home and End go to the ends. Returns CUI_WELL_* flags."""
         self._need_frame()
         cdef const char * c_label
         cdef int c_value
@@ -10150,6 +10570,11 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, c_value)
 
     def palette_strip(self, str label not None, colors, locked, *, value=None, no_shuffle=None, height=None, plain=None):
+        """Palette strip: a joined row of color swatches (up to 16). A click on a swatch locks or
+unlocks it, and the shuffle button after the row recolors the unlocked ones. The swatch
+under the pointer widens and shows its hex code. Tab reaches the swatches, Left and
+Right move between them, Space or Enter locks. Returns CUI_WELL_CHANGED when a lock or a
+color changed and CUI_WELL_ACTION when shuffle was pressed."""
         self._need_frame()
         cdef const char * c_label
         cdef _Mem c_colors
@@ -10171,6 +10596,9 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, _list_cui_color(c_colors), c_locked.tolist())
 
     def aspect_picker(self, str label not None, index, *, ratios=None, custom=None, custom_label=None, base=None, value=None, plain=None):
+        """Aspect ratio picker: each choice drawn as a rectangle of its own proportions with its
+ratio under it, and an optional dashed "Custom". The value at the right of the label is
+the size in pixels. Tab reaches the choices, Left and Right move between them."""
         self._need_frame()
         cdef const char * c_label
         cdef int c_index
@@ -10191,6 +10619,8 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, c_index)
 
     def option_action(self, str label not None, items, index, str icon not None, *, tooltip=None, action_on=None, action_disabled=None, value=None, plain=None):
+        """Option field with action: a compact segmented choice and the icon button of the action it
+feeds (save as png, jpg or webp, then download). Returns CUI_WELL_* flags."""
         self._need_frame()
         cdef const char * c_label
         cdef _StrArray c_items
@@ -10214,6 +10644,9 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, c_index)
 
     def seed_field(self, str label not None, seed, locked, *, value=None, random_text=None, fixed_text=None, plain=None):
+        """Seed field: a random seed in the monospaced font. The dice rolls a new one, its digits
+rolling into place, and the lock keeps it fixed (the dice is off while locked). Returns
+CUI_WELL_CHANGED when the seed or the lock changed and CUI_WELL_ACTION on a roll."""
         self._need_frame()
         cdef const char * c_label
         cdef uint32_t c_seed
@@ -10257,6 +10690,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (_from_cui_timeline_editor_result(r), _list_cui_timeline_track(c_tracks), c_time)
 
     def kv_editor(self, str id not None, pairs, capacity, *, key_placeholder=None, value_placeholder=None, no_toggles=None, no_secrets=None, read_only=None, width=None):
+        """Rows of key and value fields for HTTP headers, query parameters or environment variables."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_pairs
@@ -10279,6 +10713,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, _list_cui_kv_pair(c_pairs)[:_clamp_count(c_count, c_pairs.n)])
 
     def problems(self, str id not None, diags, *, width=None, height=None, no_toolbar=None):
+        """Compiler and linter output grouped by file, with each file's count."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_diags
@@ -10295,6 +10730,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_problems_result(r)
 
     def pipeline(self, str id not None, stages, jobs, *, width=None, selected=None):
+        """A CI or CD run: each stage is a column of its jobs with their status and duration, and connectors run between the stages."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_stages
@@ -10339,6 +10775,11 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (r, _list_cui_query_node(c_nodes)[:_clamp_count(c_count, c_nodes.n)])
 
     def schedule_picker(self, str id not None, TextBuffer cron not None, *, width=None, now=None, utc=None, next_count=None):
+        """A cron schedule edited the friendly way: every N minutes, hourly at a
+minute, daily at a time, weekly on chosen days, monthly on a day, or a
+custom expression. It reads and writes `cron` (five fields: minute hour
+day month weekday) and shows what it means and when it runs next. Weekday
+and month names come from cui_set_strings."""
         self._need_frame()
         cdef const char * c_id
         cdef TextBuffer b_cron
@@ -10355,7 +10796,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_schedule_result(r)
 
     def cron_describe(self, str cron not None):
-        """"Every weekday at 09:30", in frame memory; NULL when invalid."""
+        """ "Every weekday at 09:30", in frame memory; NULL when invalid. """
         self._need_frame()
         cdef const char * c_cron
         c_cron = _cstr(self._keep, cron)
@@ -10363,6 +10804,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _str_or_none(r)
 
     def keymap(self, str id not None, bindings, *, width=None, categories=None, mods=None, no_function_row=None):
+        """A keyboard with the shortcuts on it."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_bindings
@@ -10384,6 +10826,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_keymap_result(r)
 
     def commit_graph(self, str id not None, commits, *, width=None, height=None):
+        """Version history with its branch lanes."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_commits
@@ -10399,6 +10842,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_commit_graph_result(r)
 
     def graph_view(self, str id not None, nodes, edges, *, width=None, height=None, top_down=None, selected=None, plain=None):
+        """Nodes and directed edges laid out in layers, for build targets, packages, services or call graphs."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_nodes
@@ -10421,6 +10865,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_graph_result(r)
 
     def waterfall(self, str id not None, requests, *, width=None, height=None, dom_loaded=None, loaded=None):
+        """HTTP requests as a table with a timing bar each."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_requests
@@ -10438,6 +10883,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return _from_cui_waterfall_result(r)
 
     def trace_view(self, str id not None, tracks, spans, view, selected, *, width=None, height=None, row_height=None, markers=None, links=None, colors=None, clock_epoch=None, utc=None, gutter_width=None):
+        """Spans of time on tracks, to zoom and pan."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_tracks
@@ -10477,14 +10923,7 @@ of view). flame is the graph's id: cui_last_id(ui) right after the call."""
         return (_from_cui_trace_result(r), _list_cui_trace_track(c_tracks), _from_cui_trace_view(c_view), c_selected)
 
     def trace_span_rect(self, trace, span):
-        """Where a span is drawn, in points (zero size when out of view or in a folded
-lane below its top row): its time extent and row, as cui_flame_span_rect
-gives one; the bar inside is a point narrower, the gap between neighbours,
-and a selected sliver is widened to 3 points. trace is the view's id:
-cui_last_id(ui) right after the call. Asked right after the call, it
-answers at this frame's view in the rectangle of the previous frame, as
-this frame is not laid out yet; after cui_end_frame, where this frame drew
-it, until the next frame begins."""
+        """Where a span is drawn, in points, or zero size when out of view or folded. `trace` is `last_id()` right after `trace_view`."""
         self._need_frame()
         cdef cui_id c_trace
         cdef _Mem c_span
@@ -10494,6 +10933,10 @@ it, until the next frame begins."""
         return _from_cui_rect(r)
 
     def regex_tester(self, str id not None, TextBuffer pattern not None, TextBuffer text not None, *, width=None, height=None, flags=None):
+        """A pattern field with flags over a test text: every match is highlighted in
+the text and its groups in their own colors, and the list below shows each
+match with its groups. Errors show under the pattern. Both buffers are
+yours and edited in place."""
         self._need_frame()
         cdef const char * c_id
         cdef TextBuffer b_pattern
@@ -10512,6 +10955,7 @@ it, until the next frame begins."""
         return _from_cui_regex_tester_result(r)
 
     def test_explorer(self, str id not None, items, *, width=None, height=None):
+        """Test results as a tree of suites and tests, each with its status and time."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_items
@@ -10527,6 +10971,7 @@ it, until the next frame begins."""
         return _from_cui_test_explorer_result(r)
 
     def stack_trace(self, str id not None, frames, *, width=None, title=None, message=None, lang=None):
+        """An exception with its call stack."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_frames
@@ -10544,6 +10989,7 @@ it, until the next frame begins."""
         return _from_cui_stack_trace_result(r)
 
     def request_bar(self, str id not None, method, TextBuffer url not None, *, width=None, loading=None, placeholder=None):
+        """A method, a URL and a Send button, for an HTTP client."""
         self._need_alive()
         cdef const char * c_id
         cdef int c_method
@@ -10561,6 +11007,7 @@ it, until the next frame begins."""
         return (_from_cui_request_bar_result(r), c_method)
 
     def response_status(self, status, seconds, bytes):
+        """The status, time and size of an HTTP response."""
         self._need_frame()
         cdef int c_status
         cdef double c_seconds
@@ -10571,6 +11018,7 @@ it, until the next frame begins."""
         cui_response_status(self.ui, c_status, c_seconds, c_bytes)
 
     def uptime(self, str id not None, services, *, width=None, last_day=None):
+        """A status page: each service's current state and a bar for each day of its history."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_services
@@ -10586,6 +11034,7 @@ it, until the next frame begins."""
         return _from_cui_uptime_result(r)
 
     def time_histogram(self, str id not None, start, bucket_seconds, buckets, series, sel_start, sel_end, *, width=None, height=None, utc=None):
+        """Event counts over time, stacked by series, as above a log search, with a legend that shows each series' total."""
         self._need_frame()
         cdef const char * c_id
         cdef double c_start
@@ -10612,6 +11061,7 @@ it, until the next frame begins."""
         return (_from_cui_time_histogram_result(r), c_sel_start, c_sel_end)
 
     def coverage(self, str id not None, files, *, width=None, height=None, low=None, high=None, plain=None):
+        """Test coverage as a tree built from the files' paths."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_files
@@ -10630,6 +11080,7 @@ it, until the next frame begins."""
         return _from_cui_coverage_result(r)
 
     def blame(self, str id not None, lines, line_commit, commits, *, width=None, height=None, lang=None, now=None, first_line=None):
+        """Source with who last changed each line."""
         self._need_frame()
         cdef const char * c_id
         cdef _StrArray c_lines
@@ -10657,6 +11108,7 @@ it, until the next frame begins."""
         return _from_cui_blame_result(r)
 
     def feature_flags(self, str id not None, flags, envs, *, width=None, height=None):
+        """Flags against environments, edited in place."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_flags
@@ -10677,6 +11129,7 @@ it, until the next frame begins."""
         return (_from_cui_feature_flags_result(r), _list_cui_feature_flag(c_flags))
 
     def api_explorer(self, str id not None, endpoints, *, width=None, height=None):
+        """The endpoints of an API grouped by tag, each opening to show its parameters."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_endpoints
@@ -10691,7 +11144,8 @@ it, until the next frame begins."""
         cdef cui_api_explorer_result r = cui_api_explorer_ex(self.ui, c_id, <cui_api_endpoint *>c_endpoints.ptr, c_count, &c_opts)
         return _from_cui_api_explorer_result(r)
 
-    def dot_chart(self, str id not None, series, count, *, width=None, height=None, x_min=None, x_max=None, x_units=None, x_format=None, x_step=None, min=None, max=None, format=None, unit=None, pitch=None, no_grid=None, no_axis=None, no_readout=None, annotation_count=None):
+    def dot_chart(self, str id not None, series, count, *, width=None, height=None, x_min=None, x_max=None, x_units=None, x_format=None, x_step=None, min=None, max=None, format=None, unit=None, pitch=None, no_grid=None, no_axis=None, no_readout=None):
+        """A chart that draws values as a grid of dots, lit up to each column's value and dim above it, with a readout under the pointer."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_series
@@ -10716,13 +11170,19 @@ it, until the next frame begins."""
         if no_grid is not None: c_opts.no_grid = <cbool>bool(no_grid)
         if no_axis is not None: c_opts.no_axis = <cbool>bool(no_axis)
         if no_readout is not None: c_opts.no_readout = <cbool>bool(no_readout)
-        if annotation_count is not None: c_opts.annotation_count = <int>annotation_count
         c_series = _arr_cui_dot_series(series, self._keep, c_count)
         c_series_count = <int>c_series.n
         cdef cui_dot_chart_result r = cui_dot_chart_ex(self.ui, c_id, <cui_dot_series *>c_series.ptr, c_series_count, c_count, &c_opts)
         return _from_cui_dot_chart_result(r)
 
     def event_track(self, str id not None, times, capacity, min, max, *, width=None, step=None, units=None, format=None, label_step=None, selected=None, no_add=None, no_remove=None, no_axis=None):
+        """Event track: moments on a time axis, as dots you drag along it. A click on an empty
+spot adds an event there and a double-click on one removes it. You own the array: the
+track keeps it sorted, edits it in place and never grows it past `capacity`.
+
+Keys, once it is focused: Left and Right move the selected event a step (Shift: ten),
+Up and Down select the previous and next event, Enter adds one a step after the selected
+one, Delete or Backspace removes it, and Esc clears the selection."""
         self._need_frame()
         cdef const char * c_id
         cdef _ScalarArray c_times
@@ -10753,6 +11213,8 @@ it, until the next frame begins."""
         return (_from_cui_event_track_result(r), c_times.tolist()[:_clamp_count(c_count, c_times.n)])
 
     def readout(self, str label not None, str value not None, *, unit=None, detail=None, size=None, tone=None, accent=None, align=None, width=None):
+        """Readout: one figure as an instrument shows it. A small label, the value in the
+monospaced font with its unit, and a muted line of context under it."""
         self._need_frame()
         cdef const char * c_label
         cdef const char * c_value
@@ -10770,6 +11232,10 @@ it, until the next frame begins."""
         cui_readout_ex(self.ui, c_label, c_value, &c_opts)
 
     def dot_display(self, str text not None, *, pitch=None, color=None, accent=None, no_dim=None, marquee=None, align=None, width=None):
+        """Dot-matrix display: text drawn with a 5 by 7 dot font, for clocks, counters and status
+lines. Printable ASCII, the degree sign and the middle dot have glyphs; anything else is
+a box. Unlit dots show dimly unless `no_dim` is set. In a box narrower than the text,
+the dots shrink to fit, or with `marquee` the text scrolls."""
         self._need_frame()
         cdef const char * c_text
         cdef cui_dot_display_opts c_opts
@@ -10811,6 +11277,7 @@ it, until the next frame begins."""
         return (r, _from_cui_text_format(c_format))
 
     def live_cursors(self, str id not None, users, *, view=None, no_glide=None):
+        """The pointers of other users, drawn over the previous component and clipped to it."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_users
@@ -10825,6 +11292,8 @@ it, until the next frame begins."""
         cui_live_cursors_ex(self.ui, c_id, <cui_live_user *>c_users.ptr, c_count, &c_opts)
 
     def presence_pill(self, str id not None, users, *, size=None, max_visible=None):
+        """Presence pill: who is here, as overlapping avatars in their colors. Whoever is
+speaking gets a ring, and the pill shows moving level bars and their name."""
         self._need_frame()
         cdef const char * c_id
         cdef _Mem c_users
@@ -10839,6 +11308,8 @@ it, until the next frame begins."""
         cui_presence_pill_ex(self.ui, c_id, <cui_live_user *>c_users.ptr, c_count, &c_opts)
 
     def selection_ring(self, color, *, name=None, radius=None):
+        """Selection ring: a ring in someone's color around the previous component, for
+"this item is selected by Kate", with an optional name flag on its corner."""
         self._need_frame()
         cdef cui_color c_color
         cdef cui_selection_ring_opts c_opts
@@ -10848,7 +11319,7 @@ it, until the next frame begins."""
         if radius is not None: c_opts.radius = <float>radius
         cui_selection_ring_ex(self.ui, c_color, &c_opts)
 
-    def canvas_controls(self, str id not None, view, *, steps=None, content=None, toggle_count=None, no_fit=None, start_side=None):
+    def canvas_controls(self, str id not None, view, *, steps=None, content=None, no_fit=None, start_side=None):
         """Returns CUI_CANVAS_* flags."""
         self._need_frame()
         cdef const char * c_id
@@ -10858,7 +11329,6 @@ it, until the next frame begins."""
         c_view = _to_cui_node_view(view)
         memset(&c_opts, 0, sizeof(c_opts))
         if content is not None: c_opts.content = _to_cui_rect(content)
-        if toggle_count is not None: c_opts.toggle_count = <int>toggle_count
         if no_fit is not None: c_opts.no_fit = <cbool>bool(no_fit)
         if start_side is not None: c_opts.start_side = <cbool>bool(start_side)
         if steps is not None:
@@ -10870,6 +11340,12 @@ it, until the next frame begins."""
         return (r, _from_cui_node_view(c_view))
 
     def result_card(self, str id not None, image, str title not None, *, caption=None, badge=None, badge_tone=None, image_w=None, image_h=None, width=None, aspect=None):
+        """Result card: a picture with rounded corners, an optional status chip in the
+top corner, and a title and caption on a soft fade at the bottom, for a
+render, an export or a generated image. Put its actions under it in a
+floating toolbar (cui_toolbar with CUI_TOOLBAR_FLOATING, cycle pickers for
+choices like 2x or PNG). The picture fills the card and is cropped to it.
+The card is focusable; a click, Enter or Space returns true (open it large)."""
         self._need_frame()
         cdef const char * c_id
         cdef cui_texture c_image
@@ -10913,6 +11389,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         return r
 
     def draw_rect(self, r, radius, fill):
+        """Draws a filled rectangle with rounded corners."""
         self._need_paint()
         cdef cui_rect c_r
         cdef cui_corners c_radius
@@ -10923,6 +11400,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_rect(self.ui, c_r, c_radius, c_fill)
 
     def draw_rect_border(self, r, radius, fill, border, border_width):
+        """Draws a filled rectangle with a border inside its edge."""
         self._need_paint()
         cdef cui_rect c_r
         cdef cui_corners c_radius
@@ -10937,6 +11415,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_rect_border(self.ui, c_r, c_radius, c_fill, c_border, c_border_width)
 
     def draw_rect_gradient(self, r, radius, top, bottom):
+        """Draws a rectangle filled from `top` to `bottom`."""
         self._need_paint()
         cdef cui_rect c_r
         cdef cui_corners c_radius
@@ -10949,6 +11428,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_rect_gradient(self.ui, c_r, c_radius, c_top, c_bottom)
 
     def draw_shadow(self, r, radius, blur, spread, offset, color):
+        """Draws the shadow of a rectangle. Draw it before the rectangle."""
         self._need_paint()
         cdef cui_rect c_r
         cdef cui_corners c_radius
@@ -10965,6 +11445,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_shadow(self.ui, c_r, c_radius, c_blur, c_spread, c_offset, c_color)
 
     def draw_line(self, a, b, thickness, color):
+        """Draws a line."""
         self._need_paint()
         cdef cui_vec2 c_a
         cdef cui_vec2 c_b
@@ -10977,6 +11458,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_line(self.ui, c_a, c_b, c_thickness, c_color)
 
     def draw_polyline(self, points, thickness, color, closed):
+        """Draws connected lines. `closed` joins the last point to the first."""
         self._need_paint()
         cdef _Mem c_points
         cdef int c_count
@@ -10991,6 +11473,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_polyline(self.ui, <cui_vec2 *>c_points.ptr, c_count, c_thickness, c_color, c_closed)
 
     def draw_polygon(self, points, color):
+        """convex"""
         self._need_paint()
         cdef _Mem c_points
         cdef int c_count
@@ -11001,6 +11484,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_polygon(self.ui, <cui_vec2 *>c_points.ptr, c_count, c_color)
 
     def draw_circle(self, center, radius, color):
+        """Draws a filled circle."""
         self._need_paint()
         cdef cui_vec2 c_center
         cdef float c_radius
@@ -11011,6 +11495,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_circle(self.ui, c_center, c_radius, c_color)
 
     def draw_arc(self, center, radius, a0, a1, thickness, color):
+        """Draws an arc from angle `a0` to `a1`, in radians, clockwise from the right."""
         self._need_paint()
         cdef cui_vec2 c_center
         cdef float c_radius
@@ -11027,6 +11512,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_arc(self.ui, c_center, c_radius, c_a0, c_a1, c_thickness, c_color)
 
     def draw_text(self, font, size, pos, color, str text not None):
+        """Draws one line of text with its top left corner at `pos`."""
         self._need_paint()
         cdef cui_font c_font
         cdef float c_size
@@ -11043,6 +11529,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_text(self.ui, c_font, c_size, c_pos, c_color, c_text, c_len)
 
     def draw_icon(self, str icon not None, r, size, color):
+        """Draws an icon centered in `r`."""
         self._need_paint()
         cdef const char * c_icon
         cdef cui_rect c_r
@@ -11055,6 +11542,7 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_icon(self.ui, c_icon, c_r, c_size, c_color)
 
     def draw_image(self, tex, r, uv, radius, tint):
+        """Draws an image. `uv` is the part to show, `(0, 0, 1, 1)` for all of it; `tint` multiplies its colors."""
         self._need_paint()
         cdef cui_texture c_tex
         cdef cui_rect c_r
@@ -11069,12 +11557,14 @@ cleared the selection, or CUI_SELECTION_NONE."""
         cui_draw_image(self.ui, c_tex, c_r, c_uv, c_radius, c_tint)
 
     def push_clip(self, r):
+        """Limits drawing to `r` until `pop_clip`."""
         self._need_paint()
         cdef cui_rect c_r
         c_r = _to_cui_rect(r)
         cui_push_clip(self.ui, c_r)
 
     def pop_clip(self):
+        """Ends the last `push_clip`."""
         self._need_paint()
         cui_pop_clip(self.ui)
 
@@ -11113,6 +11603,7 @@ that control is next built; pass 0 to clear focus)."""
         cui_focus_id(self.ui, c_id)
 
     def window_focused(self):
+        """True while the window has the keyboard focus."""
         self._need_alive()
         cdef cbool r = cui_window_focused(self.ui)
         return r
@@ -11166,6 +11657,7 @@ frames while moving. Reduced motion makes them snap."""
         return r
 
     def animate_spring(self, id, target, duration, bounce):
+        """Like `animate`, with a spring of `duration` seconds. `bounce` above 0 overshoots."""
         self._need_frame()
         cdef cui_id c_id
         cdef float c_target
@@ -11181,6 +11673,7 @@ frames while moving. Reduced motion makes them snap."""
 
 
 def accent_name(accent):
+    """The name of an `ACCENT_*`."""
     cdef list keep = []
     cdef cui_accent c_accent
     c_accent = <cui_accent><int>accent
@@ -11202,6 +11695,7 @@ def oklch(l, c, h_degrees, alpha):
     return _from_cui_color(r)
 
 def mix(a, b, t):
+    """The color between `a` and `b`; `t` 0 is `a` and 1 is `b`."""
     cdef list keep = []
     cdef cui_color c_a
     cdef cui_color c_b
@@ -11213,6 +11707,7 @@ def mix(a, b, t):
     return _from_cui_color(r)
 
 def alpha(c, alpha_multiplier):
+    """The color `c` with its opacity multiplied."""
     cdef list keep = []
     cdef cui_color c_c
     cdef float c_alpha_multiplier
@@ -11222,6 +11717,7 @@ def alpha(c, alpha_multiplier):
     return _from_cui_color(r)
 
 def date_today():
+    """Today's date in local time."""
     cdef list keep = []
     cdef cui_date r = cui_date_today()
     return _from_cui_date(r)
@@ -11252,6 +11748,7 @@ want the moved nodes in view."""
     return (r, _list_cui_tree_node(c_nodes))
 
 def fs_list(str path not None, cap, hidden):
+    """Lists a folder: the number of entries, or -1 if it cannot be read, then up to `cap` of them."""
     cdef list keep = []
     cdef const char * c_path
     cdef _Mem c_out
@@ -11279,6 +11776,7 @@ Returns false when nothing was toggled or text no longer has a box there."""
     return (r, c_text.value)
 
 def diff_compute(str old_text not None, str new_text not None, flags, cap):
+    """Compares two texts line by line: the number of hunks, the hunks and the totals."""
     cdef list keep = []
     cdef const char * c_old_text
     cdef size_t c_old_len
@@ -11301,6 +11799,7 @@ def diff_compute(str old_text not None, str new_text not None, flags, cap):
     return (r, _list_cui_diff_hunk(c_hunks)[:_clamp_count(r, c_hunks.n)], _from_cui_diff_stats(c_stats))
 
 def diff_words(str old_line not None, str new_line not None, cap):
+    """Compares two versions of a line. False when they differ too much for marks to help."""
     cdef list keep = []
     cdef const char * c_old_line
     cdef int c_old_len
@@ -11344,6 +11843,7 @@ keeping a short waveform with a message. Returns the number written."""
     return (r, c_out.tolist())
 
 def date_to_days(d):
+    """Days from 1970-01-01 to the date."""
     cdef list keep = []
     cdef cui_date c_d
     c_d = _to_cui_date(d)
@@ -11351,6 +11851,7 @@ def date_to_days(d):
     return r
 
 def date_from_days(days):
+    """The date `days` after 1970-01-01."""
     cdef list keep = []
     cdef int c_days
     c_days = <int>days
@@ -11358,6 +11859,7 @@ def date_from_days(days):
     return _from_cui_date(r)
 
 def path_has_extension(str path not None, str accept not None):
+    """True if the path ends in one of the extensions in `accept`."""
     cdef list keep = []
     cdef const char * c_path
     cdef const char * c_accept
@@ -11367,6 +11869,7 @@ def path_has_extension(str path not None, str accept not None):
     return r
 
 def key_name(key):
+    """The name of a `KEY_*`."""
     cdef list keep = []
     cdef cui_key c_key
     c_key = <cui_key><int>key
@@ -11423,6 +11926,7 @@ def query_op_name(type, op):
     return _str_or_none(r)
 
 def query_text(fields, nodes, TextBuffer out not None):
+    """Writes a query of `ui.query_builder` as text into `out`. Returns its length."""
     cdef list keep = []
     cdef _Mem c_fields
     cdef int c_field_count
@@ -11474,6 +11978,7 @@ or never runs in the next five years."""
     return (r, c_next)
 
 def trace_sort(spans):
+    """The spans in the order `ui.trace_view` needs."""
     cdef list keep = []
     cdef _Mem c_spans
     cdef int c_count
@@ -11483,6 +11988,7 @@ def trace_sort(spans):
     return _list_cui_trace_span(c_spans)
 
 def regex_search(str pattern not None, flags, str text not None, from_):
+    """Finds the first match in `text` from byte `from_` on. Returns its result, the match and an error message."""
     cdef list keep = []
     cdef const char * c_pattern
     cdef int c_flags
@@ -11502,6 +12008,7 @@ def regex_search(str pattern not None, flags, str text not None, from_):
     return (r, _from_cui_regex_match(c_m), _str_or_none(c_error))
 
 def http_reason(status):
+    """The reason phrase of a status code, such as `Not Found` for 404."""
     cdef list keep = []
     cdef int c_status
     c_status = <int>status
@@ -11509,6 +12016,7 @@ def http_reason(status):
     return _str_or_none(r)
 
 def http_method_name(method):
+    """The name of an `HTTP_*` method, such as `GET`."""
     cdef list keep = []
     cdef int c_method
     c_method = <int>method
@@ -11516,6 +12024,7 @@ def http_method_name(method):
     return _str_or_none(r)
 
 def url_params(str url not None, cap):
+    """The names and values in the query string of a URL."""
     cdef list keep = []
     cdef const char * c_url
     cdef _Mem c_pairs
@@ -11528,6 +12037,7 @@ def url_params(str url not None, cap):
     return (r, _list_cui_kv_pair(c_pairs)[:_clamp_count(r, c_pairs.n)])
 
 def url_set_params(TextBuffer url not None, pairs):
+    """Replaces the query string of `url` in place with the enabled pairs. False when it does not fit."""
     cdef list keep = []
     cdef TextBuffer b_url
     cdef _Mem c_pairs

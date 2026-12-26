@@ -1,0 +1,81 @@
+site_name: cui-py
+site_description: Python bindings for CUI, an immediate-mode UI library
+site_url: https://shakfu.github.io/cui-py/
+repo_url: https://github.com/shakfu/cui-py
+repo_name: shakfu/cui-py
+edit_uri: ""
+
+# docs/dev is for maintainers. components/ and reference/ are written by tools/gen_docs.py.
+exclude_docs: |
+  dev/
+
+theme:
+  name: material
+  font: false
+  features:
+    - content.code.copy
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+extra_css: [gallery.css]
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true, toc_depth: 3}
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+validation:
+  links: {anchors: warn}
+
+nav:
+  - Home: index.md
+  - Guide:
+      - Getting started: guide/getting-started.md
+      - How the API works: guide/api.md
+      - Layout: guide/layout.md
+      - Events and state: guide/events.md
+      - Forms, tables and lists: guide/data.md
+      - Themes and fonts: guide/theming.md
+      - Drawing and images: guide/drawing.md
+      - Logs and terminals: guide/terminal.md
+      - Headless use and tests: guide/headless.md
+  - Components:
+      - components/index.md
+      - Basics: components/basics.md
+      - Actions: components/actions.md
+      - Inputs: components/inputs.md
+      - Selection: components/selection.md
+      - Pickers: components/pickers.md
+      - Navigation: components/navigation.md
+      - Overlays: components/overlays.md
+      - Feedback: components/feedback.md
+      - Data display: components/data.md
+      - Charts: components/charts.md
+      - Planning: components/planning.md
+      - Conversation and media: components/social.md
+      - Motion: components/motion.md
+      - AI interfaces: components/ai.md
+      - Developer tools: components/devtools.md
+      - Instruments: components/instruments.md
+      - Canvas and bars: components/canvas.md
+  - Reference:
+      - App: reference/app.md
+      - Context: reference/context.md
+      - Buffers, Ref and Pty: reference/buffers.md
+      - Functions: reference/functions.md
+      - Records: reference/records.md
+      - Constants: reference/constants.md
