@@ -56,7 +56,11 @@ test_counter()
 ```
 
 - Give each input its own frame, as a user would.
+
 - `reduced_motion=True` skips animations, so results do not depend on time.
+
 - `ctx.input_text("abc")` types, and `ctx.input_key(cui.KEY_ENTER, True, 0)` presses a key.
+
 - `ctx.clipboard` is the text for copy and paste.
+
 - `ctx.frame(dt)` sets the seconds that pass. The default is 1/60.

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import gen_docs
 import headless
+import mkdocs_hooks
 
 GUIDES = [ROOT / "README.md", ROOT / "docs" / "index.md"]
 GUIDES += sorted((ROOT / "docs" / "guide").glob("*.md"))
@@ -56,6 +57,24 @@ def test_every_method_is_documented() -> None:
     text = "\n".join(gen_docs.build().values())
     names = [n for n in dir(cui.Context) if not n.startswith("_")]
     assert [n for n in names if not re.search(rf"\b{n}\b", text)] == []
+
+
+def test_generated_pages_are_current() -> None:
+    """They are in git; `make docs` rewrites them."""
+    docs = ROOT / "docs"
+    stale = [
+        path
+        for path, text in gen_docs.build().items()
+        if (docs / path).read_text(encoding="utf-8") != text + "\n"
+    ]
+    assert stale == []
+
+
+def test_site_hook_converts_every_page() -> None:
+    """No GitHub-only markup is left, and no card is lost."""
+    pages = {p: mkdocs_hooks.convert(t) for p, t in gen_docs.build().items()}
+    assert [p for p, t in pages.items() if "<picture>" in t or "<a id=" in t] == []
+    assert pages["components/index.md"].count("<span>") == len(EXAMPLES)
 
 
 def test_gallery_shows_every_page() -> None:

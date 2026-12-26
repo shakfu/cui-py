@@ -26,7 +26,9 @@ cui.App("Sign up", 460, 460).run(build)
 ```
 
 - `label`, `hint` and `error` are options of the field.
+
 - Check the values in the same frame. There is no form object.
+
 - `with ui.disabled_scope(busy):` turns off everything inside it.
 
 [Inputs](../components/inputs.md), [Selection](../components/selection.md) and [Pickers](../components/pickers.md) list the fields.

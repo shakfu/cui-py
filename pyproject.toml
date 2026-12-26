@@ -65,7 +65,8 @@ cmake.args = []
 cmake.define = {}
 cmake.build-type = "Release"
 cmake.source-dir = "."
-sdist.exclude = []
+# 16 MB of generated screenshots and their pages; local settings
+sdist.exclude = ["docs/components", ".claude"]
 wheel.exclude = []
 
 [tool.ruff]

@@ -23,7 +23,9 @@ cui.App("Hello", 420, 300).run(build)
 ```
 
 - [Getting started](guide/getting-started.md) installs it and explains this program.
+
 - [Components](components/index.md) shows each component, its code and its options.
+
 - [Reference](reference/app.md) lists the window, the context, records and constants.
 
 Status: alpha. cui-py 0.4 wraps CUI 1.6.0.

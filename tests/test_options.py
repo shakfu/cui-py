@@ -183,3 +183,20 @@ def test_a_count_without_its_array_is_not_an_option(
     # CUI would read that many entries through NULL
     with ctx.frame(), pytest.raises(TypeError, match=count):
         getattr(ctx, name)(*args, **{count: 1})
+
+
+def test_coverage_keeps_its_paths() -> None:
+    """CUI reads the paths of the frame that built the tree in every later frame."""
+
+    def shot(junk: str) -> bytes:
+        with cui.Context(600, 200) as ctx:
+            for _ in range(4):
+                with ctx.frame():
+                    ctx.coverage("c", [("src/main.py", 10, 5)], height=150)
+                # takes the memory of the paths, if the frame freed them
+                held = [(junk * 11).encode() for _ in range(2000)]
+            assert held
+            pixels = ctx.render()
+        return pixels
+
+    assert shot("a") == shot("b")

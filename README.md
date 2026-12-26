@@ -56,7 +56,9 @@ make test
 | [Logs and terminals](docs/guide/terminal.md) | log view, command output, `cui.Pty` |
 | [Headless use and tests](docs/guide/headless.md) | rendering and testing without a window |
 
-`make docs` builds these pages with a page for each kind of component, showing its options, an example and a screenshot, and a reference of the whole API. `make docs-serve` shows them at http://127.0.0.1:8000.
+[Components](docs/components/index.md) shows each component with its options, an example and a screenshot. The reference lists the [app](docs/reference/app.md), [context](docs/reference/context.md), [buffers](docs/reference/buffers.md), [functions](docs/reference/functions.md), [records](docs/reference/records.md) and [constants](docs/reference/constants.md).
+
+`make docs` regenerates those pages and builds the site. `make docs-serve` shows them at <http://127.0.0.1:8000>.
 
 ## CUI version and patches
 

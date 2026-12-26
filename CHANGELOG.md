@@ -8,11 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- A documentation site, built with MkDocs: guides, a page per kind of component, and an API reference. `make docs` writes it to `site/`, `make docs-serve` serves it, and `make docs-deploy` pushes it to the `gh-pages` branch. The component pages, reference and screenshots are generated from the type stub and CUI's `cui-api.json`, so they are not in git.
+- A documentation site, built with MkDocs: guides, a page per kind of component, and an API reference. `make docs` writes it to `site/`, `make docs-serve` serves it, and `make docs-deploy` pushes it to the `gh-pages` branch. The component pages, reference and screenshots are generated from the type stub and CUI's `cui-api.json`, and are in git so that they can be read on GitHub.
 
 - `examples/components/`: one program for each of CUI's 176 component pages. `examples/gallery.py` shows them in one window, with their code.
 
 - Docstrings for about 300 `Context` methods that had none.
+
+### Fixed
+
+- `ui.coverage` read freed memory from its second frame on, and could show wrong or blank file names. CUI builds the tree once and keeps pointers to the paths, which cui-py freed when the frame ended. The context now holds each distinct path until it is freed.
 
 ### Removed
 

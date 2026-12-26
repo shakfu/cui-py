@@ -6,7 +6,8 @@ Reads:
     examples/components/*.py      one runnable example per component page
 
 Writes docs/components/, with a light and a dark screenshot of each example, and
-docs/reference/. Git ignores both. `make docs` runs it.
+docs/reference/. Both are in git, so that they can be read on GitHub: commit them after
+`make docs`. tools/mkdocs_hooks.py adapts them to the site.
 """
 
 from __future__ import annotations
@@ -176,6 +177,11 @@ def table(head: list[str], rows: list[list[str]]) -> str:
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     lines += ["| " + " | ".join(r) + " |" for r in rows]
     return "\n".join(lines)
+
+
+def heading(level: int, text: str, anchor: str) -> str:
+    """A heading with its own anchor: GitHub numbers the ones it makes for equal names."""
+    return f'{"#" * level} <a id="{anchor}"></a>{text}'
 
 
 def code(text: str) -> str:
@@ -374,16 +380,22 @@ def screenshot(path: Path, theme: int, out: Path | None = None) -> None:
     app.ui.close()
 
 
+def picture(pid: str, alt: str, width: int) -> str:
+    """The screenshot for the reader's theme. Markdown alone cannot choose one."""
+    dark = f'<source media="(prefers-color-scheme: dark)" srcset="img/{pid}-dark.png">'
+    light = f'<img src="img/{pid}-light.png" alt="{html.escape(alt)}" width="{width}">'
+    return f"<picture>{dark}{light}</picture>"
+
+
 def gallery(pid: str, title: str) -> list[str]:
     path = example(pid)
     if not path.exists():
         return []
-    shots = [
-        f"![{title}](img/{pid}{suffix}.png#only-{suffix[1:]}){{ loading=lazy }}"
-        for suffix in ("-light", "-dark")
-    ]
     text = re.sub(r"(?m)^# (click|hover): .*\n", "", path.read_text(encoding="utf-8"))
-    return ["\n".join(shots), f"```python\n{text.strip()}\n```"]
+    size = re.search(r'cui\.App\(\s*"[^"]*",\s*(\d+)', text)
+    if not size:
+        sys.exit(f"gen_docs: {path.name} gives App no literal width")
+    return [picture(pid, title, int(size[1])), f"```python\n{text.strip()}\n```"]
 
 
 # ---------------------------------------------------------------------------
@@ -405,7 +417,7 @@ class Site:
     def method(self, m: Method, level: int = 3) -> str:
         """One method: call, description, result, options."""
         f = m.node
-        out = [f"{'#' * level} `{m.name}` {{ #{m.name} }}"]
+        out = [heading(level, f"`{m.name}`", m.name)]
         if is_property(f):
             out.append(f"```python\nui.{m.name}: {pytype(f.returns)}\n```")
         else:
@@ -457,7 +469,7 @@ def component_pages(site: Site) -> dict[str, str]:
         for pid, page in API["pages"].items():
             if page["category"] != cat["id"]:
                 continue
-            parts.append(f"## {page['title']} {{ #{pid} }}")
+            parts.append(heading(2, page["title"], pid))
             parts.append(inline(page["summary"]).replace("\\|", "|"))
             parts += gallery(pid, page["title"])
             parts.append(f"[Live demo of the C version]({page['url']})")
@@ -506,7 +518,7 @@ def class_part(c: ast.ClassDef, level: int) -> list[str]:
     doc = re.sub(rf"\A{c.name}\(.*\)\n+", "", inspect.cleandoc(obj.__doc__ or ""))
     parts = [f"```python\n{init_signature(c)}\n```", python_doc(doc)]
     for f in functions(c):
-        parts.append(f"{'#' * level} `{f.name}` {{ #{c.name.lower()}-{f.name} }}")
+        parts.append(heading(level, f"`{f.name}`", f"{c.name.lower()}-{f.name}"))
         if is_property(f):
             parts.append(f"```python\n{f.name}: {pytype(f.returns)}\n```")
         else:
@@ -573,7 +585,7 @@ def functions_page(tree: ast.Module) -> str:
         if isinstance(f, ast.FunctionDef):
             doc = find_call(f.name).get("doc") or ""
             own = ast.get_docstring(f) or runtime_doc(cui, f.name)
-            parts.append(f"## `{f.name}` {{ #{f.name} }}")
+            parts.append(heading(2, f"`{f.name}`", f.name))
             parts.append(f"```python\n{signature('cui.', f, fold=False)}\n```")
             if doc or own:
                 parts.append(block(doc or own))
@@ -638,15 +650,12 @@ def index_page() -> str:
         for pid, p in API["pages"].items():
             if p["category"] == cat["id"]:
                 link = f"{cat['id']}.md#{pid}"
-                shots = "".join(
-                    f"![](img/{pid}-{t}.png#only-{t}){{ loading=lazy }}"
-                    for t in ("light", "dark")
-                )
-                cards.append(f"- [{shots}<span>{p['title']}</span>]({link})")
+                shot = picture(pid, "", 240)
+                cards.append(f"[{shot}<br>{p['title']}]({link})")
+        cards += [""] * (-len(cards) % 3)
+        rows = [cards[i : i + 3] for i in range(0, len(cards), 3)]
         parts.append(f"## [{cat['title']}]({cat['id']}.md)")
-        parts.append(
-            '<div class="gallery" markdown>\n\n' + "\n".join(cards) + "\n\n</div>"
-        )
+        parts.append(table([""] * 3, rows))
     return "\n\n".join(parts)
 
 

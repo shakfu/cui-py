@@ -26,8 +26,11 @@ cui.App("Wave", 480, 160).run(build)
 ```
 
 - `r` is in window points. Add `r.x` and `r.y` to your coordinates.
+
 - The result says whether the pointer is over the canvas, presses it or clicked it, and where it is.
+
 - `focusable=True` lets Tab reach the canvas.
+
 - `ui.push_clip(r)` and `ui.pop_clip()` limit drawing to a rectangle.
 
 The [drawing methods](../reference/context.md#drawing) are lines, polygons, circles, arcs, rectangles, gradients, shadows, text, icons, emoji and images.
@@ -67,6 +70,9 @@ app.run(build)
 ```
 
 - `image_load(path)` reads a PNG or JPEG file and returns the image, its width and its height.
+
 - `image_create` takes any buffer of RGBA bytes, including a NumPy array of shape `(height, width, 4)` and type `uint8`.
+
 - `image_update` replaces part of an image, for video or a plot that changes.
+
 - `image_destroy` frees it.

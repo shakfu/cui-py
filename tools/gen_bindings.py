@@ -244,6 +244,9 @@ OPT_REF_ARRAYS = {
     ("cui_selection_bar_ex", "selected"): "=item_count",
 }
 
+# Array parameters whose strings CUI reads in later frames: -> the string field.
+KEPT_STRINGS = {("cui_coverage_ex", "files"): "path"}
+
 # Scalar pointers followed by a count that are still one value.
 SCALAR_PTRS = {("cui_pagination", "page")}
 # Caller-owned buffers wrapped by a hand-written class in _core.pyx.
@@ -2004,6 +2007,10 @@ class Gen:
         body = [self.guard(fname)] if is_method else ["cdef list keep = []"]
         body += [f"cdef {ty} {nm}" for ty, nm in self.decls(plans)]
         body += self.prep(plans, "", keep)
+        for p in plans:
+            if fld := KEPT_STRINGS.get((fname, p.name)):
+                a = f"(<{p.rec} *>c_{p.name}.ptr)[i].{fld}"
+                body.append(f"for i in range(c_{p.name}.n): {a} = self._hold({a})")
         call = f"{fname}({self.call_args(plans, '')})"
         outs = self.outputs(plans, "")
         rets, stypes = [], []

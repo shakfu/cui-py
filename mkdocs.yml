@@ -29,6 +29,7 @@ theme:
       toggle: {icon: material/weather-sunny, name: Light mode}
 
 extra_css: [gallery.css]
+hooks: [tools/mkdocs_hooks.py]
 
 markdown_extensions:
   - attr_list

@@ -51,7 +51,9 @@ def use_font(ui: cui.Context, path: str) -> None:
 To keep Inter and add letters it lacks, use `ui.font_add_fallback(cui.FONT_BODY, font)` instead.
 
 - **Chinese, Japanese and Korean:** `ui.font_add_system_fallback()` finds a font of the system.
+
 - **Emoji:** `ui.emoji_font_load_system()` loads the system's emoji.
+
 - **Arabic, Persian and Hebrew:** not supported yet. Letters appear in the wrong order and Arabic letters do not join.
 
 ## Reading direction

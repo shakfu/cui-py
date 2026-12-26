@@ -28,8 +28,11 @@ cui.App("Greeter", 420, 260).run(build)
 ```
 
 - `App` opens the window. `run` calls `build` once for each frame, until the window closes.
+
 - `build` describes the whole window each time. There are no widget objects to create, update or delete.
+
 - `ui.button` draws the button and returns `True` in the frame it is clicked.
+
 - Your data stays in your variables. Here a `TextBuffer` holds the text, and the field edits it in place.
 
 An idle window builds no frames. It waits for input.

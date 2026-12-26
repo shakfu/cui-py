@@ -11076,6 +11076,7 @@ yours and edited in place."""
         if high is not None: c_opts.high = <float>high
         if plain is not None: c_opts.plain = <cbool>bool(plain)
         c_count = <int>c_files.n
+        for i in range(c_files.n): (<cui_coverage_file *>c_files.ptr)[i].path = self._hold((<cui_coverage_file *>c_files.ptr)[i].path)
         cdef cui_coverage_result r = cui_coverage_ex(self.ui, c_id, <cui_coverage_file *>c_files.ptr, c_count, &c_opts)
         return _from_cui_coverage_result(r)
 

@@ -48,8 +48,11 @@ if cui.PTY_AVAILABLE:
 ```
 
 - The Linux and macOS wheels include it. Windows has no pty, and `cui.PTY_AVAILABLE` is false there.
+
 - The view reads the program's output each frame. A `Pty` that no view shows stalls a program that writes a lot.
+
 - `p.write()` sends input, and `p.screen()` returns the screen as text.
+
 - A `Pty` works only on the thread that made it.
 
 A build from source leaves it out. To include it, install [Zig 0.17](https://lib.ghostty.org/vt/installing.html) and CMake 3.19 or later:

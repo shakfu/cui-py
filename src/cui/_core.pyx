@@ -7,7 +7,8 @@ cannot write: value types, buffers, lifetimes, frames, callbacks and the app.
 
 Lifetimes: strings and arrays passed to a component stay alive until the
 frame ends, because CUI may read them while it lays out and paints. CUI copies
-what it keeps across frames, so nothing passed in needs to live longer.
+what it keeps across frames, except the paths given to `coverage`: the context
+holds those until it is freed (`_hold`).
 """
 
 cimport cython
@@ -893,6 +894,7 @@ cdef class _ContextBase:
     cdef bint _painting
     cdef int _open_scopes
     cdef object _paint_error
+    cdef dict _held         # strings CUI reads in later frames
     cdef dict _images       # RGBA texture -> (width, height), for image_update
     cdef bint _in_input_cb  # an input hook or route is running
     cdef object _input_hook
@@ -902,6 +904,7 @@ cdef class _ContextBase:
     def __cinit__(self):
         self._keep = []
         self._pinned = []
+        self._held = {}
         self._images = {}
 
     cdef void _frame_done(self) noexcept:
@@ -911,6 +914,14 @@ cdef class _ContextBase:
         pinned, self._pinned = self._pinned, []
         for b in pinned:
             (<_Pinned>b)._unpin()
+
+    cdef const char *_hold(self, const char *s) except? NULL:
+        """A copy of `s` that lives as long as the context, one per distinct string."""
+        if s == NULL:
+            return NULL
+        cdef bytes b = s
+        b = self._held.setdefault(b, b)
+        return b
 
     cdef int _need_alive(self) except -1:
         if self.ui == NULL:

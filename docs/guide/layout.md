@@ -55,7 +55,9 @@ def build(ui: cui.Context) -> None:
 ## Alignment
 
 - `align` places children across the direction: `cui.ALIGN_START`, `ALIGN_CENTER`, `ALIGN_END` or `ALIGN_STRETCH`.
+
 - `justify` places them along it: `cui.JUSTIFY_START`, `JUSTIFY_CENTER`, `JUSTIFY_END`, `JUSTIFY_BETWEEN` or `JUSTIFY_AROUND`.
+
 - `ui.spacer()` pushes what follows to the end.
 
 ```python
@@ -112,5 +114,7 @@ def build(ui: cui.Context) -> None:
 ## Narrow windows
 
 - `wrap=True` on a row moves children that do not fit to a new line.
+
 - `min_column_width` on a grid drops columns as the window shrinks.
+
 - `ui.viewport_size()` gives the window's size, to choose another layout.

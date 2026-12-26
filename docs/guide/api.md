@@ -84,8 +84,11 @@ def build(ui: cui.Context) -> None:
 ## Records, colors, sizes and dates
 
 - A list of [records](../reference/records.md) replaces a C array. Each item is a named tuple, a plain tuple or a dict: `cui.VizItem("Music", 21)`, `("Music", 21)` or `{"label": "Music", "value": 21}`.
+
 - A color is `0xRRGGBB`, `(r, g, b)`, `(r, g, b, a)`, or a theme color such as `cui.COLOR_ACCENT`.
+
 - A size is a number of points, `cui.FILL`, `cui.pct(50)` or `cui.grow(2)`. See [Layout](layout.md#sizes).
+
 - A date is a `datetime.date`, or `None` for no date.
 
 ## Errors
@@ -93,12 +96,21 @@ def build(ui: cui.Context) -> None:
 Misuse that would be undefined behavior in C raises an exception:
 
 - building outside a frame, or inside a paint callback
+
 - drawing outside a paint callback
+
 - ending a frame while a scope is open
+
 - using a closed context
+
 - passing a string that contains a NUL character
+
 - passing arrays of different lengths, or shorter than CUI reads
+
 - building UI or sending input from an input hook
+
 - updating an image outside its bounds
+
 - passing a color channel outside 0 to 255
+
 - writing more text than a buffer holds
