@@ -1,0 +1,3191 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python bindings for CUI, an immediate-mode UI library">
+      
+      
+      
+        <link rel="canonical" href="https://shakfu.github.io/cui-py/components/overlays/">
+      
+      
+        <link rel="prev" href="../navigation/">
+      
+      
+        <link rel="next" href="../feedback/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Overlays - cui-py</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../gallery.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#overlays" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cui-py" class="md-header__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cui-py
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overlays
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cui-py" class="md-nav__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cui-py
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events and state
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms, tables and lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing and images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and terminals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/headless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headless use and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#command-palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command palette
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Command palette">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#command_palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        command_palette
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command_palette_query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        command_palette_query
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirm-popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirm popover
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Confirm popover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#popover_open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirm_popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confirm_popover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dialog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dialog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dialog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dialog_footer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dialog_footer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dropdown-and-context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropdown and context menu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dropdown and context menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#context_menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        context_menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu_item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu_item
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu_separator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu_separator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expandable-text-and-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expandable text and card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expandable text and card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expandable_card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expandable_card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expandable_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expandable_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guided-tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guided tour
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guided tour">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hover-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hover card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hover card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hover_card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hover_card
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Popover
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Popover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#popover_close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_close
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#popover_toggle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_toggle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#popover_is_open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_is_open
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tooltip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tooltip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tooltip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tooltip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tooltip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#veil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Veil
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Veil">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#veil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        veil
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conversation and media
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas and bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/buffers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buffers, Ref and Pty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#command-palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command palette
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Command palette">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#command_palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        command_palette
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command_palette_query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        command_palette_query
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confirm-popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirm popover
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Confirm popover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#popover_open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirm_popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confirm_popover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dialog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dialog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dialog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dialog_footer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dialog_footer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dropdown-and-context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropdown and context menu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dropdown and context menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#context_menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        context_menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu_item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu_item
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu_separator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu_separator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        menu_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expandable-text-and-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expandable text and card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expandable text and card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expandable_card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expandable_card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expandable_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expandable_text
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guided-tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guided tour
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guided tour">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hover-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hover card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hover card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hover_card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hover_card
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Popover
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Popover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#popover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#popover_close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_close
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#popover_toggle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_toggle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#popover_is_open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        popover_is_open
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tooltip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tooltip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tooltip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tooltip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tooltip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#veil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Veil
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Veil">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#veil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        veil
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="overlays">Overlays<a class="headerlink" href="#overlays" title="Permanent link">&para;</a></h1>
+<h2 id="command-palette">Command palette<a class="headerlink" href="#command-palette" title="Permanent link">&para;</a></h2>
+<p>A search box over the app's commands, opened with a shortcut.</p>
+<p><img alt="Command palette" loading="lazy" src="../img/command-palette-light.png#only-light" /><img alt="Command palette" loading="lazy" src="../img/command-palette-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">commands</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Command</span><span class="p">(</span><span class="s2">"New file"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">ICON_FILE</span><span class="p">,</span> <span class="s2">"File"</span><span class="p">,</span> <span class="s2">"Ctrl N"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Command</span><span class="p">(</span><span class="s2">"Save"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">ICON_SAVE</span><span class="p">,</span> <span class="s2">"File"</span><span class="p">,</span> <span class="s2">"Ctrl S"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Command</span><span class="p">(</span><span class="s2">"Dark theme"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">ICON_MOON</span><span class="p">,</span> <span class="s2">"View"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">showing</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">showing</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Commands"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">ui</span><span class="o">.</span><span class="n">shortcut</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">MOD_PRIMARY</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">KEY_K</span><span class="p">):</span>
+            <span class="n">showing</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">chosen</span><span class="p">,</span> <span class="n">showing</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">command_palette</span><span class="p">(</span><span class="n">showing</span><span class="p">,</span> <span class="n">commands</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">chosen</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ran </span><span class="si">{</span><span class="n">commands</span><span class="p">[</span><span class="n">chosen</span><span class="p">]</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Command palette"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">420</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/command-palette">Live demo of the C version</a></p>
+<h3 id="command_palette"><code>command_palette</code><a class="headerlink" href="#command_palette" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">command_palette</span><span class="p">(</span><span class="nb">open</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">commands</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Command</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span>
+</code></pre></div>
+<p>A command search over the window. Returns the index of the chosen command, or -1.</p>
+<p>Returns <code>(changed, open)</code>.</p>
+<p>Records: <a href="../../reference/records/#command"><code>Command</code></a></p>
+<h3 id="command_palette_query"><code>command_palette_query</code><a class="headerlink" href="#command_palette_query" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">command_palette_query</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+<p>The text typed into the palette's search field, or "" while it is closed. Call it in the same id scope as <code>ui.command_palette</code>; before that call it is the text as of the last frame. The string is the palette's own and changes with its next call.</p>
+<h2 id="confirm-popover">Confirm popover<a class="headerlink" href="#confirm-popover" title="Permanent link">&para;</a></h2>
+<p>A small question anchored to the button that opened it.</p>
+<p><img alt="Confirm popover" loading="lazy" src="../img/confirm-popover-light.png#only-light" /><img alt="Confirm popover" loading="lazy" src="../img/confirm-popover-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Remove"</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">popover_open</span><span class="p">(</span><span class="s2">"sure"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">confirm_popover</span><span class="p">(</span><span class="s2">"sure"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Remove this item?"</span><span class="p">,</span> <span class="n">danger</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="s2">"Removed"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Confirm popover"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">230</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/confirm-popover">Live demo of the C version</a></p>
+<h3 id="popover_open"><code>popover_open</code><a class="headerlink" href="#popover_open" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">popover_open</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Open, close, toggle or read a popover by the id it began with, from its id scope. Close, toggle and read also work from inside its block and from the popovers in it; open there opens a popover of that id declared in the block. Once that one exists, all four use it, also while it is closed.</p>
+<h3 id="confirm_popover"><code>confirm_popover</code><a class="headerlink" href="#confirm_popover" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">confirm_popover</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>A small question anchored to the previous component. <code>popover_open(id)</code> opens it. Returns True when confirmed.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>str</code></td>
+<td>The question, in medium weight at the top, e.g. "Delete this file?"</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>A second line of smaller text.</td>
+</tr>
+<tr>
+<td><code>confirm_label</code></td>
+<td><code>str</code></td>
+<td>Default "Confirm"</td>
+</tr>
+<tr>
+<td><code>cancel_label</code></td>
+<td><code>str</code></td>
+<td>Default "Cancel"</td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>bool</code></td>
+<td>Drawn in the danger color, for destructive actions.</td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.PLACE_BOTTOM_START</code>, <code>cui.PLACE_BOTTOM</code>, <code>cui.PLACE_BOTTOM_END</code>, <code>cui.PLACE_TOP_START</code>, <code>cui.PLACE_TOP</code>, <code>cui.PLACE_TOP_END</code>, <code>cui.PLACE_RIGHT_START</code>, <code>cui.PLACE_LEFT_START</code>, <code>cui.PLACE_RIGHT</code> or <code>cui.PLACE_LEFT</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dialog">Dialog<a class="headerlink" href="#dialog" title="Permanent link">&para;</a></h2>
+<p>A modal window for a decision or a short form, which blocks the rest of the app until it is closed.</p>
+<p><img alt="Dialog" loading="lazy" src="../img/dialog-light.png#only-light" /><img alt="Dialog" loading="lazy" src="../img/dialog-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">showing</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">showing</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Rename"</span><span class="p">):</span>
+            <span class="n">showing</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">close</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span>
+            <span class="s2">"Rename the file"</span><span class="p">,</span> <span class="n">showing</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Choose a new name."</span>
+        <span class="p">)</span> <span class="k">as</span> <span class="n">d</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">d</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">dialog_footer</span><span class="p">():</span>
+                    <span class="n">close</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Cancel"</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Rename"</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">BUTTON_PRIMARY</span><span class="p">):</span>
+                        <span class="n">close</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">showing</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">open</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">close</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Dialog"</span><span class="p">,</span> <span class="mi">560</span><span class="p">,</span> <span class="mi">330</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/dialog">Live demo of the C version</a></p>
+<h3 id="dialog"><code>dialog</code><a class="headerlink" href="#dialog" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">dialog</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">open</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DialogScope</span>
+</code></pre></div>
+<p>Modal dialog. Shown while open is true; closing sets it to false. Escape leaves a focused text field before it can dismiss the dialog. Closing gives the focus back to the control that had it on opening, unless the focus left the dialog or another modal is open over that control.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build. Its attributes: <code>open: bool</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>A second line of smaller text.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td>Default 440</td>
+</tr>
+<tr>
+<td><code>no_close_button</code></td>
+<td><code>bool</code></td>
+<td>Hides the x in the corner (Esc and a click outside still close it unless <code>persistent</code>)</td>
+</tr>
+<tr>
+<td><code>persistent</code></td>
+<td><code>bool</code></td>
+<td>Clicking outside or Esc does not close</td>
+</tr>
+<tr>
+<td><code>draggable</code></td>
+<td><code>bool</code></td>
+<td>The header moves the dialog; it stays inside the window</td>
+</tr>
+<tr>
+<td><code>resizable</code></td>
+<td><code>bool</code></td>
+<td>The edges and corners resize it, down to a minimum size; the content is clipped when it no longer fits</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dialog_footer"><code>dialog_footer</code><a class="headerlink" href="#dialog_footer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">dialog_footer</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">DialogFooterScope</span>
+</code></pre></div>
+<p>A right-aligned row for dialog actions.</p>
+<p>Use it in a <code>with</code> statement.</p>
+<h2 id="dropdown-and-context-menu">Dropdown and context menu<a class="headerlink" href="#dropdown-and-context-menu" title="Permanent link">&para;</a></h2>
+<p>A menu of commands that opens from a button, or at the pointer on a right click.</p>
+<p><img alt="Dropdown and context menu" loading="lazy" src="../img/dropdown-and-context-menu-light.png#only-light" /><img alt="Dropdown and context menu" loading="lazy" src="../img/dropdown-and-context-menu-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">menu</span><span class="p">(</span><span class="s2">"Actions"</span><span class="p">)</span> <span class="k">as</span> <span class="n">menu</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">menu</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">menu_item</span><span class="p">(</span><span class="s2">"Duplicate"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">ICON_COPY</span><span class="p">,</span> <span class="n">shortcut</span><span class="o">=</span><span class="s2">"Ctrl D"</span><span class="p">):</span>
+                    <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="s2">"Duplicated"</span><span class="p">)</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">menu_item</span><span class="p">(</span><span class="s2">"Show grid"</span><span class="p">,</span> <span class="n">checked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">menu_separator</span><span class="p">()</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">menu_item</span><span class="p">(</span><span class="s2">"Delete"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">ICON_TRASH_2</span><span class="p">,</span> <span class="n">danger</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">list_item</span><span class="p">(</span><span class="s2">"Right-click this row"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">context_menu</span><span class="p">(</span><span class="s2">"row"</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">context</span><span class="p">:</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">menu_item</span><span class="p">(</span><span class="s2">"Rename"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Dropdown and context menu"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/dropdown-and-context-menu">Live demo of the C version</a></p>
+<h3 id="context_menu"><code>context_menu</code><a class="headerlink" href="#context_menu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">context_menu</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ContextMenuScope</span>
+</code></pre></div>
+<p>Context menu: opens on right click over the previous component.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build.</p>
+<h3 id="menu"><code>menu</code><a class="headerlink" href="#menu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">menu</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MenuScope</span>
+</code></pre></div>
+<p>Dropdown menu: a button that opens a menu. Items return true when chosen.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>An icon: a <code>cui.ICON_*</code> constant, or a string from another icon font.</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.BUTTON_DEFAULT</code>, <code>cui.BUTTON_SECONDARY</code>, <code>cui.BUTTON_PRIMARY</code>, <code>cui.BUTTON_OUTLINE</code>, <code>cui.BUTTON_GHOST</code>, <code>cui.BUTTON_DANGER</code> or <code>cui.BUTTON_LINK</code>.</td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.PLACE_BOTTOM_START</code>, <code>cui.PLACE_BOTTOM</code>, <code>cui.PLACE_BOTTOM_END</code>, <code>cui.PLACE_TOP_START</code>, <code>cui.PLACE_TOP</code>, <code>cui.PLACE_TOP_END</code>, <code>cui.PLACE_RIGHT_START</code>, <code>cui.PLACE_LEFT_START</code>, <code>cui.PLACE_RIGHT</code> or <code>cui.PLACE_LEFT</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td>Width in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>icon_only</code></td>
+<td><code>bool</code></td>
+<td>An icon button (the ellipsis unless <code>icon</code> is set) with the label as its tooltip</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu_item"><code>menu_item</code><a class="headerlink" href="#menu_item" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">menu_item</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>One entry of a menu. True when chosen; the menu then closes.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>An icon: a <code>cui.ICON_*</code> constant, or a string from another icon font.</td>
+</tr>
+<tr>
+<td><code>shortcut</code></td>
+<td><code>str</code></td>
+<td>The shortcut shown beside it, as text such as <code>"Ctrl N"</code>.</td>
+</tr>
+<tr>
+<td><code>danger</code></td>
+<td><code>bool</code></td>
+<td>Drawn in the danger color, for destructive actions.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>checked</code></td>
+<td><code>bool</code></td>
+<td>A check mark at the right edge of the item</td>
+</tr>
+<tr>
+<td><code>font</code></td>
+<td><code>int</code></td>
+<td>The label's font, default <code>cui.FONT_BODY</code>: a style menu shows each style in its own</td>
+</tr>
+<tr>
+<td><code>text_size</code></td>
+<td><code>float</code></td>
+<td>The label's size in points, default the body size; the item grows to fit it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu_separator"><code>menu_separator</code><a class="headerlink" href="#menu_separator" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">menu_separator</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>A line between menu entries.</p>
+<h3 id="menu_label"><code>menu_label</code><a class="headerlink" href="#menu_label" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">menu_label</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>A heading inside a menu.</p>
+<h2 id="expandable-text-and-card">Expandable text and card<a class="headerlink" href="#expandable-text-and-card" title="Permanent link">&para;</a></h2>
+<p>Long text clamped to a few lines with a Show more link, and a card that opens to show its details.</p>
+<p><img alt="Expandable text and card" loading="lazy" src="../img/expandable-text-and-card-light.png#only-light" /><img alt="Expandable text and card" loading="lazy" src="../img/expandable-text-and-card-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">opened</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">story</span> <span class="o">=</span> <span class="s2">"A long text is cut after a few lines. "</span> <span class="o">*</span> <span class="mi">8</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">opened</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">expandable_text</span><span class="p">(</span><span class="s2">"story"</span><span class="p">,</span> <span class="n">story</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">expandable_card</span><span class="p">(</span><span class="s2">"Details"</span><span class="p">,</span> <span class="n">opened</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">ICON_INFO</span><span class="p">)</span> <span class="k">as</span> <span class="n">card</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">card</span><span class="p">:</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"More about this item."</span><span class="p">)</span>
+        <span class="n">opened</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">open</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Expandable text and card"</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/expandable-text-and-card">Live demo of the C version</a></p>
+<h3 id="expandable_card"><code>expandable_card</code><a class="headerlink" href="#expandable_card" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">expandable_card</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">open</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpandableCardScope</span>
+</code></pre></div>
+<p>Expandable card: a card whose header opens a body with a height spring.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build. Its attributes: <code>open: bool</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>A second line of smaller text.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>An icon: a <code>cui.ICON_*</code> constant, or a string from another icon font.</td>
+</tr>
+<tr>
+<td><code>badge</code></td>
+<td><code>str</code></td>
+<td>Small badge in the header before the chevron, colored by <code>badge_tone</code>; <code>None</code> for none</td>
+</tr>
+<tr>
+<td><code>badge_tone</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.TONE_NEUTRAL</code>, <code>cui.TONE_INFO</code>, <code>cui.TONE_SUCCESS</code>, <code>cui.TONE_WARNING</code>, <code>cui.TONE_DANGER</code>, <code>cui.TONE_VIOLET</code>, <code>cui.TONE_TEAL</code>, <code>cui.TONE_ROSE</code> or <code>cui.TONE_ACCENT</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="expandable_text"><code>expandable_text</code><a class="headerlink" href="#expandable_text" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">expandable_text</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>Text clamped to a few lines with a fade and Show more / Show less.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lines</code></td>
+<td><code>int</code></td>
+<td>Lines shown while collapsed, default 3</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>float</code></td>
+<td>Size in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>ColorLike</code></td>
+<td>A theme color such as <code>cui.COLOR_ACCENT</code>, or <code>cui.rgb(0x7747ff)</code>; unset uses the theme's.</td>
+</tr>
+<tr>
+<td><code>fade_to</code></td>
+<td><code>ColorLike</code></td>
+<td>Color the last line fades into; set it to the surface behind the text, default the background</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guided-tour">Guided tour<a class="headerlink" href="#guided-tour" title="Permanent link">&para;</a></h2>
+<p>A spotlight on one control at a time, with a card beside it saying what the control does, for onboarding and "what's new".</p>
+<p><img alt="Guided tour" loading="lazy" src="../img/guided-tour-light.png#only-light" /><img alt="Guided tour" loading="lazy" src="../img/guided-tour-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">step</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">step</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">row</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"New"</span><span class="p">)</span>
+            <span class="n">new</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">last_id</span><span class="p">()</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Share"</span><span class="p">)</span>
+            <span class="n">share</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">last_id</span><span class="p">()</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">cui</span><span class="o">.</span><span class="n">TourStep</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="s2">"Create"</span><span class="p">,</span> <span class="s2">"Start a document here."</span><span class="p">),</span>
+            <span class="n">cui</span><span class="o">.</span><span class="n">TourStep</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="s2">"Share"</span><span class="p">,</span> <span class="s2">"Send it to someone."</span><span class="p">),</span>
+        <span class="p">]</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">tour</span><span class="p">(</span><span class="s2">"intro"</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Guided tour"</span><span class="p">,</span> <span class="mi">560</span><span class="p">,</span> <span class="mi">290</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/guided-tour">Live demo of the C version</a></p>
+<h3 id="tour"><code>tour</code><a class="headerlink" href="#tour" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">tour</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TourStep</span><span class="p">],</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>What happened this frame: one of <code>cui.TOUR</code>_*.</p>
+<p>Returns <code>(changed, step)</code>.</p>
+<p>Records: <a href="../../reference/records/#tourstep"><code>TourStep</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td>The card, default 300</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td><code>float</code></td>
+<td>Room around the target inside the spotlight, default 6</td>
+</tr>
+<tr>
+<td><code>block_target</code></td>
+<td><code>bool</code></td>
+<td>The spotlighted control ignores the pointer too</td>
+</tr>
+<tr>
+<td><code>next_label</code></td>
+<td><code>str</code></td>
+<td>Default "Next", "Back", "Done"</td>
+</tr>
+<tr>
+<td><code>back_label</code></td>
+<td><code>str</code></td>
+<td>Default "Next", "Back", "Done"</td>
+</tr>
+<tr>
+<td><code>done_label</code></td>
+<td><code>str</code></td>
+<td>Default "Next", "Back", "Done"</td>
+</tr>
+<tr>
+<td><code>count_format</code></td>
+<td><code>str</code></td>
+<td>The step count, default "%d of %d" (step, then total)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hover-card">Hover card<a class="headerlink" href="#hover-card" title="Permanent link">&para;</a></h2>
+<p>A preview card that opens when the pointer rests on a link, a button or another component that reacts to the pointer.</p>
+<p><img alt="Hover card" loading="lazy" src="../img/hover-card-light.png#only-light" /><img alt="Hover card" loading="lazy" src="../img/hover-card-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="s2">"@ada"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">hover_card</span><span class="p">(</span><span class="s2">"ada"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">260</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span> <span class="k">as</span> <span class="n">card</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">card</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">row</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+                    <span class="n">ui</span><span class="o">.</span><span class="n">avatar</span><span class="p">(</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
+                    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">():</span>
+                        <span class="n">ui</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="s2">"Ada Lovelace"</span><span class="p">)</span>
+                        <span class="n">ui</span><span class="o">.</span><span class="n">secondary</span><span class="p">(</span><span class="s2">"Wrote the first program"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Hover card"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">170</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/hover-card">Live demo of the C version</a></p>
+<h3 id="hover_card"><code>hover_card</code><a class="headerlink" href="#hover_card" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">hover_card</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HoverCardScope</span>
+</code></pre></div>
+<p>Hover card: rich content that appears when the pointer rests on the previous component, and stays while the pointer is over either. Holding the left mouse button defers opening until release.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placement</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.PLACE_BOTTOM_START</code>, <code>cui.PLACE_BOTTOM</code>, <code>cui.PLACE_BOTTOM_END</code>, <code>cui.PLACE_TOP_START</code>, <code>cui.PLACE_TOP</code>, <code>cui.PLACE_TOP_END</code>, <code>cui.PLACE_RIGHT_START</code>, <code>cui.PLACE_LEFT_START</code>, <code>cui.PLACE_RIGHT</code> or <code>cui.PLACE_LEFT</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td>Width in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>delay</code></td>
+<td><code>float</code></td>
+<td>Seconds the pointer must rest on the component before the card shows, default 0.45</td>
+</tr>
+</tbody>
+</table>
+<h2 id="popover">Popover<a class="headerlink" href="#popover" title="Permanent link">&para;</a></h2>
+<p>A small floating panel anchored to a control, for content that does not need a dialog.</p>
+<p><img alt="Popover" loading="lazy" src="../img/popover-light.png#only-light" /><img alt="Popover" loading="lazy" src="../img/popover-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">gap</span> <span class="o">=</span> <span class="mf">8.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">gap</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Spacing"</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">popover_toggle</span><span class="p">(</span><span class="s2">"spacing"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">popover</span><span class="p">(</span><span class="s2">"spacing"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">260</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">p</span><span class="p">:</span>
+                <span class="n">_</span><span class="p">,</span> <span class="n">gap</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">slider</span><span class="p">(</span><span class="s2">"Gap"</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">show_value</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Popover"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">230</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/popover">Live demo of the C version</a></p>
+<h3 id="popover"><code>popover</code><a class="headerlink" href="#popover" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">popover</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PopoverScope</span>
+</code></pre></div>
+<p>Popover anchored to the previous component. Toggle it with <code>ui.popover_toggle</code> / <code>ui.popover_open</code>.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placement</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.PLACE_BOTTOM_START</code>, <code>cui.PLACE_BOTTOM</code>, <code>cui.PLACE_BOTTOM_END</code>, <code>cui.PLACE_TOP_START</code>, <code>cui.PLACE_TOP</code>, <code>cui.PLACE_TOP_END</code>, <code>cui.PLACE_RIGHT_START</code>, <code>cui.PLACE_LEFT_START</code>, <code>cui.PLACE_RIGHT</code> or <code>cui.PLACE_LEFT</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td>Width in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>pad</code></td>
+<td><code>float</code></td>
+<td>Padding inside, in points.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td><code>float</code></td>
+<td>Space between the items, in points.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="popover_close"><code>popover_close</code><a class="headerlink" href="#popover_close" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">popover_close</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Closes the popover named <code>id</code>.</p>
+<h3 id="popover_toggle"><code>popover_toggle</code><a class="headerlink" href="#popover_toggle" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">popover_toggle</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Opens the popover named <code>id</code>, or closes it.</p>
+<h3 id="popover_is_open"><code>popover_is_open</code><a class="headerlink" href="#popover_is_open" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">popover_is_open</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>True while the popover named <code>id</code> is open.</p>
+<h2 id="sheet">Sheet<a class="headerlink" href="#sheet" title="Permanent link">&para;</a></h2>
+<p>A panel that slides in from an edge.</p>
+<p><img alt="Sheet" loading="lazy" src="../img/sheet-light.png#only-light" /><img alt="Sheet" loading="lazy" src="../img/sheet-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">showing</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">showing</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Filters"</span><span class="p">):</span>
+            <span class="n">showing</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">sheet</span><span class="p">(</span><span class="s2">"Filters"</span><span class="p">,</span> <span class="n">showing</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">SIDE_RIGHT</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">280</span><span class="p">)</span> <span class="k">as</span> <span class="n">s</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">s</span><span class="p">:</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">checkbox</span><span class="p">(</span><span class="s2">"In stock"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">checkbox</span><span class="p">(</span><span class="s2">"On sale"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">showing</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">open</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Sheet"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">340</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/sheet">Live demo of the C version</a></p>
+<h3 id="sheet"><code>sheet</code><a class="headerlink" href="#sheet" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">sheet</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">open</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SheetScope</span>
+</code></pre></div>
+<p>A panel that slides in from an edge. Escape or a click outside closes it.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build. Its attributes: <code>open: bool</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>side</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.SIDE_RIGHT</code>, <code>cui.SIDE_LEFT</code>, <code>cui.SIDE_BOTTOM</code> or <code>cui.SIDE_TOP</code>.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>float</code></td>
+<td>Size in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>A second line of smaller text.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tooltip">Tooltip<a class="headerlink" href="#tooltip" title="Permanent link">&para;</a></h2>
+<p>A short label that appears when the pointer rests on a control.</p>
+<p><img alt="Tooltip" loading="lazy" src="../img/tooltip-light.png#only-light" /><img alt="Tooltip" loading="lazy" src="../img/tooltip-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Hover me"</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">tooltip</span><span class="p">(</span><span class="s2">"Shown when the pointer rests on the button"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Tooltip"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/tooltip">Live demo of the C version</a></p>
+<h3 id="tooltip"><code>tooltip</code><a class="headerlink" href="#tooltip" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">tooltip</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Tooltip for the previous component. The first hover waits for the delay, measured in elapsed time even when the app sleeps between frames. The text is copied, up to 255 bytes, and ends before a UTF-8 character that does not fit whole.</p>
+<h2 id="veil">Veil<a class="headerlink" href="#veil" title="Permanent link">&para;</a></h2>
+<p>Covers sensitive content, a secret or a spoiler with slowly moving dots in muted tones that keep its space, and dissolves when it is revealed.</p>
+<p><img alt="Veil" loading="lazy" src="../img/veil-light.png#only-light" /><img alt="Veil" loading="lazy" src="../img/veil-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">shown</span> <span class="o">=</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">shown</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">veil</span><span class="p">(</span>
+            <span class="s2">"secret"</span><span class="p">,</span> <span class="n">shown</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Sensitive"</span><span class="p">,</span> <span class="n">hint</span><span class="o">=</span><span class="s2">"Click to show"</span><span class="p">,</span> <span class="n">toggle</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span> <span class="k">as</span> <span class="n">v</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">card</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">140</span><span class="p">):</span>
+                <span class="n">ui</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"The password is 1234"</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">revealed</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Veil"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/veil">Live demo of the C version</a></p>
+<h3 id="veil"><code>veil</code><a class="headerlink" href="#veil" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">veil</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">revealed</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VeilScope</span>
+</code></pre></div>
+<p>Veil: covers what is built inside it (a picture, a secret such as an API key, a spoiler) with a slowly moving dither in muted tones that keeps its space. A click, or Enter or Space, reveals it: the veil dissolves dot by dot in about a quarter of a second, and comes back the same way when revealed is set to false again. While covered, the content takes no clicks and no keyboard focus. Reduced motion holds the noise still and reveals at once.</p>
+<p><code>ui.veil</code> returns true on the frame a click or a key changed revealed.</p>
+<p>Use it in a <code>with</code> statement. The scope is false when there is nothing to build. Its attributes: <code>revealed: bool</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A line in the middle of the veil, e.g. "Sensitive image"; <code>None</code> for none</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str</code></td>
+<td>A smaller line under it, e.g. "Click to show"</td>
+</tr>
+<tr>
+<td><code>toggle</code></td>
+<td><code>bool</code></td>
+<td>A click on the revealed content covers it again</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td><code>float</code></td>
+<td>Corners of the veil, default 0</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>ColorLike</code></td>
+<td>The veil's ground, default the muted surface; its dots are a step toward the text color</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Default: the content's width</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

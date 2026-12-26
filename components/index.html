@@ -1,0 +1,1993 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python bindings for CUI, an immediate-mode UI library">
+      
+      
+      
+        <link rel="canonical" href="https://shakfu.github.io/cui-py/components/">
+      
+      
+        <link rel="prev" href="../guide/headless/">
+      
+      
+        <link rel="next" href="basics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Components - cui-py</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../gallery.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="cui-py" class="md-header__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cui-py
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="cui-py" class="md-nav__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cui-py
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events and state
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms, tables and lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing and images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and terminals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/headless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headless use and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conversation and media
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas and bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/buffers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buffers, Ref and Pty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pickers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pickers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overlays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data display
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Charts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conversation-and-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conversation and media
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI interfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developer-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canvas-and-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas and bars
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="components">Components<a class="headerlink" href="#components" title="Permanent link">&para;</a></h1>
+<p>Click a picture for its code and options. The files are in <a href="https://github.com/shakfu/cui-py/tree/main/examples/components">examples/components</a>; each is a complete program. <code>python examples/gallery.py</code> shows them all in one window.</p>
+<p>Rows, columns, grids and scroll areas are under <a href="../guide/layout/">Layout</a>.</p>
+<h2 id="basics"><a href="basics/">Basics</a><a class="headerlink" href="#basics" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="basics/#badge-avatar-and-keycap"><img alt="" loading="lazy" src="img/badge-avatar-and-keycap-light.png#only-light" /><img alt="" loading="lazy" src="img/badge-avatar-and-keycap-dark.png#only-dark" /><span>Badge, avatar and keycap</span></a></li>
+<li><a href="basics/#card-and-metric"><img alt="" loading="lazy" src="img/card-and-metric-light.png#only-light" /><img alt="" loading="lazy" src="img/card-and-metric-dark.png#only-dark" /><span>Card and metric</span></a></li>
+<li><a href="basics/#icons"><img alt="" loading="lazy" src="img/icons-light.png#only-light" /><img alt="" loading="lazy" src="img/icons-dark.png#only-dark" /><span>Icons</span></a></li>
+<li><a href="basics/#image"><img alt="" loading="lazy" src="img/image-light.png#only-light" /><img alt="" loading="lazy" src="img/image-dark.png#only-dark" /><span>Image</span></a></li>
+<li><a href="basics/#text"><img alt="" loading="lazy" src="img/text-light.png#only-light" /><img alt="" loading="lazy" src="img/text-dark.png#only-dark" /><span>Text</span></a></li>
+</ul>
+</div>
+<h2 id="actions"><a href="actions/">Actions</a><a class="headerlink" href="#actions" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="actions/#button"><img alt="" loading="lazy" src="img/button-light.png#only-light" /><img alt="" loading="lazy" src="img/button-dark.png#only-dark" /><span>Button</span></a></li>
+<li><a href="actions/#button-group-copy-and-hold-to-confirm"><img alt="" loading="lazy" src="img/button-group-copy-and-hold-to-confirm-light.png#only-light" /><img alt="" loading="lazy" src="img/button-group-copy-and-hold-to-confirm-dark.png#only-dark" /><span>Button group, copy and hold to confirm</span></a></li>
+<li><a href="actions/#confirm-button"><img alt="" loading="lazy" src="img/confirm-button-light.png#only-light" /><img alt="" loading="lazy" src="img/confirm-button-dark.png#only-dark" /><span>Confirm button</span></a></li>
+<li><a href="actions/#icon-button"><img alt="" loading="lazy" src="img/icon-button-light.png#only-light" /><img alt="" loading="lazy" src="img/icon-button-dark.png#only-dark" /><span>Icon button</span></a></li>
+<li><a href="actions/#reactions"><img alt="" loading="lazy" src="img/reactions-light.png#only-light" /><img alt="" loading="lazy" src="img/reactions-dark.png#only-dark" /><span>Reactions</span></a></li>
+<li><a href="actions/#speed-dial"><img alt="" loading="lazy" src="img/speed-dial-light.png#only-light" /><img alt="" loading="lazy" src="img/speed-dial-dark.png#only-dark" /><span>Speed dial</span></a></li>
+<li><a href="actions/#split-button"><img alt="" loading="lazy" src="img/split-button-light.png#only-light" /><img alt="" loading="lazy" src="img/split-button-dark.png#only-dark" /><span>Split button</span></a></li>
+<li><a href="actions/#status-button"><img alt="" loading="lazy" src="img/status-button-light.png#only-light" /><img alt="" loading="lazy" src="img/status-button-dark.png#only-dark" /><span>Status button</span></a></li>
+<li><a href="actions/#swipe-actions"><img alt="" loading="lazy" src="img/swipe-actions-light.png#only-light" /><img alt="" loading="lazy" src="img/swipe-actions-dark.png#only-dark" /><span>Swipe actions</span></a></li>
+<li><a href="actions/#theme-switcher-and-toggle"><img alt="" loading="lazy" src="img/theme-switcher-and-toggle-light.png#only-light" /><img alt="" loading="lazy" src="img/theme-switcher-and-toggle-dark.png#only-dark" /><span>Theme switcher and toggle</span></a></li>
+<li><a href="actions/#toggle-group"><img alt="" loading="lazy" src="img/toggle-group-light.png#only-light" /><img alt="" loading="lazy" src="img/toggle-group-dark.png#only-dark" /><span>Toggle group</span></a></li>
+<li><a href="actions/#user-menu"><img alt="" loading="lazy" src="img/user-menu-light.png#only-light" /><img alt="" loading="lazy" src="img/user-menu-dark.png#only-dark" /><span>User menu</span></a></li>
+</ul>
+</div>
+<h2 id="inputs"><a href="inputs/">Inputs</a><a class="headerlink" href="#inputs" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="inputs/#avatar-upload"><img alt="" loading="lazy" src="img/avatar-upload-light.png#only-light" /><img alt="" loading="lazy" src="img/avatar-upload-dark.png#only-dark" /><span>Avatar upload</span></a></li>
+<li><a href="inputs/#dropzone"><img alt="" loading="lazy" src="img/dropzone-light.png#only-light" /><img alt="" loading="lazy" src="img/dropzone-dark.png#only-dark" /><span>Dropzone</span></a></li>
+<li><a href="inputs/#inline-edit"><img alt="" loading="lazy" src="img/inline-edit-light.png#only-light" /><img alt="" loading="lazy" src="img/inline-edit-dark.png#only-dark" /><span>Inline edit</span></a></li>
+<li><a href="inputs/#money-field"><img alt="" loading="lazy" src="img/money-field-light.png#only-light" /><img alt="" loading="lazy" src="img/money-field-dark.png#only-dark" /><span>Money field</span></a></li>
+<li><a href="inputs/#number-field"><img alt="" loading="lazy" src="img/number-field-light.png#only-light" /><img alt="" loading="lazy" src="img/number-field-dark.png#only-dark" /><span>Number field</span></a></li>
+<li><a href="inputs/#one-time-code"><img alt="" loading="lazy" src="img/one-time-code-light.png#only-light" /><img alt="" loading="lazy" src="img/one-time-code-dark.png#only-dark" /><span>One time code</span></a></li>
+<li><a href="inputs/#password-strength"><img alt="" loading="lazy" src="img/password-strength-light.png#only-light" /><img alt="" loading="lazy" src="img/password-strength-dark.png#only-dark" /><span>Password strength</span></a></li>
+<li><a href="inputs/#prefix-and-suffix"><img alt="" loading="lazy" src="img/prefix-and-suffix-light.png#only-light" /><img alt="" loading="lazy" src="img/prefix-and-suffix-dark.png#only-dark" /><span>Prefix and suffix</span></a></li>
+<li><a href="inputs/#scrub-field"><img alt="" loading="lazy" src="img/scrub-field-light.png#only-light" /><img alt="" loading="lazy" src="img/scrub-field-dark.png#only-dark" /><span>Scrub field</span></a></li>
+<li><a href="inputs/#shortcut-recorder"><img alt="" loading="lazy" src="img/shortcut-recorder-light.png#only-light" /><img alt="" loading="lazy" src="img/shortcut-recorder-dark.png#only-dark" /><span>Shortcut recorder</span></a></li>
+<li><a href="inputs/#signature-pad"><img alt="" loading="lazy" src="img/signature-pad-light.png#only-light" /><img alt="" loading="lazy" src="img/signature-pad-dark.png#only-dark" /><span>Signature pad</span></a></li>
+<li><a href="inputs/#tag-input"><img alt="" loading="lazy" src="img/tag-input-light.png#only-light" /><img alt="" loading="lazy" src="img/tag-input-dark.png#only-dark" /><span>Tag input</span></a></li>
+<li><a href="inputs/#text-area"><img alt="" loading="lazy" src="img/text-area-light.png#only-light" /><img alt="" loading="lazy" src="img/text-area-dark.png#only-dark" /><span>Text area</span></a></li>
+<li><a href="inputs/#text-field"><img alt="" loading="lazy" src="img/text-field-light.png#only-light" /><img alt="" loading="lazy" src="img/text-field-dark.png#only-dark" /><span>Text field</span></a></li>
+</ul>
+</div>
+<h2 id="selection"><a href="selection/">Selection</a><a class="headerlink" href="#selection" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="selection/#aspect-ratio-picker"><img alt="" loading="lazy" src="img/aspect-ratio-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/aspect-ratio-picker-dark.png#only-dark" /><span>Aspect ratio picker</span></a></li>
+<li><a href="selection/#checkbox-switch-and-radio"><img alt="" loading="lazy" src="img/checkbox-switch-and-radio-light.png#only-light" /><img alt="" loading="lazy" src="img/checkbox-switch-and-radio-dark.png#only-dark" /><span>Checkbox, switch and radio</span></a></li>
+<li><a href="selection/#chips-and-rating"><img alt="" loading="lazy" src="img/chips-and-rating-light.png#only-light" /><img alt="" loading="lazy" src="img/chips-and-rating-dark.png#only-dark" /><span>Chips and rating</span></a></li>
+<li><a href="selection/#gradient-slider"><img alt="" loading="lazy" src="img/gradient-slider-light.png#only-light" /><img alt="" loading="lazy" src="img/gradient-slider-dark.png#only-dark" /><span>Gradient slider</span></a></li>
+<li><a href="selection/#option-field-with-action"><img alt="" loading="lazy" src="img/option-field-with-action-light.png#only-light" /><img alt="" loading="lazy" src="img/option-field-with-action-dark.png#only-dark" /><span>Option field with action</span></a></li>
+<li><a href="selection/#palette-strip"><img alt="" loading="lazy" src="img/palette-strip-light.png#only-light" /><img alt="" loading="lazy" src="img/palette-strip-dark.png#only-dark" /><span>Palette strip</span></a></li>
+<li><a href="selection/#radio-cards"><img alt="" loading="lazy" src="img/radio-cards-light.png#only-light" /><img alt="" loading="lazy" src="img/radio-cards-dark.png#only-dark" /><span>Radio cards</span></a></li>
+<li><a href="selection/#ratio-slider"><img alt="" loading="lazy" src="img/ratio-slider-light.png#only-light" /><img alt="" loading="lazy" src="img/ratio-slider-dark.png#only-dark" /><span>Ratio slider</span></a></li>
+<li><a href="selection/#seed-field"><img alt="" loading="lazy" src="img/seed-field-light.png#only-light" /><img alt="" loading="lazy" src="img/seed-field-dark.png#only-dark" /><span>Seed field</span></a></li>
+<li><a href="selection/#segmented-control"><img alt="" loading="lazy" src="img/segmented-control-light.png#only-light" /><img alt="" loading="lazy" src="img/segmented-control-dark.png#only-dark" /><span>Segmented control</span></a></li>
+<li><a href="selection/#slider"><img alt="" loading="lazy" src="img/slider-light.png#only-light" /><img alt="" loading="lazy" src="img/slider-dark.png#only-dark" /><span>Slider</span></a></li>
+<li><a href="selection/#step-slider"><img alt="" loading="lazy" src="img/step-slider-light.png#only-light" /><img alt="" loading="lazy" src="img/step-slider-dark.png#only-dark" /><span>Step slider</span></a></li>
+</ul>
+</div>
+<h2 id="pickers"><a href="pickers/">Pickers</a><a class="headerlink" href="#pickers" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="pickers/#color-picker"><img alt="" loading="lazy" src="img/color-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/color-picker-dark.png#only-dark" /><span>Color picker</span></a></li>
+<li><a href="pickers/#date-picker-and-calendar"><img alt="" loading="lazy" src="img/date-picker-and-calendar-light.png#only-light" /><img alt="" loading="lazy" src="img/date-picker-and-calendar-dark.png#only-dark" /><span>Date picker and calendar</span></a></li>
+<li><a href="pickers/#date-range-picker"><img alt="" loading="lazy" src="img/date-range-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/date-range-picker-dark.png#only-dark" /><span>Date range picker</span></a></li>
+<li><a href="pickers/#emoji-picker"><img alt="" loading="lazy" src="img/emoji-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/emoji-picker-dark.png#only-dark" /><span>Emoji picker</span></a></li>
+<li><a href="pickers/#knob-fader-and-level-meter"><img alt="" loading="lazy" src="img/knob-fader-and-level-meter-light.png#only-light" /><img alt="" loading="lazy" src="img/knob-fader-and-level-meter-dark.png#only-dark" /><span>Knob, fader and level meter</span></a></li>
+<li><a href="pickers/#multi-select"><img alt="" loading="lazy" src="img/multi-select-light.png#only-light" /><img alt="" loading="lazy" src="img/multi-select-dark.png#only-dark" /><span>Multi-select</span></a></li>
+<li><a href="pickers/#ruler-and-histogram-sliders"><img alt="" loading="lazy" src="img/ruler-and-histogram-sliders-light.png#only-light" /><img alt="" loading="lazy" src="img/ruler-and-histogram-sliders-dark.png#only-dark" /><span>Ruler and histogram sliders</span></a></li>
+<li><a href="pickers/#select-and-combobox"><img alt="" loading="lazy" src="img/select-and-combobox-light.png#only-light" /><img alt="" loading="lazy" src="img/select-and-combobox-dark.png#only-dark" /><span>Select and combobox</span></a></li>
+<li><a href="pickers/#time-picker"><img alt="" loading="lazy" src="img/time-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/time-picker-dark.png#only-dark" /><span>Time picker</span></a></li>
+<li><a href="pickers/#wheel-picker-and-time-dial"><img alt="" loading="lazy" src="img/wheel-picker-and-time-dial-light.png#only-light" /><img alt="" loading="lazy" src="img/wheel-picker-and-time-dial-dark.png#only-dark" /><span>Wheel picker and time dial</span></a></li>
+</ul>
+</div>
+<h2 id="navigation"><a href="navigation/">Navigation</a><a class="headerlink" href="#navigation" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="navigation/#breadcrumb-pagination-and-stepper"><img alt="" loading="lazy" src="img/breadcrumb-pagination-and-stepper-light.png#only-light" /><img alt="" loading="lazy" src="img/breadcrumb-pagination-and-stepper-dark.png#only-dark" /><span>Breadcrumb, pagination and stepper</span></a></li>
+<li><a href="navigation/#docking"><img alt="" loading="lazy" src="img/docking-light.png#only-light" /><img alt="" loading="lazy" src="img/docking-dark.png#only-dark" /><span>Docking</span></a></li>
+<li><a href="navigation/#document-tabs"><img alt="" loading="lazy" src="img/document-tabs-light.png#only-light" /><img alt="" loading="lazy" src="img/document-tabs-dark.png#only-dark" /><span>Document tabs</span></a></li>
+<li><a href="navigation/#menu-bar"><img alt="" loading="lazy" src="img/menu-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/menu-bar-dark.png#only-dark" /><span>Menu bar</span></a></li>
+<li><a href="navigation/#sidebar-navigation"><img alt="" loading="lazy" src="img/sidebar-navigation-light.png#only-light" /><img alt="" loading="lazy" src="img/sidebar-navigation-dark.png#only-dark" /><span>Sidebar navigation</span></a></li>
+<li><a href="navigation/#status-bar"><img alt="" loading="lazy" src="img/status-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/status-bar-dark.png#only-dark" /><span>Status bar</span></a></li>
+<li><a href="navigation/#table-of-contents"><img alt="" loading="lazy" src="img/table-of-contents-light.png#only-light" /><img alt="" loading="lazy" src="img/table-of-contents-dark.png#only-dark" /><span>Table of contents</span></a></li>
+<li><a href="navigation/#tabs"><img alt="" loading="lazy" src="img/tabs-light.png#only-light" /><img alt="" loading="lazy" src="img/tabs-dark.png#only-dark" /><span>Tabs</span></a></li>
+<li><a href="navigation/#title-bar"><img alt="" loading="lazy" src="img/title-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/title-bar-dark.png#only-dark" /><span>Title bar</span></a></li>
+<li><a href="navigation/#toolbar"><img alt="" loading="lazy" src="img/toolbar-light.png#only-light" /><img alt="" loading="lazy" src="img/toolbar-dark.png#only-dark" /><span>Toolbar</span></a></li>
+</ul>
+</div>
+<h2 id="overlays"><a href="overlays/">Overlays</a><a class="headerlink" href="#overlays" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="overlays/#command-palette"><img alt="" loading="lazy" src="img/command-palette-light.png#only-light" /><img alt="" loading="lazy" src="img/command-palette-dark.png#only-dark" /><span>Command palette</span></a></li>
+<li><a href="overlays/#confirm-popover"><img alt="" loading="lazy" src="img/confirm-popover-light.png#only-light" /><img alt="" loading="lazy" src="img/confirm-popover-dark.png#only-dark" /><span>Confirm popover</span></a></li>
+<li><a href="overlays/#dialog"><img alt="" loading="lazy" src="img/dialog-light.png#only-light" /><img alt="" loading="lazy" src="img/dialog-dark.png#only-dark" /><span>Dialog</span></a></li>
+<li><a href="overlays/#dropdown-and-context-menu"><img alt="" loading="lazy" src="img/dropdown-and-context-menu-light.png#only-light" /><img alt="" loading="lazy" src="img/dropdown-and-context-menu-dark.png#only-dark" /><span>Dropdown and context menu</span></a></li>
+<li><a href="overlays/#expandable-text-and-card"><img alt="" loading="lazy" src="img/expandable-text-and-card-light.png#only-light" /><img alt="" loading="lazy" src="img/expandable-text-and-card-dark.png#only-dark" /><span>Expandable text and card</span></a></li>
+<li><a href="overlays/#guided-tour"><img alt="" loading="lazy" src="img/guided-tour-light.png#only-light" /><img alt="" loading="lazy" src="img/guided-tour-dark.png#only-dark" /><span>Guided tour</span></a></li>
+<li><a href="overlays/#hover-card"><img alt="" loading="lazy" src="img/hover-card-light.png#only-light" /><img alt="" loading="lazy" src="img/hover-card-dark.png#only-dark" /><span>Hover card</span></a></li>
+<li><a href="overlays/#popover"><img alt="" loading="lazy" src="img/popover-light.png#only-light" /><img alt="" loading="lazy" src="img/popover-dark.png#only-dark" /><span>Popover</span></a></li>
+<li><a href="overlays/#sheet"><img alt="" loading="lazy" src="img/sheet-light.png#only-light" /><img alt="" loading="lazy" src="img/sheet-dark.png#only-dark" /><span>Sheet</span></a></li>
+<li><a href="overlays/#tooltip"><img alt="" loading="lazy" src="img/tooltip-light.png#only-light" /><img alt="" loading="lazy" src="img/tooltip-dark.png#only-dark" /><span>Tooltip</span></a></li>
+<li><a href="overlays/#veil"><img alt="" loading="lazy" src="img/veil-light.png#only-light" /><img alt="" loading="lazy" src="img/veil-dark.png#only-dark" /><span>Veil</span></a></li>
+</ul>
+</div>
+<h2 id="feedback"><a href="feedback/">Feedback</a><a class="headerlink" href="#feedback" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="feedback/#alert"><img alt="" loading="lazy" src="img/alert-light.png#only-light" /><img alt="" loading="lazy" src="img/alert-dark.png#only-dark" /><span>Alert</span></a></li>
+<li><a href="feedback/#banner-and-countdown"><img alt="" loading="lazy" src="img/banner-and-countdown-light.png#only-light" /><img alt="" loading="lazy" src="img/banner-and-countdown-dark.png#only-dark" /><span>Banner and countdown</span></a></li>
+<li><a href="feedback/#dither-spinners"><img alt="" loading="lazy" src="img/dither-spinners-light.png#only-light" /><img alt="" loading="lazy" src="img/dither-spinners-dark.png#only-dark" /><span>Dither spinners</span></a></li>
+<li><a href="feedback/#empty-state"><img alt="" loading="lazy" src="img/empty-state-light.png#only-light" /><img alt="" loading="lazy" src="img/empty-state-dark.png#only-dark" /><span>Empty state</span></a></li>
+<li><a href="feedback/#onboarding-checklist"><img alt="" loading="lazy" src="img/onboarding-checklist-light.png#only-light" /><img alt="" loading="lazy" src="img/onboarding-checklist-dark.png#only-dark" /><span>Onboarding checklist</span></a></li>
+<li><a href="feedback/#pattern-meter"><img alt="" loading="lazy" src="img/pattern-meter-light.png#only-light" /><img alt="" loading="lazy" src="img/pattern-meter-dark.png#only-dark" /><span>Pattern meter</span></a></li>
+<li><a href="feedback/#progress-meter-spinner-and-skeleton"><img alt="" loading="lazy" src="img/progress-meter-spinner-and-skeleton-light.png#only-light" /><img alt="" loading="lazy" src="img/progress-meter-spinner-and-skeleton-dark.png#only-dark" /><span>Progress, meter, spinner and skeleton</span></a></li>
+<li><a href="feedback/#skeleton-group"><img alt="" loading="lazy" src="img/skeleton-group-light.png#only-light" /><img alt="" loading="lazy" src="img/skeleton-group-dark.png#only-dark" /><span>Skeleton group</span></a></li>
+<li><a href="feedback/#status-spinner"><img alt="" loading="lazy" src="img/status-spinner-light.png#only-light" /><img alt="" loading="lazy" src="img/status-spinner-dark.png#only-dark" /><span>Status spinner</span></a></li>
+<li><a href="feedback/#status-tag"><img alt="" loading="lazy" src="img/status-tag-light.png#only-light" /><img alt="" loading="lazy" src="img/status-tag-dark.png#only-dark" /><span>Status tag</span></a></li>
+<li><a href="feedback/#toast"><img alt="" loading="lazy" src="img/toast-light.png#only-light" /><img alt="" loading="lazy" src="img/toast-dark.png#only-dark" /><span>Toast</span></a></li>
+<li><a href="feedback/#undo-toast"><img alt="" loading="lazy" src="img/undo-toast-light.png#only-light" /><img alt="" loading="lazy" src="img/undo-toast-dark.png#only-dark" /><span>Undo toast</span></a></li>
+</ul>
+</div>
+<h2 id="data-display"><a href="data/">Data display</a><a class="headerlink" href="#data-display" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="data/#accordion"><img alt="" loading="lazy" src="img/accordion-light.png#only-light" /><img alt="" loading="lazy" src="img/accordion-dark.png#only-dark" /><span>Accordion</span></a></li>
+<li><a href="data/#code-block"><img alt="" loading="lazy" src="img/code-block-light.png#only-light" /><img alt="" loading="lazy" src="img/code-block-dark.png#only-dark" /><span>Code block</span></a></li>
+<li><a href="data/#code-editor"><img alt="" loading="lazy" src="img/code-editor-light.png#only-light" /><img alt="" loading="lazy" src="img/code-editor-dark.png#only-dark" /><span>Code editor</span></a></li>
+<li><a href="data/#curve-editor"><img alt="" loading="lazy" src="img/curve-editor-light.png#only-light" /><img alt="" loading="lazy" src="img/curve-editor-dark.png#only-dark" /><span>Curve editor</span></a></li>
+<li><a href="data/#data-grid-and-filter-bar"><img alt="" loading="lazy" src="img/data-grid-and-filter-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/data-grid-and-filter-bar-dark.png#only-dark" /><span>Data grid and filter bar</span></a></li>
+<li><a href="data/#diff-viewer"><img alt="" loading="lazy" src="img/diff-viewer-light.png#only-light" /><img alt="" loading="lazy" src="img/diff-viewer-dark.png#only-dark" /><span>Diff viewer</span></a></li>
+<li><a href="data/#file-browser-and-picker"><img alt="" loading="lazy" src="img/file-browser-and-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/file-browser-and-picker-dark.png#only-dark" /><span>File browser and picker</span></a></li>
+<li><a href="data/#flame-graph"><img alt="" loading="lazy" src="img/flame-graph-light.png#only-light" /><img alt="" loading="lazy" src="img/flame-graph-dark.png#only-dark" /><span>Flame graph</span></a></li>
+<li><a href="data/#gradient-editor"><img alt="" loading="lazy" src="img/gradient-editor-light.png#only-light" /><img alt="" loading="lazy" src="img/gradient-editor-dark.png#only-dark" /><span>Gradient editor</span></a></li>
+<li><a href="data/#hex-viewer"><img alt="" loading="lazy" src="img/hex-viewer-light.png#only-light" /><img alt="" loading="lazy" src="img/hex-viewer-dark.png#only-dark" /><span>Hex viewer</span></a></li>
+<li><a href="data/#json-viewer"><img alt="" loading="lazy" src="img/json-viewer-light.png#only-light" /><img alt="" loading="lazy" src="img/json-viewer-dark.png#only-dark" /><span>JSON viewer</span></a></li>
+<li><a href="data/#list-and-tree"><img alt="" loading="lazy" src="img/list-and-tree-light.png#only-light" /><img alt="" loading="lazy" src="img/list-and-tree-dark.png#only-dark" /><span>List and tree</span></a></li>
+<li><a href="data/#log-console"><img alt="" loading="lazy" src="img/log-console-light.png#only-light" /><img alt="" loading="lazy" src="img/log-console-dark.png#only-dark" /><span>Log console</span></a></li>
+<li><a href="data/#markdown-view"><img alt="" loading="lazy" src="img/markdown-view-light.png#only-light" /><img alt="" loading="lazy" src="img/markdown-view-dark.png#only-dark" /><span>Markdown view</span></a></li>
+<li><a href="data/#property-inspector"><img alt="" loading="lazy" src="img/property-inspector-light.png#only-light" /><img alt="" loading="lazy" src="img/property-inspector-dark.png#only-dark" /><span>Property inspector</span></a></li>
+<li><a href="data/#reorderable-list"><img alt="" loading="lazy" src="img/reorderable-list-light.png#only-light" /><img alt="" loading="lazy" src="img/reorderable-list-dark.png#only-dark" /><span>Reorderable list</span></a></li>
+<li><a href="data/#table"><img alt="" loading="lazy" src="img/table-light.png#only-light" /><img alt="" loading="lazy" src="img/table-dark.png#only-dark" /><span>Table</span></a></li>
+<li><a href="data/#terminal"><img alt="" loading="lazy" src="img/terminal-light.png#only-light" /><img alt="" loading="lazy" src="img/terminal-dark.png#only-dark" /><span>Terminal</span></a></li>
+<li><a href="data/#timeline-and-progress-ring"><img alt="" loading="lazy" src="img/timeline-and-progress-ring-light.png#only-light" /><img alt="" loading="lazy" src="img/timeline-and-progress-ring-dark.png#only-dark" /><span>Timeline and progress ring</span></a></li>
+<li><a href="data/#timeline-editor"><img alt="" loading="lazy" src="img/timeline-editor-light.png#only-light" /><img alt="" loading="lazy" src="img/timeline-editor-dark.png#only-dark" /><span>Timeline editor</span></a></li>
+<li><a href="data/#tree-table-and-path-bar"><img alt="" loading="lazy" src="img/tree-table-and-path-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/tree-table-and-path-bar-dark.png#only-dark" /><span>Tree table and path bar</span></a></li>
+</ul>
+</div>
+<h2 id="charts"><a href="charts/">Charts</a><a class="headerlink" href="#charts" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="charts/#bar-list-and-activity-rings"><img alt="" loading="lazy" src="img/bar-list-and-activity-rings-light.png#only-light" /><img alt="" loading="lazy" src="img/bar-list-and-activity-rings-dark.png#only-dark" /><span>Bar list and activity rings</span></a></li>
+<li><a href="charts/#calendar-heatmap"><img alt="" loading="lazy" src="img/calendar-heatmap-light.png#only-light" /><img alt="" loading="lazy" src="img/calendar-heatmap-dark.png#only-dark" /><span>Calendar heatmap</span></a></li>
+<li><a href="charts/#candlestick-chart"><img alt="" loading="lazy" src="img/candlestick-chart-light.png#only-light" /><img alt="" loading="lazy" src="img/candlestick-chart-dark.png#only-dark" /><span>Candlestick chart</span></a></li>
+<li><a href="charts/#charts"><img alt="" loading="lazy" src="img/charts-light.png#only-light" /><img alt="" loading="lazy" src="img/charts-dark.png#only-dark" /><span>Charts</span></a></li>
+<li><a href="charts/#funnel-split-bar-and-waffle"><img alt="" loading="lazy" src="img/funnel-split-bar-and-waffle-light.png#only-light" /><img alt="" loading="lazy" src="img/funnel-split-bar-and-waffle-dark.png#only-dark" /><span>Funnel, split bar and waffle</span></a></li>
+<li><a href="charts/#heatmap"><img alt="" loading="lazy" src="img/heatmap-light.png#only-light" /><img alt="" loading="lazy" src="img/heatmap-dark.png#only-dark" /><span>Heatmap</span></a></li>
+<li><a href="charts/#radial-gauge"><img alt="" loading="lazy" src="img/radial-gauge-light.png#only-light" /><img alt="" loading="lazy" src="img/radial-gauge-dark.png#only-dark" /><span>Radial gauge</span></a></li>
+<li><a href="charts/#sankey"><img alt="" loading="lazy" src="img/sankey-light.png#only-light" /><img alt="" loading="lazy" src="img/sankey-dark.png#only-dark" /><span>Sankey</span></a></li>
+<li><a href="charts/#scatter-and-bubble"><img alt="" loading="lazy" src="img/scatter-and-bubble-light.png#only-light" /><img alt="" loading="lazy" src="img/scatter-and-bubble-dark.png#only-dark" /><span>Scatter and bubble</span></a></li>
+<li><a href="charts/#treemap-and-radar"><img alt="" loading="lazy" src="img/treemap-and-radar-light.png#only-light" /><img alt="" loading="lazy" src="img/treemap-and-radar-dark.png#only-dark" /><span>Treemap and radar</span></a></li>
+</ul>
+</div>
+<h2 id="planning"><a href="planning/">Planning</a><a class="headerlink" href="#planning" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="planning/#board"><img alt="" loading="lazy" src="img/board-light.png#only-light" /><img alt="" loading="lazy" src="img/board-dark.png#only-dark" /><span>Board</span></a></li>
+<li><a href="planning/#gantt-chart"><img alt="" loading="lazy" src="img/gantt-chart-light.png#only-light" /><img alt="" loading="lazy" src="img/gantt-chart-dark.png#only-dark" /><span>Gantt chart</span></a></li>
+<li><a href="planning/#kanban-board"><img alt="" loading="lazy" src="img/kanban-board-light.png#only-light" /><img alt="" loading="lazy" src="img/kanban-board-dark.png#only-dark" /><span>Kanban board</span></a></li>
+<li><a href="planning/#month-calendar"><img alt="" loading="lazy" src="img/month-calendar-light.png#only-light" /><img alt="" loading="lazy" src="img/month-calendar-dark.png#only-dark" /><span>Month calendar</span></a></li>
+<li><a href="planning/#node-editor"><img alt="" loading="lazy" src="img/node-editor-light.png#only-light" /><img alt="" loading="lazy" src="img/node-editor-dark.png#only-dark" /><span>Node editor</span></a></li>
+<li><a href="planning/#week-calendar"><img alt="" loading="lazy" src="img/week-calendar-light.png#only-light" /><img alt="" loading="lazy" src="img/week-calendar-dark.png#only-dark" /><span>Week calendar</span></a></li>
+</ul>
+</div>
+<h2 id="conversation-and-media"><a href="social/">Conversation and media</a><a class="headerlink" href="#conversation-and-media" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="social/#carousel"><img alt="" loading="lazy" src="img/carousel-light.png#only-light" /><img alt="" loading="lazy" src="img/carousel-dark.png#only-dark" /><span>Carousel</span></a></li>
+<li><a href="social/#chat"><img alt="" loading="lazy" src="img/chat-light.png#only-light" /><img alt="" loading="lazy" src="img/chat-dark.png#only-dark" /><span>Chat</span></a></li>
+<li><a href="social/#comments"><img alt="" loading="lazy" src="img/comments-light.png#only-light" /><img alt="" loading="lazy" src="img/comments-dark.png#only-dark" /><span>Comments</span></a></li>
+<li><a href="social/#image-compare-and-card-stack"><img alt="" loading="lazy" src="img/image-compare-and-card-stack-light.png#only-light" /><img alt="" loading="lazy" src="img/image-compare-and-card-stack-dark.png#only-dark" /><span>Image compare and card stack</span></a></li>
+<li><a href="social/#image-viewer-and-cropper"><img alt="" loading="lazy" src="img/image-viewer-and-cropper-light.png#only-light" /><img alt="" loading="lazy" src="img/image-viewer-and-cropper-dark.png#only-dark" /><span>Image viewer and cropper</span></a></li>
+<li><a href="social/#presence-counter-and-ticker"><img alt="" loading="lazy" src="img/presence-counter-and-ticker-light.png#only-light" /><img alt="" loading="lazy" src="img/presence-counter-and-ticker-dark.png#only-dark" /><span>Presence, counter and ticker</span></a></li>
+</ul>
+</div>
+<h2 id="motion"><a href="motion/">Motion</a><a class="headerlink" href="#motion" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="motion/#control-tiles"><img alt="" loading="lazy" src="img/control-tiles-light.png#only-light" /><img alt="" loading="lazy" src="img/control-tiles-dark.png#only-dark" /><span>Control tiles</span></a></li>
+<li><a href="motion/#dock"><img alt="" loading="lazy" src="img/dock-light.png#only-light" /><img alt="" loading="lazy" src="img/dock-dark.png#only-dark" /><span>Dock</span></a></li>
+<li><a href="motion/#gradient-text-and-spotlight-cards"><img alt="" loading="lazy" src="img/gradient-text-and-spotlight-cards-light.png#only-light" /><img alt="" loading="lazy" src="img/gradient-text-and-spotlight-cards-dark.png#only-dark" /><span>Gradient text and spotlight cards</span></a></li>
+<li><a href="motion/#loaders"><img alt="" loading="lazy" src="img/loaders-light.png#only-light" /><img alt="" loading="lazy" src="img/loaders-dark.png#only-dark" /><span>Loaders</span></a></li>
+<li><a href="motion/#now-playing-waveform-and-tab-bar"><img alt="" loading="lazy" src="img/now-playing-waveform-and-tab-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/now-playing-waveform-and-tab-bar-dark.png#only-dark" /><span>Now playing, waveform and tab bar</span></a></li>
+<li><a href="motion/#rolling-numbers"><img alt="" loading="lazy" src="img/rolling-numbers-light.png#only-light" /><img alt="" loading="lazy" src="img/rolling-numbers-dark.png#only-dark" /><span>Rolling numbers</span></a></li>
+<li><a href="motion/#text-effects"><img alt="" loading="lazy" src="img/text-effects-light.png#only-light" /><img alt="" loading="lazy" src="img/text-effects-dark.png#only-dark" /><span>Text effects</span></a></li>
+</ul>
+</div>
+<h2 id="ai-interfaces"><a href="ai/">AI interfaces</a><a class="headerlink" href="#ai-interfaces" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="ai/#agent-plan-and-status"><img alt="" loading="lazy" src="img/agent-plan-and-status-light.png#only-light" /><img alt="" loading="lazy" src="img/agent-plan-and-status-dark.png#only-dark" /><span>Agent plan and status</span></a></li>
+<li><a href="ai/#composer-and-model-picker"><img alt="" loading="lazy" src="img/composer-and-model-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/composer-and-model-picker-dark.png#only-dark" /><span>Composer and model picker</span></a></li>
+<li><a href="ai/#reasoning-and-tool-calls"><img alt="" loading="lazy" src="img/reasoning-and-tool-calls-light.png#only-light" /><img alt="" loading="lazy" src="img/reasoning-and-tool-calls-dark.png#only-dark" /><span>Reasoning and tool calls</span></a></li>
+<li><a href="ai/#sources-and-citations"><img alt="" loading="lazy" src="img/sources-and-citations-light.png#only-light" /><img alt="" loading="lazy" src="img/sources-and-citations-dark.png#only-dark" /><span>Sources and citations</span></a></li>
+<li><a href="ai/#suggestions-response-actions-and-the-context-meter"><img alt="" loading="lazy" src="img/suggestions-response-actions-and-the-context-meter-light.png#only-light" /><img alt="" loading="lazy" src="img/suggestions-response-actions-and-the-context-meter-dark.png#only-dark" /><span>Suggestions, response actions and the context meter</span></a></li>
+<li><a href="ai/#voice-note"><img alt="" loading="lazy" src="img/voice-note-light.png#only-light" /><img alt="" loading="lazy" src="img/voice-note-dark.png#only-dark" /><span>Voice note</span></a></li>
+<li><a href="ai/#voice-recorder"><img alt="" loading="lazy" src="img/voice-recorder-light.png#only-light" /><img alt="" loading="lazy" src="img/voice-recorder-dark.png#only-dark" /><span>Voice recorder</span></a></li>
+<li><a href="ai/#voice-session"><img alt="" loading="lazy" src="img/voice-session-light.png#only-light" /><img alt="" loading="lazy" src="img/voice-session-dark.png#only-dark" /><span>Voice session</span></a></li>
+<li><a href="ai/#voice-waveform"><img alt="" loading="lazy" src="img/voice-waveform-light.png#only-light" /><img alt="" loading="lazy" src="img/voice-waveform-dark.png#only-dark" /><span>Voice waveform</span></a></li>
+</ul>
+</div>
+<h2 id="developer-tools"><a href="devtools/">Developer tools</a><a class="headerlink" href="#developer-tools" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="devtools/#api-explorer"><img alt="" loading="lazy" src="img/api-explorer-light.png#only-light" /><img alt="" loading="lazy" src="img/api-explorer-dark.png#only-dark" /><span>API explorer</span></a></li>
+<li><a href="devtools/#blame"><img alt="" loading="lazy" src="img/blame-light.png#only-light" /><img alt="" loading="lazy" src="img/blame-dark.png#only-dark" /><span>Blame</span></a></li>
+<li><a href="devtools/#commit-graph"><img alt="" loading="lazy" src="img/commit-graph-light.png#only-light" /><img alt="" loading="lazy" src="img/commit-graph-dark.png#only-dark" /><span>Commit graph</span></a></li>
+<li><a href="devtools/#coverage"><img alt="" loading="lazy" src="img/coverage-light.png#only-light" /><img alt="" loading="lazy" src="img/coverage-dark.png#only-dark" /><span>Coverage</span></a></li>
+<li><a href="devtools/#dependency-graph"><img alt="" loading="lazy" src="img/dependency-graph-light.png#only-light" /><img alt="" loading="lazy" src="img/dependency-graph-dark.png#only-dark" /><span>Dependency graph</span></a></li>
+<li><a href="devtools/#feature-flags"><img alt="" loading="lazy" src="img/feature-flags-light.png#only-light" /><img alt="" loading="lazy" src="img/feature-flags-dark.png#only-dark" /><span>Feature flags</span></a></li>
+<li><a href="devtools/#http-request-bar"><img alt="" loading="lazy" src="img/http-request-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/http-request-bar-dark.png#only-dark" /><span>HTTP request bar</span></a></li>
+<li><a href="devtools/#key-value-editor"><img alt="" loading="lazy" src="img/key-value-editor-light.png#only-light" /><img alt="" loading="lazy" src="img/key-value-editor-dark.png#only-dark" /><span>Key-value editor</span></a></li>
+<li><a href="devtools/#keymap"><img alt="" loading="lazy" src="img/keymap-light.png#only-light" /><img alt="" loading="lazy" src="img/keymap-dark.png#only-dark" /><span>Keymap</span></a></li>
+<li><a href="devtools/#network-waterfall"><img alt="" loading="lazy" src="img/network-waterfall-light.png#only-light" /><img alt="" loading="lazy" src="img/network-waterfall-dark.png#only-dark" /><span>Network waterfall</span></a></li>
+<li><a href="devtools/#pipeline"><img alt="" loading="lazy" src="img/pipeline-light.png#only-light" /><img alt="" loading="lazy" src="img/pipeline-dark.png#only-dark" /><span>Pipeline</span></a></li>
+<li><a href="devtools/#problems-panel"><img alt="" loading="lazy" src="img/problems-panel-light.png#only-light" /><img alt="" loading="lazy" src="img/problems-panel-dark.png#only-dark" /><span>Problems panel</span></a></li>
+<li><a href="devtools/#query-builder"><img alt="" loading="lazy" src="img/query-builder-light.png#only-light" /><img alt="" loading="lazy" src="img/query-builder-dark.png#only-dark" /><span>Query builder</span></a></li>
+<li><a href="devtools/#regex-tester"><img alt="" loading="lazy" src="img/regex-tester-light.png#only-light" /><img alt="" loading="lazy" src="img/regex-tester-dark.png#only-dark" /><span>Regex tester</span></a></li>
+<li><a href="devtools/#schedule-picker"><img alt="" loading="lazy" src="img/schedule-picker-light.png#only-light" /><img alt="" loading="lazy" src="img/schedule-picker-dark.png#only-dark" /><span>Schedule picker</span></a></li>
+<li><a href="devtools/#stack-trace"><img alt="" loading="lazy" src="img/stack-trace-light.png#only-light" /><img alt="" loading="lazy" src="img/stack-trace-dark.png#only-dark" /><span>Stack trace</span></a></li>
+<li><a href="devtools/#test-explorer"><img alt="" loading="lazy" src="img/test-explorer-light.png#only-light" /><img alt="" loading="lazy" src="img/test-explorer-dark.png#only-dark" /><span>Test explorer</span></a></li>
+<li><a href="devtools/#time-histogram"><img alt="" loading="lazy" src="img/time-histogram-light.png#only-light" /><img alt="" loading="lazy" src="img/time-histogram-dark.png#only-dark" /><span>Time histogram</span></a></li>
+<li><a href="devtools/#trace-viewer"><img alt="" loading="lazy" src="img/trace-viewer-light.png#only-light" /><img alt="" loading="lazy" src="img/trace-viewer-dark.png#only-dark" /><span>Trace viewer</span></a></li>
+<li><a href="devtools/#uptime-bars"><img alt="" loading="lazy" src="img/uptime-bars-light.png#only-light" /><img alt="" loading="lazy" src="img/uptime-bars-dark.png#only-dark" /><span>Uptime bars</span></a></li>
+</ul>
+</div>
+<h2 id="instruments"><a href="instruments/">Instruments</a><a class="headerlink" href="#instruments" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="instruments/#chart-annotations"><img alt="" loading="lazy" src="img/chart-annotations-light.png#only-light" /><img alt="" loading="lazy" src="img/chart-annotations-dark.png#only-dark" /><span>Chart annotations</span></a></li>
+<li><a href="instruments/#dot-matrix-chart"><img alt="" loading="lazy" src="img/dot-matrix-chart-light.png#only-light" /><img alt="" loading="lazy" src="img/dot-matrix-chart-dark.png#only-dark" /><span>Dot-matrix chart</span></a></li>
+<li><a href="instruments/#dot-matrix-display"><img alt="" loading="lazy" src="img/dot-matrix-display-light.png#only-light" /><img alt="" loading="lazy" src="img/dot-matrix-display-dark.png#only-dark" /><span>Dot-matrix display</span></a></li>
+<li><a href="instruments/#event-track"><img alt="" loading="lazy" src="img/event-track-light.png#only-light" /><img alt="" loading="lazy" src="img/event-track-dark.png#only-dark" /><span>Event track</span></a></li>
+<li><a href="instruments/#readout"><img alt="" loading="lazy" src="img/readout-light.png#only-light" /><img alt="" loading="lazy" src="img/readout-dark.png#only-dark" /><span>Readout</span></a></li>
+</ul>
+</div>
+<h2 id="canvas-and-bars"><a href="canvas/">Canvas and bars</a><a class="headerlink" href="#canvas-and-bars" title="Permanent link">&para;</a></h2>
+<div class="gallery">
+<ul>
+<li><a href="canvas/#canvas-controls"><img alt="" loading="lazy" src="img/canvas-controls-light.png#only-light" /><img alt="" loading="lazy" src="img/canvas-controls-dark.png#only-dark" /><span>Canvas controls</span></a></li>
+<li><a href="canvas/#format-bar"><img alt="" loading="lazy" src="img/format-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/format-bar-dark.png#only-dark" /><span>Format bar</span></a></li>
+<li><a href="canvas/#grouped-toolbar"><img alt="" loading="lazy" src="img/grouped-toolbar-light.png#only-light" /><img alt="" loading="lazy" src="img/grouped-toolbar-dark.png#only-dark" /><span>Grouped toolbar</span></a></li>
+<li><a href="canvas/#live-cursors"><img alt="" loading="lazy" src="img/live-cursors-light.png#only-light" /><img alt="" loading="lazy" src="img/live-cursors-dark.png#only-dark" /><span>Live cursors</span></a></li>
+<li><a href="canvas/#result-card"><img alt="" loading="lazy" src="img/result-card-light.png#only-light" /><img alt="" loading="lazy" src="img/result-card-dark.png#only-dark" /><span>Result card</span></a></li>
+<li><a href="canvas/#selection-bar"><img alt="" loading="lazy" src="img/selection-bar-light.png#only-light" /><img alt="" loading="lazy" src="img/selection-bar-dark.png#only-dark" /><span>Selection bar</span></a></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

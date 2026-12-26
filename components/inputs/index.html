@@ -1,0 +1,3286 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python bindings for CUI, an immediate-mode UI library">
+      
+      
+      
+        <link rel="canonical" href="https://shakfu.github.io/cui-py/components/inputs/">
+      
+      
+        <link rel="prev" href="../actions/">
+      
+      
+        <link rel="next" href="../selection/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Inputs - cui-py</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../gallery.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#inputs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cui-py" class="md-header__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cui-py
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Inputs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cui-py" class="md-nav__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cui-py
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events and state
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms, tables and lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing and images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and terminals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/headless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headless use and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#avatar-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avatar upload
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Avatar upload">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avatar_upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avatar_upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dropzone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropzone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dropzone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dropzone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dropzone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline edit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inline edit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inline_edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inline_edit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#money-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Money field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Money field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#money_input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        money_input
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#number-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Number field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Number field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        number
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-time-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One time code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="One time code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#otp_input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        otp_input
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#password-strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Password strength
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Password strength">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#password_strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        password_strength
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prefix-and-suffix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prefix and suffix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scrub-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scrub field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scrub field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scrub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scrub
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shortcut-recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shortcut recorder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shortcut recorder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shortcut_recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shortcut_recorder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shortcut_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shortcut_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signature-pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature pad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signature pad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signature_pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signature_pad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signature_points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature_clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signature_clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tag-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tag input
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tag input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tag_input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tag_input
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text area
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Text area">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#textarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        textarea
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Text field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        search
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conversation and media
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas and bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/buffers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buffers, Ref and Pty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#avatar-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avatar upload
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Avatar upload">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avatar_upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        avatar_upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dropzone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dropzone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dropzone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dropzone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dropzone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline edit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inline edit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inline_edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inline_edit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#money-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Money field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Money field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#money_input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        money_input
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#number-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Number field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Number field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        number
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-time-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One time code
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="One time code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#otp_input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        otp_input
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#password-strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Password strength
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Password strength">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#password_strength" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        password_strength
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prefix-and-suffix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prefix and suffix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scrub-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scrub field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scrub field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scrub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        scrub
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shortcut-recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shortcut recorder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shortcut recorder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shortcut_recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shortcut_recorder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shortcut_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shortcut_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#signature-pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature pad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signature pad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signature_pad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signature_pad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signature_points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature_clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signature_clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tag-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tag input
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tag input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tag_input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tag_input
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text area
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Text area">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#textarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        textarea
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text field
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Text field">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        search
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="inputs">Inputs<a class="headerlink" href="#inputs" title="Permanent link">&para;</a></h1>
+<h2 id="avatar-upload">Avatar upload<a class="headerlink" href="#avatar-upload" title="Permanent link">&para;</a></h2>
+<p>A profile picture you replace by dropping an image on it.</p>
+<p><img alt="Avatar upload" loading="lazy" src="../img/avatar-upload-light.png#only-light" /><img alt="Avatar upload" loading="lazy" src="../img/avatar-upload-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">image</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">image</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">avatar_upload</span><span class="p">(</span><span class="s2">"photo"</span><span class="p">,</span> <span class="s2">"Ada Lovelace"</span><span class="p">,</span> <span class="n">image</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Avatar upload"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/avatar-upload">Live demo of the C version</a></p>
+<h3 id="avatar_upload"><code>avatar_upload</code><a class="headerlink" href="#avatar_upload" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">avatar_upload</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>Avatar upload: a round avatar that takes a dropped image, with a camera badge on hover. Returns 1 when image changed, -1 when clicked (browse), 0 otherwise. A dropped image is loaded with <code>ui.image_load</code>.</p>
+<p>Returns <code>(changed, image)</code>.</p>
+<h2 id="dropzone">Dropzone<a class="headerlink" href="#dropzone" title="Permanent link">&para;</a></h2>
+<p>An area that takes files dropped from the desktop, and can open the system file dialog on a click.</p>
+<p><img alt="Dropzone" loading="lazy" src="../img/dropzone-light.png#only-light" /><img alt="Dropzone" loading="lazy" src="../img/dropzone-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">dropped</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">dropzone</span><span class="p">(</span><span class="s2">"files"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Drop images here"</span><span class="p">,</span> <span class="n">accept</span><span class="o">=</span><span class="s2">"png;jpg"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dropped</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="n">ui</span><span class="o">.</span><span class="n">dropped_file</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Dropzone"</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/dropzone">Live demo of the C version</a></p>
+<h3 id="dropzone"><code>dropzone</code><a class="headerlink" href="#dropzone" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">dropzone</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>Dropzone: drop files from the OS, or click to browse. Returns the number of files dropped on it this frame (read them with <code>ui.dropped_file</code>), -1 when clicked (open a file dialog), 0 otherwise. accept filters by extension, e.g. "png;jpg;pdf".</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>str</code></td>
+<td>Default "Drop files here"</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Default "or click to browse"</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>An icon: a <code>cui.ICON_*</code> constant, or a string from another icon font.</td>
+</tr>
+<tr>
+<td><code>accept</code></td>
+<td><code>str</code></td>
+<td>Extensions it takes, separated by semicolons, e.g. "png;jpg;pdf"; <code>None</code> takes any file</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Default 160</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td><code>bool</code></td>
+<td>One row instead of a tall area</td>
+</tr>
+</tbody>
+</table>
+<h2 id="inline-edit">Inline edit<a class="headerlink" href="#inline-edit" title="Permanent link">&para;</a></h2>
+<p>Text that turns into a field when clicked, for renaming things in place.</p>
+<p><img alt="Inline edit" loading="lazy" src="../img/inline-edit-light.png#only-light" /><img alt="Inline edit" loading="lazy" src="../img/inline-edit-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">title</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"Click to rename me"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">inline_edit</span><span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">cui</span><span class="o">.</span><span class="n">SUBMITTED</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Renamed to </span><span class="si">{</span><span class="n">title</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Inline edit"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/inline-edit">Live demo of the C version</a></p>
+<h3 id="inline_edit"><code>inline_edit</code><a class="headerlink" href="#inline_edit" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">inline_edit</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buf</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>Inline edit: text that turns into a field in place. Click (or Enter when focused) to edit, Enter or clicking away saves, Esc cancels. Returns <code>cui.CHANGED</code> when an edit is committed.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>font</code></td>
+<td><code>int</code></td>
+<td>Font of the text and of the field, default <code>cui.FONT_MEDIUM</code></td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>float</code></td>
+<td>Size in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="money-field">Money field<a class="headerlink" href="#money-field" title="Permanent link">&para;</a></h2>
+<p>A field for an amount of money, with a currency symbol and grouped digits.</p>
+<p><img alt="Money field" loading="lazy" src="../img/money-field-light.png#only-light" /><img alt="Money field" loading="lazy" src="../img/money-field-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">amount</span> <span class="o">=</span> <span class="mf">1249.5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">amount</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">amount</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">money_input</span><span class="p">(</span>
+            <span class="s2">"price"</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Price"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"$"</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s2">"USD"</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Money field"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/money-field">Live demo of the C version</a></p>
+<h3 id="money_input"><code>money_input</code><a class="headerlink" href="#money_input" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">money_input</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>Money field: shows the amount with thousands separators, edits as plain digits, keeps a fixed number of decimals.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>symbol</code></td>
+<td><code>str</code></td>
+<td>Currency symbol before the amount, default "$"</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td><code>str</code></td>
+<td>Currency code after the amount, e.g. "USD"</td>
+</tr>
+<tr>
+<td><code>decimals</code></td>
+<td><code>int</code></td>
+<td>Digits after the decimal point.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str</code></td>
+<td>Helper text below the field</td>
+</tr>
+</tbody>
+</table>
+<h2 id="number-field">Number field<a class="headerlink" href="#number-field" title="Permanent link">&para;</a></h2>
+<p>A field for a number in a range, typed or stepped with its buttons and the arrow keys.</p>
+<p><img alt="Number field" loading="lazy" src="../img/number-field-light.png#only-light" /><img alt="Number field" loading="lazy" src="../img/number-field-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">seats</span> <span class="o">=</span> <span class="mf">5.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">seats</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">seats</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="s2">"seats"</span><span class="p">,</span> <span class="n">seats</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Seats"</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Number field"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/number-field">Live demo of the C version</a></p>
+<h3 id="number"><code>number</code><a class="headerlink" href="#number" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>A bounded number field. Only complete finite drafts update the value. Enter or loss of focus shows the accepted value using opts.decimals.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td><code>float</code></td>
+<td>The amount one step changes the value by.</td>
+</tr>
+<tr>
+<td><code>decimals</code></td>
+<td><code>int</code></td>
+<td>Digits after the decimal point.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>suffix</code></td>
+<td><code>str</code></td>
+<td>Muted text after the value, before the - and + buttons, e.g. "kg"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="one-time-code">One time code<a class="headerlink" href="#one-time-code" title="Permanent link">&para;</a></h2>
+<p>A row of boxes for a verification code, filled by typing or pasting.</p>
+<p><img alt="One time code" loading="lazy" src="../img/one-time-code-light.png#only-light" /><img alt="One time code" loading="lazy" src="../img/one-time-code-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">code</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"482"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">otp_input</span><span class="p">(</span><span class="s2">"code"</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Entered </span><span class="si">{</span><span class="n">code</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"One time code"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/one-time-code">Live demo of the C version</a></p>
+<h3 id="otp_input"><code>otp_input</code><a class="headerlink" href="#otp_input" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">otp_input</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>One time code input: <code>length</code> boxes; code must hold length + 1 bytes. Returns true when all boxes are filled, including when a paste replaces one complete code with a different complete code.</p>
+<h2 id="password-strength">Password strength<a class="headerlink" href="#password-strength" title="Permanent link">&para;</a></h2>
+<p>A meter under a password field that scores the password from too short to strong.</p>
+<p><img alt="Password strength" loading="lazy" src="../img/password-strength-light.png#only-light" /><img alt="Password strength" loading="lazy" src="../img/password-strength-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">password</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="s2">"correct-horse-7"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s2">"password"</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Password"</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">password_strength</span><span class="p">(</span><span class="n">password</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Password strength"</span><span class="p">,</span> <span class="mi">380</span><span class="p">,</span> <span class="mi">170</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/password-strength">Live demo of the C version</a></p>
+<h3 id="password_strength"><code>password_strength</code><a class="headerlink" href="#password_strength" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">password_strength</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>Password strength meter (0 weak .. 4 strong). Returns the score.</p>
+<h2 id="prefix-and-suffix">Prefix and suffix<a class="headerlink" href="#prefix-and-suffix" title="Permanent link">&para;</a></h2>
+<p>Fixed text before or after a field's value, such as https:// or a unit.</p>
+<p><img alt="Prefix and suffix" loading="lazy" src="../img/prefix-and-suffix-light.png#only-light" /><img alt="Prefix and suffix" loading="lazy" src="../img/prefix-and-suffix-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">site</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="s2">"example.com"</span><span class="p">)</span>
+<span class="n">weight</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="s2">"72"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s2">"site"</span><span class="p">,</span> <span class="n">site</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"https://"</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">"kg"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">140</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Prefix and suffix"</span><span class="p">,</span> <span class="mi">380</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/prefix-and-suffix">Live demo of the C version</a></p>
+<h2 id="scrub-field">Scrub field<a class="headerlink" href="#scrub-field" title="Permanent link">&para;</a></h2>
+<p>A number you change by dragging sideways on it, as in design and 3D tools.</p>
+<p><img alt="Scrub field" loading="lazy" src="../img/scrub-field-light.png#only-light" /><img alt="Scrub field" loading="lazy" src="../img/scrub-field-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">angle</span> <span class="o">=</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">45.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">x</span><span class="p">,</span> <span class="n">angle</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">row</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">scrub</span><span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">angle</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">scrub</span><span class="p">(</span><span class="s2">"Angle"</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">"deg"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">muted</span><span class="p">(</span><span class="s2">"Drag a label, or click a number to type."</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Scrub field"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/scrub-field">Live demo of the C version</a></p>
+<h3 id="scrub"><code>scrub</code><a class="headerlink" href="#scrub" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">scrub</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>Scrub field: drag sideways anywhere on it to change the value (Shift for fine steps), or click to type a number. Arrow keys step when focused.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step</code></td>
+<td><code>float</code></td>
+<td>Default (max - min) / 100</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>str</code></td>
+<td>Default "%.0f"</td>
+</tr>
+<tr>
+<td><code>suffix</code></td>
+<td><code>str</code></td>
+<td>E.g. "px" or "%"</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>Shown instead of the label</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shortcut-recorder">Shortcut recorder<a class="headerlink" href="#shortcut-recorder" title="Permanent link">&para;</a></h2>
+<p>A field that records a key combination, for settings where people choose their own shortcuts.</p>
+<p><img alt="Shortcut recorder" loading="lazy" src="../img/shortcut-recorder-light.png#only-light" /><img alt="Shortcut recorder" loading="lazy" src="../img/shortcut-recorder-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">combo</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">KeyCombo</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">MOD_CTRL</span> <span class="o">|</span> <span class="n">cui</span><span class="o">.</span><span class="n">MOD_SHIFT</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">KEY_K</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">combo</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">combo</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">shortcut_recorder</span><span class="p">(</span><span class="s2">"palette"</span><span class="p">,</span> <span class="n">combo</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">muted</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recorded: </span><span class="si">{</span><span class="n">ui</span><span class="o">.</span><span class="n">shortcut_label</span><span class="p">(</span><span class="n">combo</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Shortcut recorder"</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/shortcut-recorder">Live demo of the C version</a></p>
+<h3 id="shortcut_recorder"><code>shortcut_recorder</code><a class="headerlink" href="#shortcut_recorder" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">shortcut_recorder</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">combo</span><span class="p">:</span> <span class="n">KeyCombo</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">KeyCombo</span><span class="p">]</span>
+</code></pre></div>
+<p>Click it and press keys to record a combination. Backspace clears, Escape cancels.</p>
+<p>Returns <code>(changed, combo)</code>.</p>
+<p>Records: <a href="../../reference/records/#keycombo"><code>KeyCombo</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shortcut_label"><code>shortcut_label</code><a class="headerlink" href="#shortcut_label" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">shortcut_label</span><span class="p">(</span><span class="n">combo</span><span class="p">:</span> <span class="n">KeyCombo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+<p>The combination as text, such as <code>Ctrl Shift K</code>.</p>
+<p>Records: <a href="../../reference/records/#keycombo"><code>KeyCombo</code></a></p>
+<h2 id="signature-pad">Signature pad<a class="headerlink" href="#signature-pad" title="Permanent link">&para;</a></h2>
+<p>A box to sign in with the pointer or a finger, with strokes you can read back.</p>
+<p><img alt="Signature pad" loading="lazy" src="../img/signature-pad-light.png#only-light" /><img alt="Signature pad" loading="lazy" src="../img/signature-pad-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">signature_pad</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">140</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">"Sign here"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">button</span><span class="p">(</span><span class="s2">"Clear"</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">BUTTON_GHOST</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">signature_clear</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Signature pad"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">230</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/signature-pad">Live demo of the C version</a></p>
+<h3 id="signature_pad"><code>signature_pad</code><a class="headerlink" href="#signature_pad" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">signature_pad</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>Signature pad: draw with the mouse or a pen. The strokes are kept for you; read them with <code>ui.signature_points</code> (stroke_ends[i] is one past the last point of stroke i).</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>ink</code></td>
+<td><code>ColorLike</code></td>
+<td>Color of the strokes, default the foreground color</td>
+</tr>
+</tbody>
+</table>
+<h3 id="signature_points"><code>signature_points</code><a class="headerlink" href="#signature_points" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">signature_points</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Vec2</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span>
+</code></pre></div>
+<p>The strokes: the number of points, the points, and how many belong to each stroke.</p>
+<p>Records: <a href="../../reference/records/#vec2"><code>Vec2</code></a></p>
+<h3 id="signature_clear"><code>signature_clear</code><a class="headerlink" href="#signature_clear" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">signature_clear</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Clears the pad.</p>
+<h2 id="tag-input">Tag input<a class="headerlink" href="#tag-input" title="Permanent link">&para;</a></h2>
+<p>A field that turns typed words into removable chips, kept as a comma separated list.</p>
+<p><img alt="Tag input" loading="lazy" src="../img/tag-input-light.png#only-light" /><img alt="Tag input" loading="lazy" src="../img/tag-input-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">tags</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"python,cython,ui"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">tag_input</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">,</span> <span class="n">tags</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Tags"</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">"Add a tag"</span><span class="p">):</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="n">tags</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Tag input"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/tag-input">Live demo of the C version</a></p>
+<h3 id="tag_input"><code>tag_input</code><a class="headerlink" href="#tag_input" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">tag_input</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buf</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>max_tags applies to every tag, including a batch separated by commas.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>max_tags</code></td>
+<td><code>int</code></td>
+<td>Most tags the field holds; once reached it takes no more typing. 0 means no limit</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="text-area">Text area<a class="headerlink" href="#text-area" title="Permanent link">&para;</a></h2>
+<p>A multi-line text field that wraps and scrolls.</p>
+<p><img alt="Text area" loading="lazy" src="../img/text-area-light.png#only-light" /><img alt="Text area" loading="lazy" src="../img/text-area-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">notes</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="s2">"Several lines of text.</span><span class="se">\n</span><span class="s2">Enter starts a new one."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">textarea</span><span class="p">(</span><span class="s2">"notes"</span><span class="p">,</span> <span class="n">notes</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Notes"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Text area"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">190</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/text-area">Live demo of the C version</a></p>
+<h3 id="textarea"><code>textarea</code><a class="headerlink" href="#textarea" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">textarea</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buf</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>Multi-line text area with word wrap. The wheel scrolls the text first and goes to the enclosing scroll view at the text area's edges.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>Label above the field</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>Leading icon</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str</code></td>
+<td>Helper text below</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td><code>str</code></td>
+<td>Error text below (red)</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>bool</code></td>
+<td>Shows dots instead of the text, with an eye button that reveals it (inactive when disabled)</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>clearable</code></td>
+<td><code>bool</code></td>
+<td>X button when not empty</td>
+</tr>
+<tr>
+<td><code>autofocus</code></td>
+<td><code>bool</code></td>
+<td>Takes the keyboard focus when it first appears.</td>
+</tr>
+<tr>
+<td><code>read_only</code></td>
+<td><code>bool</code></td>
+<td>Shows the value but does not let it be edited.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.SIZE_MD</code>, <code>cui.SIZE_SM</code> or <code>cui.SIZE_LG</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Textarea: height in points; negative fills the space</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td><code>str</code></td>
+<td>Muted text before the value, e.g. "$" or "https://"</td>
+</tr>
+<tr>
+<td><code>suffix</code></td>
+<td><code>str</code></td>
+<td>Muted text after the value, e.g. "USD" or "kg"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="text-field">Text field<a class="headerlink" href="#text-field" title="Permanent link">&para;</a></h2>
+<p>A single-line field that edits text in a buffer you own, with a label, an icon, a hint and an error. The search field is a variant.</p>
+<p><img alt="Text field" loading="lazy" src="../img/text-field-light.png#only-light" /><img alt="Text field" loading="lazy" src="../img/text-field-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">name</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="s2">"Ada"</span><span class="p">)</span>
+<span class="n">email</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="s2">"ada.example.com"</span><span class="p">)</span>
+<span class="n">query</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Name"</span><span class="p">,</span> <span class="n">clearable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="n">email</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Email"</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="s2">"An address needs an @"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ui</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"query"</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">placeholder</span><span class="o">=</span><span class="s2">"Search"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">cui</span><span class="o">.</span><span class="n">SUBMITTED</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Searching for </span><span class="si">{</span><span class="n">query</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Text field"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/text-field">Live demo of the C version</a></p>
+<h3 id="input"><code>input</code><a class="headerlink" href="#input" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">input</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buf</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>Single line text field. Returns <code>cui.CHANGED</code> / <code>cui.SUBMITTED</code> (Enter) flags.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>Label above the field</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>Leading icon</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str</code></td>
+<td>Helper text below</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td><code>str</code></td>
+<td>Error text below (red)</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>bool</code></td>
+<td>Shows dots instead of the text, with an eye button that reveals it (inactive when disabled)</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>clearable</code></td>
+<td><code>bool</code></td>
+<td>X button when not empty</td>
+</tr>
+<tr>
+<td><code>autofocus</code></td>
+<td><code>bool</code></td>
+<td>Takes the keyboard focus when it first appears.</td>
+</tr>
+<tr>
+<td><code>read_only</code></td>
+<td><code>bool</code></td>
+<td>Shows the value but does not let it be edited.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.SIZE_MD</code>, <code>cui.SIZE_SM</code> or <code>cui.SIZE_LG</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Textarea: height in points; negative fills the space</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td><code>str</code></td>
+<td>Muted text before the value, e.g. "$" or "https://"</td>
+</tr>
+<tr>
+<td><code>suffix</code></td>
+<td><code>str</code></td>
+<td>Muted text after the value, e.g. "USD" or "kg"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="search"><code>search</code><a class="headerlink" href="#search" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buf</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</code></pre></div>
+<p>Search field with a search icon and a clear button.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>Label above the field</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>str</code></td>
+<td>Leading icon</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str</code></td>
+<td>Helper text below</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td><code>str</code></td>
+<td>Error text below (red)</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>bool</code></td>
+<td>Shows dots instead of the text, with an eye button that reveals it (inactive when disabled)</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>clearable</code></td>
+<td><code>bool</code></td>
+<td>X button when not empty</td>
+</tr>
+<tr>
+<td><code>autofocus</code></td>
+<td><code>bool</code></td>
+<td>Takes the keyboard focus when it first appears.</td>
+</tr>
+<tr>
+<td><code>read_only</code></td>
+<td><code>bool</code></td>
+<td>Shows the value but does not let it be edited.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>int</code></td>
+<td>One of <code>cui.SIZE_MD</code>, <code>cui.SIZE_SM</code> or <code>cui.SIZE_LG</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Textarea: height in points; negative fills the space</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td><code>str</code></td>
+<td>Muted text before the value, e.g. "$" or "https://"</td>
+</tr>
+<tr>
+<td><code>suffix</code></td>
+<td><code>str</code></td>
+<td>Muted text after the value, e.g. "USD" or "kg"</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

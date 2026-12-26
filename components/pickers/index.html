@@ -1,0 +1,3192 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python bindings for CUI, an immediate-mode UI library">
+      
+      
+      
+        <link rel="canonical" href="https://shakfu.github.io/cui-py/components/pickers/">
+      
+      
+        <link rel="prev" href="../selection/">
+      
+      
+        <link rel="next" href="../navigation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Pickers - cui-py</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../gallery.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pickers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cui-py" class="md-header__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cui-py
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pickers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cui-py" class="md-nav__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cui-py
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events and state
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms, tables and lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing and images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and terminals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/headless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headless use and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pickers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#color-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Color picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Color picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#color_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        color_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#date-picker-and-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date picker and calendar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Date picker and calendar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calendar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#date_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        date_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#date-range-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date range picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Date range picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#range_calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        range_calendar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#date_range_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        date_range_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emoji-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emoji picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Emoji picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#emoji_font_load_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji_font_load_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emoji_font_load_system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji_font_load_system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emoji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emoji_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knob-fader-and-level-meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knob, fader and level meter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Knob, fader and level meter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knob
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fader
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level_meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        level_meter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multi-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-select
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multi-select">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multi_select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        multi_select
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruler-and-histogram-sliders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruler and histogram sliders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ruler and histogram sliders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ruler_slider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ruler_slider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#histogram_slider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        histogram_slider
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-and-combobox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select and combobox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Select and combobox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        select
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wheel-picker-and-time-dial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wheel picker and time dial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wheel picker and time dial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wheel_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wheel_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#time_dial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_dial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conversation and media
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas and bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/buffers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buffers, Ref and Pty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#color-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Color picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Color picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#color_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        color_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#date-picker-and-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date picker and calendar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Date picker and calendar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calendar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#date_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        date_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#date-range-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date range picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Date range picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#range_calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        range_calendar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#date_range_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        date_range_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emoji-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Emoji picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Emoji picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#emoji_font_load_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji_font_load_file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emoji_font_load_system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji_font_load_system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emoji" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#emoji_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        emoji_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knob-fader-and-level-meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knob, fader and level meter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Knob, fader and level meter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knob
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fader
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#level_meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        level_meter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multi-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multi-select
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multi-select">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multi_select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        multi_select
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruler-and-histogram-sliders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruler and histogram sliders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ruler and histogram sliders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ruler_slider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ruler_slider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#histogram_slider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        histogram_slider
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-and-combobox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select and combobox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Select and combobox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        select
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wheel-picker-and-time-dial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wheel picker and time dial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wheel picker and time dial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wheel_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wheel_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#time_dial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_dial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pickers">Pickers<a class="headerlink" href="#pickers" title="Permanent link">&para;</a></h1>
+<h2 id="color-picker">Color picker<a class="headerlink" href="#color-picker" title="Permanent link">&para;</a></h2>
+<p>A swatch that opens a saturation and brightness square, a hue bar and preset swatches.</p>
+<p><img alt="Color picker" loading="lazy" src="../img/color-picker-light.png#only-light" /><img alt="Color picker" loading="lazy" src="../img/color-picker-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">color</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">rgb</span><span class="p">(</span><span class="mh">0x2A9D8F</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">color</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">color_picker</span><span class="p">(</span><span class="s2">"color"</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Color picker"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">380</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/color-picker">Live demo of the C version</a></p>
+<h3 id="color_picker"><code>color_picker</code><a class="headerlink" href="#color_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">color_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">ColorLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Color</span><span class="p">]</span>
+</code></pre></div>
+<p>A swatch that opens a saturation and brightness square, a hue bar and preset swatches.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<p>Records: <a href="../../reference/records/#color"><code>Color</code></a></p>
+<h2 id="date-picker-and-calendar">Date picker and calendar<a class="headerlink" href="#date-picker-and-calendar" title="Permanent link">&para;</a></h2>
+<p>Picks a date from a month grid, as a field that opens a calendar or as a calendar shown inline.</p>
+<p><img alt="Date picker and calendar" loading="lazy" src="../img/date-picker-and-calendar-light.png#only-light" /><img alt="Date picker and calendar" loading="lazy" src="../img/date-picker-and-calendar-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">day</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">day</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">date_picker</span><span class="p">(</span><span class="s2">"due"</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Due date"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">calendar</span><span class="p">(</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Date picker and calendar"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">460</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/date-picker-and-calendar">Live demo of the C version</a></p>
+<h3 id="calendar"><code>calendar</code><a class="headerlink" href="#calendar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">calendar</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">DateLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+</code></pre></div>
+<p>A month to pick a day from.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<h3 id="date_picker"><code>date_picker</code><a class="headerlink" href="#date_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">date_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">DateLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
+</code></pre></div>
+<p>A field that opens a calendar.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="date-range-picker">Date range picker<a class="headerlink" href="#date-range-picker" title="Permanent link">&para;</a></h2>
+<p>Picks a start and an end date, with presets such as the last 7 days.</p>
+<p><img alt="Date range picker" loading="lazy" src="../img/date-range-picker-light.png#only-light" /><img alt="Date range picker" loading="lazy" src="../img/date-range-picker-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">week</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">DateRange</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">week</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">week</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">date_range_picker</span><span class="p">(</span><span class="s2">"range"</span><span class="p">,</span> <span class="n">week</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Period"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">280</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">week</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">range_calendar</span><span class="p">(</span><span class="s2">"calendar"</span><span class="p">,</span> <span class="n">week</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Date range picker"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/date-range-picker">Live demo of the C version</a></p>
+<h3 id="range_calendar"><code>range_calendar</code><a class="headerlink" href="#range_calendar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">range_calendar</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">range</span><span class="p">:</span> <span class="n">DateRange</span><span class="p">,</span> <span class="n">months</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">DateRange</span><span class="p">]</span>
+</code></pre></div>
+<p>One or two months side by side; click a start and an end.</p>
+<p>Returns <code>(changed, range)</code>.</p>
+<p>Records: <a href="../../reference/records/#daterange"><code>DateRange</code></a></p>
+<h3 id="date_range_picker"><code>date_range_picker</code><a class="headerlink" href="#date_range_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">date_range_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">range</span><span class="p">:</span> <span class="n">DateRange</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">DateRange</span><span class="p">]</span>
+</code></pre></div>
+<p>A field that opens a calendar to pick the first and last day.</p>
+<p>Returns <code>(changed, range)</code>.</p>
+<p>Records: <a href="../../reference/records/#daterange"><code>DateRange</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>no_presets</code></td>
+<td><code>bool</code></td>
+<td>Hides the list of preset ranges beside (or above) the calendar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="emoji-picker">Emoji picker<a class="headerlink" href="#emoji-picker" title="Permanent link">&para;</a></h2>
+<p>A searchable grid of every emoji in nine groups, with the recently used ones first.</p>
+<p><img alt="Emoji picker" loading="lazy" src="../img/emoji-picker-light.png#only-light" /><img alt="Emoji picker" loading="lazy" src="../img/emoji-picker-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">picked</span> <span class="o">=</span> <span class="s2">""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">picked</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">emoji_picker</span><span class="p">(</span><span class="s2">"emoji"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">330</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">choice</span><span class="p">:</span>
+            <span class="n">picked</span> <span class="o">=</span> <span class="n">choice</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Emoji picker"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/emoji-picker">Live demo of the C version</a></p>
+<h3 id="emoji_font_load_file"><code>emoji_font_load_file</code><a class="headerlink" href="#emoji_font_load_file" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">emoji_font_load_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>Color emoji come from an emoji font: the system's (<code>ui.emoji_font_load_system</code>, which the picker calls by itself when nothing is loaded) or one the app ships. Bitmap color fonts (sbix as on macOS, CBDT as on Linux and Android) and layered ones (COLR version 0, as on Windows) are read, as is a plain outline font for one-color emoji. Sequences with skin tones, joined people and flags are looked up through the font's ligatures. Big fonts are read from the file as needed rather than loaded whole. Drawn emoji are kept in one texture and reused.</p>
+<h3 id="emoji_font_load_system"><code>emoji_font_load_system</code><a class="headerlink" href="#emoji_font_load_system" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">emoji_font_load_system</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>Loads the system's color emoji font. True if it has one CUI can read.</p>
+<h3 id="emoji"><code>emoji</code><a class="headerlink" href="#emoji" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">emoji</span><span class="p">(</span><span class="n">utf8</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>one emoji as a component</p>
+<h3 id="emoji_picker"><code>emoji_picker</code><a class="headerlink" href="#emoji_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">emoji_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+<p>Emoji picker: search, groups with tabs, recent emoji, skin tones and a preview with the name. Returns the emoji picked this frame (UTF-8, valid until the next frame) or None. Put it in a popover to open it from a button.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Default up to 360</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>The grid; default 280</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>float</code></td>
+<td>Emoji size; default 26</td>
+</tr>
+<tr>
+<td><code>recent_cap</code></td>
+<td><code>int</code></td>
+<td>Size of the <code>recent</code> buffer in bytes; it holds the recent emoji newest first, space separated</td>
+</tr>
+<tr>
+<td><code>tone</code></td>
+<td><code>Ref[int]</code></td>
+<td>Skin tone, 0 (none) to 5 (dark), kept by the app</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>"Search emoji"</td>
+</tr>
+<tr>
+<td><code>empty_text</code></td>
+<td><code>str</code></td>
+<td>"No emoji found"</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str</code></td>
+<td>The preview with nothing to show: "Pick an emoji"</td>
+</tr>
+<tr>
+<td><code>group_names</code></td>
+<td><code>Sequence[str]</code></td>
+<td>10 names: recent, then Unicode's nine groups</td>
+</tr>
+<tr>
+<td><code>no_search</code></td>
+<td><code>bool</code></td>
+<td>Hides the search field</td>
+</tr>
+<tr>
+<td><code>no_preview</code></td>
+<td><code>bool</code></td>
+<td>Hides the row at the bottom that shows the hovered emoji and its name</td>
+</tr>
+<tr>
+<td><code>no_tone</code></td>
+<td><code>bool</code></td>
+<td>Hides the skin tone button</td>
+</tr>
+</tbody>
+</table>
+<h2 id="knob-fader-and-level-meter">Knob, fader and level meter<a class="headerlink" href="#knob-fader-and-level-meter" title="Permanent link">&para;</a></h2>
+<p>A rotary knob, a vertical fader and a level meter: the controls of audio, synth and mixer panels.</p>
+<p><img alt="Knob, fader and level meter" loading="lazy" src="../img/knob-fader-and-level-meter-light.png#only-light" /><img alt="Knob, fader and level meter" loading="lazy" src="../img/knob-fader-and-level-meter-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">cutoff</span><span class="p">,</span> <span class="n">gain</span> <span class="o">=</span> <span class="mf">1200.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">cutoff</span><span class="p">,</span> <span class="n">gain</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">row</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">32</span><span class="p">):</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">cutoff</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">knob</span><span class="p">(</span>
+                <span class="s2">"cutoff"</span><span class="p">,</span>
+                <span class="n">cutoff</span><span class="p">,</span>
+                <span class="mi">20</span><span class="p">,</span>
+                <span class="mi">20000</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"Cutoff"</span><span class="p">,</span>
+                <span class="n">unit</span><span class="o">=</span><span class="s2">"Hz"</span><span class="p">,</span>
+                <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%.0f</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">log_scale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">gain</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">fader</span><span class="p">(</span><span class="s2">"gain"</span><span class="p">,</span> <span class="n">gain</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Gain"</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"dB"</span><span class="p">)</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">level_meter</span><span class="p">(</span><span class="s2">"level"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Knob, fader and level meter"</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/knob-fader-and-level-meter">Live demo of the C version</a></p>
+<h3 id="knob"><code>knob</code><a class="headerlink" href="#knob" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">knob</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>Knob, fader and level meter: the controls of audio, synth and mixer panels.</p>
+<p>Knobs turn by dragging up and down (Shift for fine steps); the wheel turns a focused knob or fader. Double-click, Delete or Backspace go back to <code>reset</code> (0 unless set, kept within the range: 0 dB, the middle of -1..1, or the minimum of 20..20000). Arrows step, Shift+arrows and Page Up/Down step ten times as far, Home and End go to the ends.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>Under the knob; the id when None</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>str</code></td>
+<td>Printf format for the value, default "%.0f"</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>str</code></td>
+<td>After the value, e.g. "Hz" or "dB"</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>float</code></td>
+<td>Diameter, default 48</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td><code>float</code></td>
+<td>0 = continuous (keys move 1% of the range)</td>
+</tr>
+<tr>
+<td><code>reset</code></td>
+<td><code>float</code></td>
+<td>Double-click value, default 0 (clamped to the range)</td>
+</tr>
+<tr>
+<td><code>bipolar</code></td>
+<td><code>bool</code></td>
+<td>The arc grows from the middle: pan, EQ gain</td>
+</tr>
+<tr>
+<td><code>log_scale</code></td>
+<td><code>bool</code></td>
+<td>Equal turns multiply the value: frequency, time (min &gt; 0)</td>
+</tr>
+<tr>
+<td><code>hide_value</code></td>
+<td><code>bool</code></td>
+<td>Hides the value's text.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>ColorLike</code></td>
+<td>The value arc, default the control color</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fader"><code>fader</code><a class="headerlink" href="#fader" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">fader</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>A vertical slider, as on a mixing desk.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>Under a vertical fader, before a horizontal one; the id when None</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>str</code></td>
+<td>Default "%.1f"</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>str</code></td>
+<td>A unit shown after the value.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td><code>float</code></td>
+<td>Track length, default 160</td>
+</tr>
+<tr>
+<td><code>horizontal</code></td>
+<td><code>bool</code></td>
+<td>The track runs left to right, with the label before it, instead of bottom to top</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td><code>float</code></td>
+<td>The amount one step changes the value by.</td>
+</tr>
+<tr>
+<td><code>reset</code></td>
+<td><code>float</code></td>
+<td>Double-click value, default 0 (clamped to the range)</td>
+</tr>
+<tr>
+<td><code>ticks</code></td>
+<td><code>Sequence[float]</code></td>
+<td>Values to mark and label beside the track, e.g. dB marks; at most 32</td>
+</tr>
+<tr>
+<td><code>meter</code></td>
+<td><code>Sequence[float]</code></td>
+<td>Linear sample peaks, one per channel, for a level meter beside the track; <code>None</code> for none</td>
+</tr>
+<tr>
+<td><code>hide_value</code></td>
+<td><code>bool</code></td>
+<td>Hides the value's text.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="level_meter"><code>level_meter</code><a class="headerlink" href="#level_meter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">level_meter</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">levels</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</code></pre></div>
+<p>Returns true when the clip light was clicked to clear it.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min_db</code></td>
+<td><code>float</code></td>
+<td>Default -60 and +6</td>
+</tr>
+<tr>
+<td><code>max_db</code></td>
+<td><code>float</code></td>
+<td>Default -60 and +6</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td><code>float</code></td>
+<td>Default 160</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td><code>float</code></td>
+<td>Each channel's bar, default 6</td>
+</tr>
+<tr>
+<td><code>horizontal</code></td>
+<td><code>bool</code></td>
+<td>Bars run left to right instead of bottom to top</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td><code>bool</code></td>
+<td>DB labels beside the bars</td>
+</tr>
+<tr>
+<td><code>segmented</code></td>
+<td><code>bool</code></td>
+<td>LED segments instead of a solid bar</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td><code>float</code></td>
+<td>Peak hold, seconds; default 1.5, &lt; 0 none</td>
+</tr>
+<tr>
+<td><code>decay</code></td>
+<td><code>float</code></td>
+<td>Fall rate, dB per second; default 20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="multi-select">Multi-select<a class="headerlink" href="#multi-select" title="Permanent link">&para;</a></h2>
+<p>Picks several items from a list and shows them as chips in the field.</p>
+<p><img alt="Multi-select" loading="lazy" src="../img/multi-select-light.png#only-light" /><img alt="Multi-select" loading="lazy" src="../img/multi-select-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">toppings</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Cheese"</span><span class="p">,</span> <span class="s2">"Olives"</span><span class="p">,</span> <span class="s2">"Onion"</span><span class="p">,</span> <span class="s2">"Basil"</span><span class="p">]</span>
+<span class="n">chosen</span> <span class="o">=</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">chosen</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">chosen</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">multi_select</span><span class="p">(</span><span class="s2">"toppings"</span><span class="p">,</span> <span class="n">toppings</span><span class="p">,</span> <span class="n">chosen</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Toppings"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Multi-select"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/multi-select">Live demo of the C version</a></p>
+<h3 id="multi_select"><code>multi_select</code><a class="headerlink" href="#multi_select" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">multi_select</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">bool</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bool</span><span class="p">]]</span>
+</code></pre></div>
+<p>A disabled or closing list ignores Enter and Space.</p>
+<p>Returns <code>(changed, selected)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>icons</code></td>
+<td><code>Sequence[str]</code></td>
+<td>One icon per item, in the same order as the items.</td>
+</tr>
+<tr>
+<td><code>searchable</code></td>
+<td><code>bool</code></td>
+<td>A search field at the top of the list that filters the items as you type</td>
+</tr>
+<tr>
+<td><code>max_chips</code></td>
+<td><code>int</code></td>
+<td>Chips before "+N", default 3</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ruler-and-histogram-sliders">Ruler and histogram sliders<a class="headerlink" href="#ruler-and-histogram-sliders" title="Permanent link">&para;</a></h2>
+<p>Two sliders that show context: a ruler that slides under a fixed marker, and a range slider drawn over the distribution of the data.</p>
+<p><img alt="Ruler and histogram sliders" loading="lazy" src="../img/ruler-and-histogram-sliders-light.png#only-light" /><img alt="Ruler and histogram sliders" loading="lazy" src="../img/ruler-and-histogram-sliders-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">weight</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="mf">72.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">60.0</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">weight</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">weight</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">ruler_slider</span><span class="p">(</span><span class="s2">"Weight"</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"kg"</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">histogram_slider</span><span class="p">(</span>
+            <span class="s2">"Price"</span><span class="p">,</span> <span class="n">prices</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"$</span><span class="si">%.0f</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Ruler and histogram sliders"</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">280</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/ruler-and-histogram-sliders">Live demo of the C version</a></p>
+<h3 id="ruler_slider"><code>ruler_slider</code><a class="headerlink" href="#ruler_slider" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">ruler_slider</span><span class="p">(</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>Ruler slider: a tape measure that slides under a fixed marker, with momentum and snapping to step.</p>
+<p>Returns <code>(changed, value)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step</code></td>
+<td><code>float</code></td>
+<td>The amount one step changes the value by.</td>
+</tr>
+<tr>
+<td><code>major_every</code></td>
+<td><code>int</code></td>
+<td>Every Nth tick is long and labelled, default 10; Shift+arrows move this many steps</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>float</code></td>
+<td>Points between two ticks (one <code>step</code> apart), default 9</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>str</code></td>
+<td>A printf format for the values, such as <code>"%.0f ms"</code>.</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>str</code></td>
+<td>A unit shown after the value.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="histogram_slider"><code>histogram_slider</code><a class="headerlink" href="#histogram_slider" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">histogram_slider</span><span class="p">(</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">bins</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">lo</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">hi</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="nb">min</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="nb">max</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>Range slider over a histogram of the data it filters.</p>
+<p>Returns <code>(changed, lo, hi)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>str</code></td>
+<td>A printf format for the values, such as <code>"%.0f ms"</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="select-and-combobox">Select and combobox<a class="headerlink" href="#select-and-combobox" title="Permanent link">&para;</a></h2>
+<p>Picks one item from a list that opens under the field. With search it becomes a combobox.</p>
+<p><img alt="Select and combobox" loading="lazy" src="../img/select-and-combobox-light.png#only-light" /><img alt="Select and combobox" loading="lazy" src="../img/select-and-combobox-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Apple"</span><span class="p">,</span> <span class="s2">"Banana"</span><span class="p">,</span> <span class="s2">"Cherry"</span><span class="p">,</span> <span class="s2">"Pear"</span><span class="p">]</span>
+<span class="n">fruit</span> <span class="o">=</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">fruit</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">fruit</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"fruit"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">,</span> <span class="n">fruit</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Fruit"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Select and combobox"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/select-and-combobox">Live demo of the C version</a></p>
+<h3 id="select"><code>select</code><a class="headerlink" href="#select" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>Enter opens the list or picks the highlighted item. A searchable select returns focus to its trigger when its list closes.</p>
+<p>Returns <code>(changed, index)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+<tr>
+<td><code>icons</code></td>
+<td><code>Sequence[str]</code></td>
+<td>One icon per item, in the same order as the items.</td>
+</tr>
+<tr>
+<td><code>searchable</code></td>
+<td><code>bool</code></td>
+<td>Combobox: filter options by typing</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>Greyed out, and takes no input.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="time-picker">Time picker<a class="headerlink" href="#time-picker" title="Permanent link">&para;</a></h2>
+<p>Picks a time of day from scrolling columns of hours and minutes.</p>
+<p><img alt="Time picker" loading="lazy" src="../img/time-picker-light.png#only-light" /><img alt="Time picker" loading="lazy" src="../img/time-picker-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">hour</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">30</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">time_picker</span><span class="p">(</span>
+            <span class="s2">"start"</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Start"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">160</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Time picker"</span><span class="p">,</span> <span class="mi">420</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/time-picker">Live demo of the C version</a></p>
+<h3 id="time_picker"><code>time_picker</code><a class="headerlink" href="#time_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">time_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hour</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">minute</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>Time picker: a field that opens hour and minute columns. hour is 0..23.</p>
+<p>Returns <code>(changed, hour, minute)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td>A label shown above or beside the control.</td>
+</tr>
+<tr>
+<td><code>twelve_hour</code></td>
+<td><code>bool</code></td>
+<td>Shows 1 to 12 with AM and PM (as in "2:30 PM"); <code>*hour</code> stays 0..23</td>
+</tr>
+<tr>
+<td><code>minute_step</code></td>
+<td><code>int</code></td>
+<td>Minutes between the entries of the minute column, default 5</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wheel-picker-and-time-dial">Wheel picker and time dial<a class="headerlink" href="#wheel-picker-and-time-dial" title="Permanent link">&para;</a></h2>
+<p>Touch-style pickers: drums of options you spin, and a clock face for setting a time.</p>
+<p><img alt="Wheel picker and time dial" loading="lazy" src="../img/wheel-picker-and-time-dial-light.png#only-light" /><img alt="Wheel picker and time dial" loading="lazy" src="../img/wheel-picker-and-time-dial-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"XS"</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">,</span> <span class="s2">"XL"</span><span class="p">]</span>
+<span class="n">size</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">size</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">row</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">32</span><span class="p">):</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">wheel_picker</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">time_dial</span><span class="p">(</span><span class="s2">"time"</span><span class="p">,</span> <span class="n">hour</span><span class="p">,</span> <span class="n">minute</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Wheel picker and time dial"</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">350</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/wheel-picker-and-time-dial">Live demo of the C version</a></p>
+<h3 id="wheel_picker"><code>wheel_picker</code><a class="headerlink" href="#wheel_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">wheel_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>join_left / join_right square off the selection band so wheels placed side by side share one continuous band.</p>
+<p>Returns <code>(changed, index)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rows</code></td>
+<td><code>int</code></td>
+<td>Rows in view, made odd so the selected one sits in the middle; default 5</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>bool</code></td>
+<td>The items wrap around: after the last comes the first again</td>
+</tr>
+<tr>
+<td><code>join_left</code></td>
+<td><code>bool</code></td>
+<td>Squares off the left end of the selection band, to join a wheel on that side</td>
+</tr>
+<tr>
+<td><code>join_right</code></td>
+<td><code>bool</code></td>
+<td>Squares off the right end of the selection band, to join a wheel on that side</td>
+</tr>
+</tbody>
+</table>
+<h3 id="time_dial"><code>time_dial</code><a class="headerlink" href="#time_dial" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">time_dial</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">hour</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">minute</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>Time dial: a clock face. Drag the hand to set hours, then minutes.</p>
+<p>Returns <code>(changed, hour, minute)</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

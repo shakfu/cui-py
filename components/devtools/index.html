@@ -1,0 +1,4028 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python bindings for CUI, an immediate-mode UI library">
+      
+      
+      
+        <link rel="canonical" href="https://shakfu.github.io/cui-py/components/devtools/">
+      
+      
+        <link rel="prev" href="../ai/">
+      
+      
+        <link rel="next" href="../instruments/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Developer tools - cui-py</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../gallery.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#developer-tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="cui-py" class="md-header__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cui-py
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Developer tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cui-py" class="md-nav__button md-logo" aria-label="cui-py" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cui-py
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/shakfu/cui-py" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    shakfu/cui-py
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the API works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events and state
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms, tables and lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/theming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes and fonts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing and images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs and terminals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/headless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headless use and tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conversation and media
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer tools
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API explorer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API explorer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api_explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        api_explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blame
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Blame">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        blame
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commit-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commit graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commit_graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        commit_graph
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dependency graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#graph_view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graph_view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature flags
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feature flags">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature_flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        feature_flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-request-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP request bar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HTTP request bar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#request_bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        request_bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#response_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        response_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-value-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key-value editor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key-value editor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kv_editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kv_editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keymap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keymap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keymap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keymap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        keymap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network waterfall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network waterfall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        waterfall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problems-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems panel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problems panel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query builder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Query builder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query_builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        query_builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regex-tester" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regex tester
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regex tester">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regex_tester" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        regex_tester
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schedule picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schedule_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schedule_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cron_describe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cron_describe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stack-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack trace
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stack trace">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stack_trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stack_trace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test explorer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test explorer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test_explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        test_explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time histogram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time histogram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time_histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_histogram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trace-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace viewer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Trace viewer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trace_view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trace_view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace_span_rect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trace_span_rect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uptime-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uptime bars
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Uptime bars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uptime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uptime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canvas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canvas and bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/buffers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buffers, Ref and Pty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#api-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API explorer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API explorer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api_explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        api_explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blame
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Blame">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        blame
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commit-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commit graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commit graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commit_graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        commit_graph
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dependency graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#graph_view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graph_view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature flags
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feature flags">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feature_flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        feature_flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-request-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP request bar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HTTP request bar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#request_bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        request_bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#response_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        response_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-value-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key-value editor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key-value editor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kv_editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kv_editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keymap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keymap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Keymap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keymap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        keymap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network waterfall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network waterfall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#waterfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        waterfall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problems-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems panel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problems panel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#query-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query builder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Query builder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#query_builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        query_builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regex-tester" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regex tester
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regex tester">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regex_tester" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        regex_tester
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule picker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schedule picker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schedule_picker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schedule_picker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cron_describe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cron_describe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stack-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack trace
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stack trace">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stack_trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stack_trace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test explorer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test explorer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test_explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        test_explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time histogram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time histogram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time_histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_histogram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trace-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace viewer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Trace viewer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trace_view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trace_view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace_span_rect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trace_span_rect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uptime-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uptime bars
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Uptime bars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uptime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uptime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="developer-tools">Developer tools<a class="headerlink" href="#developer-tools" title="Permanent link">&para;</a></h1>
+<h2 id="api-explorer">API explorer<a class="headerlink" href="#api-explorer" title="Permanent link">&para;</a></h2>
+<p>The endpoints of an API grouped by tag, each opening to show its parameters.</p>
+<p><img alt="API explorer" loading="lazy" src="../img/api-explorer-light.png#only-light" /><img alt="API explorer" loading="lazy" src="../img/api-explorer-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">endpoints</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">ApiEndpoint</span><span class="p">(</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"/users"</span><span class="p">,</span> <span class="s2">"List users"</span><span class="p">,</span> <span class="s2">"Users"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">ApiEndpoint</span><span class="p">(</span>
+        <span class="s2">"GET"</span><span class="p">,</span>
+        <span class="s2">"/users/</span><span class="si">{id}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Get one user"</span><span class="p">,</span>
+        <span class="s2">"Users"</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">[</span><span class="n">cui</span><span class="o">.</span><span class="n">ApiParam</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">,</span> <span class="s2">"integer"</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"The user"</span><span class="p">)],</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">ApiEndpoint</span><span class="p">(</span><span class="s2">"DELETE"</span><span class="p">,</span> <span class="s2">"/users/</span><span class="si">{id}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Delete a user"</span><span class="p">,</span> <span class="s2">"Users"</span><span class="p">,</span> <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">api_explorer</span><span class="p">(</span><span class="s2">"api"</span><span class="p">,</span> <span class="n">endpoints</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">250</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">try_it</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Try </span><span class="si">{</span><span class="n">endpoints</span><span class="p">[</span><span class="n">result</span><span class="o">.</span><span class="n">try_it</span><span class="p">]</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"API explorer"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/api-explorer">Live demo of the C version</a></p>
+<h3 id="api_explorer"><code>api_explorer</code><a class="headerlink" href="#api_explorer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">api_explorer</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">endpoints</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ApiEndpoint</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ApiExplorerResult</span>
+</code></pre></div>
+<p>The endpoints of an API grouped by tag, each opening to show its parameters.</p>
+<p>Records: <a href="../../reference/records/#apiendpoint"><code>ApiEndpoint</code></a>, <a href="../../reference/records/#apiexplorerresult"><code>ApiExplorerResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="blame">Blame<a class="headerlink" href="#blame" title="Permanent link">&para;</a></h2>
+<p>Source with who last changed each line.</p>
+<p><img alt="Blame" loading="lazy" src="../img/blame-light.png#only-light" /><img alt="Blame" loading="lazy" src="../img/blame-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"import math"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"def area(r):"</span><span class="p">,</span> <span class="s2">"    return math.pi * r * r"</span><span class="p">]</span>
+<span class="n">commits</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">BlameCommit</span><span class="p">(</span><span class="s2">"4f1c2ab9"</span><span class="p">,</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"First version"</span><span class="p">,</span> <span class="mi">1_760_000_000</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">BlameCommit</span><span class="p">(</span><span class="s2">"9d03e7c1"</span><span class="p">,</span> <span class="s2">"Grace"</span><span class="p">,</span> <span class="s2">"Use math.pi"</span><span class="p">,</span> <span class="mi">1_767_000_000</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">blame</span><span class="p">(</span>
+            <span class="s2">"area.py"</span><span class="p">,</span>
+            <span class="n">lines</span><span class="p">,</span>
+            <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="n">commits</span><span class="p">,</span>
+            <span class="n">lang</span><span class="o">=</span><span class="s2">"python"</span><span class="p">,</span>
+            <span class="n">now</span><span class="o">=</span><span class="mi">1_770_000_000</span><span class="p">,</span>
+            <span class="n">height</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Blame"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/blame">Live demo of the C version</a></p>
+<h3 id="blame"><code>blame</code><a class="headerlink" href="#blame" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">blame</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">line_commit</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">commits</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BlameCommit</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlameResult</span>
+</code></pre></div>
+<p>Source with who last changed each line.</p>
+<p>Records: <a href="../../reference/records/#blamecommit"><code>BlameCommit</code></a>, <a href="../../reference/records/#blameresult"><code>BlameResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Default 360</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>str</code></td>
+<td>Highlights the code, as the code block</td>
+</tr>
+<tr>
+<td><code>now</code></td>
+<td><code>int</code></td>
+<td>Ages are counted to here; 0: the clock</td>
+</tr>
+<tr>
+<td><code>first_line</code></td>
+<td><code>int</code></td>
+<td>Number of the first line, default 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="commit-graph">Commit graph<a class="headerlink" href="#commit-graph" title="Permanent link">&para;</a></h2>
+<p>Version history with its branch lanes.</p>
+<p><img alt="Commit graph" loading="lazy" src="../img/commit-graph-light.png#only-light" /><img alt="Commit graph" loading="lazy" src="../img/commit-graph-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">commits</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Commit</span><span class="p">(</span><span class="s2">"a1b2c3d4"</span><span class="p">,</span> <span class="s2">"Merge branch 'fix'"</span><span class="p">,</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"2 hours ago"</span><span class="p">,</span> <span class="s2">"main"</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Commit</span><span class="p">(</span><span class="s2">"b2c3d4e5"</span><span class="p">,</span> <span class="s2">"Update the docs"</span><span class="p">,</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"5 hours ago"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Commit</span><span class="p">(</span><span class="s2">"c3d4e5f6"</span><span class="p">,</span> <span class="s2">"Fix the crash"</span><span class="p">,</span> <span class="s2">"Grace"</span><span class="p">,</span> <span class="s2">"1 day ago"</span><span class="p">,</span> <span class="s2">"fix"</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Commit</span><span class="p">(</span><span class="s2">"d4e5f6a7"</span><span class="p">,</span> <span class="s2">"First commit"</span><span class="p">,</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"Mar 3"</span><span class="p">,</span> <span class="s2">"tag: v0.1"</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">commit_graph</span><span class="p">(</span><span class="s2">"history"</span><span class="p">,</span> <span class="n">commits</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Commit graph"</span><span class="p">,</span> <span class="mi">720</span><span class="p">,</span> <span class="mi">230</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/commit-graph">Live demo of the C version</a></p>
+<h3 id="commit_graph"><code>commit_graph</code><a class="headerlink" href="#commit_graph" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">commit_graph</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">commits</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Commit</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CommitGraphResult</span>
+</code></pre></div>
+<p>Version history with its branch lanes.</p>
+<p>Records: <a href="../../reference/records/#commit"><code>Commit</code></a>, <a href="../../reference/records/#commitgraphresult"><code>CommitGraphResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coverage">Coverage<a class="headerlink" href="#coverage" title="Permanent link">&para;</a></h2>
+<p>Test coverage as a tree built from the files' paths.</p>
+<p><img alt="Coverage" loading="lazy" src="../img/coverage-light.png#only-light" /><img alt="Coverage" loading="lazy" src="../img/coverage-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">files</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">CoverageFile</span><span class="p">(</span><span class="s2">"src/core/layout.py"</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">209</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">CoverageFile</span><span class="p">(</span><span class="s2">"src/core/text.py"</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">CoverageFile</span><span class="p">(</span><span class="s2">"src/main.py"</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">coverage</span><span class="p">(</span><span class="s2">"coverage"</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">210</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">activated</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="n">files</span><span class="p">[</span><span class="n">result</span><span class="o">.</span><span class="n">activated</span><span class="p">]</span><span class="o">.</span><span class="n">path</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Coverage"</span><span class="p">,</span> <span class="mi">680</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/coverage">Live demo of the C version</a></p>
+<h3 id="coverage"><code>coverage</code><a class="headerlink" href="#coverage" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">coverage</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CoverageFile</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CoverageResult</span>
+</code></pre></div>
+<p>Test coverage as a tree built from the files' paths.</p>
+<p>Records: <a href="../../reference/records/#coveragefile"><code>CoverageFile</code></a>, <a href="../../reference/records/#coverageresult"><code>CoverageResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td><code>float</code></td>
+<td>Percent; default 50 and 80</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td><code>float</code></td>
+<td>Percent; default 50 and 80</td>
+</tr>
+<tr>
+<td><code>plain</code></td>
+<td><code>bool</code></td>
+<td>No surface, border or rounded corners: the tree sits on what you draw behind it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependency-graph">Dependency graph<a class="headerlink" href="#dependency-graph" title="Permanent link">&para;</a></h2>
+<p>Nodes and directed edges laid out in layers, for build targets, packages, services or call graphs.</p>
+<p><img alt="Dependency graph" loading="lazy" src="../img/dependency-graph-light.png#only-light" /><img alt="Dependency graph" loading="lazy" src="../img/dependency-graph-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">nodes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphNode</span><span class="p">(</span><span class="s2">"app"</span><span class="p">,</span> <span class="s2">"main.py"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">TONE_ACCENT</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphNode</span><span class="p">(</span><span class="s2">"core"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphNode</span><span class="p">(</span><span class="s2">"text"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphNode</span><span class="p">(</span><span class="s2">"fonts"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphEdge</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphEdge</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphEdge</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">GraphEdge</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">cui</span><span class="o">.</span><span class="n">GRAPH_EDGE_DASHED</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">graph_view</span><span class="p">(</span><span class="s2">"modules"</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">230</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Dependency graph"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">280</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/dependency-graph">Live demo of the C version</a></p>
+<h3 id="graph_view"><code>graph_view</code><a class="headerlink" href="#graph_view" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">graph_view</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">GraphNode</span><span class="p">],</span>
+    <span class="n">edges</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">GraphEdge</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GraphResult</span>
+</code></pre></div>
+<p>Nodes and directed edges laid out in layers, for build targets, packages, services or call graphs.</p>
+<p>Records: <a href="../../reference/records/#graphedge"><code>GraphEdge</code></a>, <a href="../../reference/records/#graphnode"><code>GraphNode</code></a>, <a href="../../reference/records/#graphresult"><code>GraphResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>top_down</code></td>
+<td><code>bool</code></td>
+<td>Layers stack from top to bottom instead of running side by side</td>
+</tr>
+<tr>
+<td><code>selected</code></td>
+<td><code>Ref[int]</code></td>
+<td>The selected node or -1, kept by you; <code>None</code> keeps it in the component</td>
+</tr>
+<tr>
+<td><code>plain</code></td>
+<td><code>bool</code></td>
+<td>No background or border: the graph sits on what you draw behind it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feature-flags">Feature flags<a class="headerlink" href="#feature-flags" title="Permanent link">&para;</a></h2>
+<p>Flags against environments, edited in place.</p>
+<p><img alt="Feature flags" loading="lazy" src="../img/feature-flags-light.png#only-light" /><img alt="Feature flags" loading="lazy" src="../img/feature-flags-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">flags</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">FeatureFlag</span><span class="p">(</span>
+        <span class="s2">"new-search"</span><span class="p">,</span> <span class="s2">"The new search page"</span><span class="p">,</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">FeatureFlag</span><span class="p">(</span><span class="s2">"dark-mode"</span><span class="p">,</span> <span class="s2">"A dark theme"</span><span class="p">,</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">]),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">flags</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">flags</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">feature_flags</span><span class="p">(</span><span class="s2">"flags"</span><span class="p">,</span> <span class="n">flags</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Dev"</span><span class="p">,</span> <span class="s2">"Staging"</span><span class="p">,</span> <span class="s2">"Production"</span><span class="p">])</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Feature flags"</span><span class="p">,</span> <span class="mi">720</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/feature-flags">Live demo of the C version</a></p>
+<h3 id="feature_flags"><code>feature_flags</code><a class="headerlink" href="#feature_flags" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">feature_flags</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">flags</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">FeatureFlag</span><span class="p">],</span>
+    <span class="n">envs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FeatureFlagsResult</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">FeatureFlag</span><span class="p">]]</span>
+</code></pre></div>
+<p>Flags against environments, edited in place.</p>
+<p>Returns <code>(changed, flags)</code>.</p>
+<p>Records: <a href="../../reference/records/#featureflag"><code>FeatureFlag</code></a>, <a href="../../reference/records/#featureflagsresult"><code>FeatureFlagsResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Default fits the flags</td>
+</tr>
+</tbody>
+</table>
+<h2 id="http-request-bar">HTTP request bar<a class="headerlink" href="#http-request-bar" title="Permanent link">&para;</a></h2>
+<p>The method, the URL and Send, as in an API client.</p>
+<p><img alt="HTTP request bar" loading="lazy" src="../img/http-request-bar-light.png#only-light" /><img alt="HTTP request bar" loading="lazy" src="../img/http-request-bar-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="s2">"https://example.com/users"</span><span class="p">)</span>
+<span class="n">method</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">HTTP_GET</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">method</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">result</span><span class="p">,</span> <span class="n">method</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">request_bar</span><span class="p">(</span><span class="s2">"request"</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">send</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Send to </span><span class="si">{</span><span class="n">url</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">response_status</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mf">0.142</span><span class="p">,</span> <span class="mi">5_300</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"HTTP request bar"</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/http-request-bar">Live demo of the C version</a></p>
+<h3 id="request_bar"><code>request_bar</code><a class="headerlink" href="#request_bar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">request_bar</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">url</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RequestBarResult</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>A method, a URL and a Send button, for an HTTP client.</p>
+<p>Records: <a href="../../reference/records/#requestbarresult"><code>RequestBarResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td><code>bool</code></td>
+<td>A request is in flight: the button reads Cancel and Enter does not send</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td>Muted text shown while the field is empty.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="response_status"><code>response_status</code><a class="headerlink" href="#response_status" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">response_status</span><span class="p">(</span><span class="n">status</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<p>The status, time and size of an HTTP response.</p>
+<h2 id="key-value-editor">Key-value editor<a class="headerlink" href="#key-value-editor" title="Permanent link">&para;</a></h2>
+<p>Rows of key and value fields for HTTP headers, query parameters or environment variables.</p>
+<p><img alt="Key-value editor" loading="lazy" src="../img/key-value-editor-light.png#only-light" /><img alt="Key-value editor" loading="lazy" src="../img/key-value-editor-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">headers</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">KvPair</span><span class="p">(</span><span class="s2">"Accept"</span><span class="p">,</span> <span class="s2">"application/json"</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">KvPair</span><span class="p">(</span><span class="s2">"Authorization"</span><span class="p">,</span> <span class="s2">"Bearer 123"</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">secret</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">headers</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">headers</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">kv_editor</span><span class="p">(</span>
+            <span class="s2">"headers"</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">key_placeholder</span><span class="o">=</span><span class="s2">"Header"</span><span class="p">,</span> <span class="n">value_placeholder</span><span class="o">=</span><span class="s2">"Value"</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Key-value editor"</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/key-value-editor">Live demo of the C version</a></p>
+<h3 id="kv_editor"><code>kv_editor</code><a class="headerlink" href="#kv_editor" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">kv_editor</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">pairs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">KvPair</span><span class="p">],</span>
+    <span class="n">capacity</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">KvPair</span><span class="p">]]</span>
+</code></pre></div>
+<p>Rows of key and value fields for HTTP headers, query parameters or environment variables.</p>
+<p>Records: <a href="../../reference/records/#kvpair"><code>KvPair</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key_placeholder</code></td>
+<td><code>str</code></td>
+<td>Default "Key"</td>
+</tr>
+<tr>
+<td><code>value_placeholder</code></td>
+<td><code>str</code></td>
+<td>Default "Value"</td>
+</tr>
+<tr>
+<td><code>no_toggles</code></td>
+<td><code>bool</code></td>
+<td>No checkboxes: every pair is on</td>
+</tr>
+<tr>
+<td><code>no_secrets</code></td>
+<td><code>bool</code></td>
+<td>No eye button</td>
+</tr>
+<tr>
+<td><code>read_only</code></td>
+<td><code>bool</code></td>
+<td>Shows the value but does not let it be edited.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Default fill</td>
+</tr>
+</tbody>
+</table>
+<h2 id="keymap">Keymap<a class="headerlink" href="#keymap" title="Permanent link">&para;</a></h2>
+<p>A keyboard with the shortcuts on it.</p>
+<p><img alt="Keymap" loading="lazy" src="../img/keymap-light.png#only-light" /><img alt="Keymap" loading="lazy" src="../img/keymap-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">bindings</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">KeymapBinding</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">KeyCombo</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">MOD_PRIMARY</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">KEY_S</span><span class="p">),</span> <span class="s2">"Save"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">KeymapBinding</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">KeyCombo</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">MOD_PRIMARY</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">KEY_Z</span><span class="p">),</span> <span class="s2">"Undo"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">KeymapBinding</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">KeyCombo</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">MOD_PRIMARY</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">KEY_C</span><span class="p">),</span> <span class="s2">"Copy"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">mods</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">Ref</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">MOD_PRIMARY</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">keymap</span><span class="p">(</span><span class="s2">"keys"</span><span class="p">,</span> <span class="n">bindings</span><span class="p">,</span> <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s2">"File"</span><span class="p">,</span> <span class="s2">"Edit"</span><span class="p">],</span> <span class="n">mods</span><span class="o">=</span><span class="n">mods</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Keymap"</span><span class="p">,</span> <span class="mi">860</span><span class="p">,</span> <span class="mi">370</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/keymap">Live demo of the C version</a></p>
+<h3 id="keymap"><code>keymap</code><a class="headerlink" href="#keymap" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">keymap</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bindings</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">KeymapBinding</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KeymapResult</span>
+</code></pre></div>
+<p>A keyboard with the shortcuts on it.</p>
+<p>Records: <a href="../../reference/records/#keymapbinding"><code>KeymapBinding</code></a>, <a href="../../reference/records/#keymapresult"><code>KeymapResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td><code>Sequence[str]</code></td>
+<td>Names for the legend</td>
+</tr>
+<tr>
+<td><code>mods</code></td>
+<td><code>Ref[int]</code></td>
+<td>The modifiers shown; None: kept for you</td>
+</tr>
+<tr>
+<td><code>no_function_row</code></td>
+<td><code>bool</code></td>
+<td>Leaves out the row of function keys</td>
+</tr>
+</tbody>
+</table>
+<h2 id="network-waterfall">Network waterfall<a class="headerlink" href="#network-waterfall" title="Permanent link">&para;</a></h2>
+<p>HTTP requests as a table with a timing bar each.</p>
+<p><img alt="Network waterfall" loading="lazy" src="../img/network-waterfall-light.png#only-light" /><img alt="Network waterfall" loading="lazy" src="../img/network-waterfall-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">requests</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">NetRequest</span><span class="p">(</span>
+        <span class="s2">"/"</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"document"</span><span class="p">,</span> <span class="mi">14_200</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">]</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">NetRequest</span><span class="p">(</span>
+        <span class="s2">"/app.js"</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"script"</span><span class="p">,</span> <span class="mi">182_000</span><span class="p">,</span> <span class="mf">0.23</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">]</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">NetRequest</span><span class="p">(</span>
+        <span class="s2">"/logo.png"</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="mi">404</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.04</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]</span>
+    <span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">waterfall</span><span class="p">(</span><span class="s2">"network"</span><span class="p">,</span> <span class="n">requests</span><span class="p">,</span> <span class="n">dom_loaded</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">loaded</span><span class="o">=</span><span class="mf">0.52</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">190</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Network waterfall"</span><span class="p">,</span> <span class="mi">760</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/network-waterfall">Live demo of the C version</a></p>
+<h3 id="waterfall"><code>waterfall</code><a class="headerlink" href="#waterfall" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">waterfall</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">requests</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">NetRequest</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">WaterfallResult</span>
+</code></pre></div>
+<p>HTTP requests as a table with a timing bar each.</p>
+<p>Records: <a href="../../reference/records/#netrequest"><code>NetRequest</code></a>, <a href="../../reference/records/#waterfallresult"><code>WaterfallResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>dom_loaded</code></td>
+<td><code>float</code></td>
+<td>Seconds; 0: no line</td>
+</tr>
+<tr>
+<td><code>loaded</code></td>
+<td><code>float</code></td>
+<td>Seconds; 0: no line</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
+<p>A CI or CD run: each stage is a column of its jobs with their status and duration, and connectors run between the stages.</p>
+<p><img alt="Pipeline" loading="lazy" src="../img/pipeline-light.png#only-light" /><img alt="Pipeline" loading="lazy" src="../img/pipeline-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">jobs</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">PipelineJob</span><span class="p">(</span><span class="s2">"lint"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_PASSED</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">PipelineJob</span><span class="p">(</span><span class="s2">"build"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_PASSED</span><span class="p">,</span> <span class="mi">65</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">PipelineJob</span><span class="p">(</span><span class="s2">"linux"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_PASSED</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">PipelineJob</span><span class="p">(</span><span class="s2">"macos"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_RUNNING</span><span class="p">,</span> <span class="mi">95</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">PipelineJob</span><span class="p">(</span><span class="s2">"publish"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_PENDING</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">pipeline</span><span class="p">(</span><span class="s2">"ci"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Build"</span><span class="p">,</span> <span class="s2">"Test"</span><span class="p">,</span> <span class="s2">"Release"</span><span class="p">],</span> <span class="n">jobs</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Pipeline"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/pipeline">Live demo of the C version</a></p>
+<h3 id="pipeline"><code>pipeline</code><a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">pipeline</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">stages</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">jobs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">PipelineJob</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PipelineResult</span>
+</code></pre></div>
+<p>A CI or CD run: each stage is a column of its jobs with their status and duration, and connectors run between the stages.</p>
+<p>Records: <a href="../../reference/records/#pipelinejob"><code>PipelineJob</code></a>, <a href="../../reference/records/#pipelineresult"><code>PipelineResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>selected</code></td>
+<td><code>Ref[int]</code></td>
+<td>Job shown selected, set on a click</td>
+</tr>
+</tbody>
+</table>
+<h2 id="problems-panel">Problems panel<a class="headerlink" href="#problems-panel" title="Permanent link">&para;</a></h2>
+<p>Compiler and linter output grouped by file, with each file's count.</p>
+<p><img alt="Problems panel" loading="lazy" src="../img/problems-panel-light.png#only-light" /><img alt="Problems panel" loading="lazy" src="../img/problems-panel-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">diagnostics</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Diagnostic</span><span class="p">(</span>
+        <span class="n">cui</span><span class="o">.</span><span class="n">SEVERITY_ERROR</span><span class="p">,</span> <span class="s2">"Undefined name 'x'"</span><span class="p">,</span> <span class="s2">"src/main.py"</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"ruff"</span><span class="p">,</span> <span class="s2">"F821"</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Diagnostic</span><span class="p">(</span>
+        <span class="n">cui</span><span class="o">.</span><span class="n">SEVERITY_WARNING</span><span class="p">,</span> <span class="s2">"Line too long"</span><span class="p">,</span> <span class="s2">"src/main.py"</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="s2">"ruff"</span><span class="p">,</span> <span class="s2">"E501"</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">Diagnostic</span><span class="p">(</span><span class="n">cui</span><span class="o">.</span><span class="n">SEVERITY_INFO</span><span class="p">,</span> <span class="s2">"Consider a tuple"</span><span class="p">,</span> <span class="s2">"src/util.py"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">problems</span><span class="p">(</span><span class="s2">"problems"</span><span class="p">,</span> <span class="n">diagnostics</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">210</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">activated</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Open </span><span class="si">{</span><span class="n">diagnostics</span><span class="p">[</span><span class="n">result</span><span class="o">.</span><span class="n">activated</span><span class="p">]</span><span class="o">.</span><span class="n">file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Problems panel"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/problems-panel">Live demo of the C version</a></p>
+<h3 id="problems"><code>problems</code><a class="headerlink" href="#problems" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">problems</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">diags</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Diagnostic</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProblemsResult</span>
+</code></pre></div>
+<p>Compiler and linter output grouped by file, with each file's count.</p>
+<p>Records: <a href="../../reference/records/#diagnostic"><code>Diagnostic</code></a>, <a href="../../reference/records/#problemsresult"><code>ProblemsResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Height in points; 0 uses the component's own.</td>
+</tr>
+<tr>
+<td><code>no_toolbar</code></td>
+<td><code>bool</code></td>
+<td>Hides the severity toggles and the filter field above the list</td>
+</tr>
+</tbody>
+</table>
+<h2 id="query-builder">Query builder<a class="headerlink" href="#query-builder" title="Permanent link">&para;</a></h2>
+<p>A filter built from conditions joined by all or any, in groups that nest.</p>
+<p><img alt="Query builder" loading="lazy" src="../img/query-builder-light.png#only-light" /><img alt="Query builder" loading="lazy" src="../img/query-builder-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">QueryField</span><span class="p">(</span><span class="s2">"Name"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">QUERY_TEXT</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">QueryField</span><span class="p">(</span><span class="s2">"Age"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">QUERY_NUMBER</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">QueryField</span><span class="p">(</span><span class="s2">"Plan"</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">QUERY_CHOICE</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Free"</span><span class="p">,</span> <span class="s2">"Pro"</span><span class="p">]),</span>
+<span class="p">]</span>
+<span class="n">rules</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">QueryNode</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">QueryNode</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"30"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">QueryNode</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">field</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">op</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">"Pro"</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">rules</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">rules</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">query_builder</span><span class="p">(</span><span class="s2">"query"</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">rules</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Query builder"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/query-builder">Live demo of the C version</a></p>
+<h3 id="query_builder"><code>query_builder</code><a class="headerlink" href="#query_builder" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">query_builder</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">fields</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">QueryField</span><span class="p">],</span>
+    <span class="n">nodes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">QueryNode</span><span class="p">],</span>
+    <span class="n">capacity</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">QueryNode</span><span class="p">]]</span>
+</code></pre></div>
+<p>Read-only and disabled builders preserve the input rules and count.</p>
+<p>Records: <a href="../../reference/records/#queryfield"><code>QueryField</code></a>, <a href="../../reference/records/#querynode"><code>QueryNode</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>max_depth</code></td>
+<td><code>int</code></td>
+<td>How deep groups may nest, default 3</td>
+</tr>
+<tr>
+<td><code>read_only</code></td>
+<td><code>bool</code></td>
+<td>Shows the value but does not let it be edited.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="regex-tester">Regex tester<a class="headerlink" href="#regex-tester" title="Permanent link">&para;</a></h2>
+<p>A pattern, its flags and a test text, with every match and group highlighted.</p>
+<p><img alt="Regex tester" loading="lazy" src="../img/regex-tester-light.png#only-light" /><img alt="Regex tester" loading="lazy" src="../img/regex-tester-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">pattern</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"(\w+)@(\w+)\.com"</span><span class="p">)</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">4000</span><span class="p">,</span> <span class="s2">"Write to ada@example.com</span><span class="se">\n</span><span class="s2">or to grace@example.com."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">regex_tester</span><span class="p">(</span><span class="s2">"regex"</span><span class="p">,</span> <span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Regex tester"</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">370</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/regex-tester">Live demo of the C version</a></p>
+<h3 id="regex_tester"><code>regex_tester</code><a class="headerlink" href="#regex_tester" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">regex_tester</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">pattern</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span>
+    <span class="n">text</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegexTesterResult</span>
+</code></pre></div>
+<p>A pattern field with flags over a test text: every match is highlighted in the text and its groups in their own colors, and the list below shows each match with its groups. Errors show under the pattern. Both buffers are yours and edited in place.</p>
+<p>Records: <a href="../../reference/records/#regextesterresult"><code>RegexTesterResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Of the test text, default 180</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td><code>Ref[int]</code></td>
+<td><code>cui.REGEX</code>_*; None: kept for you</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schedule-picker">Schedule picker<a class="headerlink" href="#schedule-picker" title="Permanent link">&para;</a></h2>
+<p>A cron schedule edited through plain choices instead of the expression, with the next runs listed.</p>
+<p><img alt="Schedule picker" loading="lazy" src="../img/schedule-picker-light.png#only-light" /><img alt="Schedule picker" loading="lazy" src="../img/schedule-picker-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">cron</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TextBuffer</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="s2">"30 9 * * 1-5"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">schedule_picker</span><span class="p">(</span><span class="s2">"schedule"</span><span class="p">,</span> <span class="n">cron</span><span class="p">,</span> <span class="n">utc</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="mi">1_767_225_600</span><span class="p">,</span> <span class="n">next_count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">muted</span><span class="p">(</span><span class="n">ui</span><span class="o">.</span><span class="n">cron_describe</span><span class="p">(</span><span class="n">cron</span><span class="o">.</span><span class="n">value</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"Not valid"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Schedule picker"</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">260</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/schedule-picker">Live demo of the C version</a></p>
+<h3 id="schedule_picker"><code>schedule_picker</code><a class="headerlink" href="#schedule_picker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">schedule_picker</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cron</span><span class="p">:</span> <span class="n">TextBuffer</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScheduleResult</span>
+</code></pre></div>
+<p>A cron schedule edited the friendly way: every N minutes, hourly at a minute, daily at a time, weekly on chosen days, monthly on a day, or a custom expression. It reads and writes <code>cron</code> (five fields: minute hour day month weekday) and shows what it means and when it runs next. Weekday and month names come from <code>ui.set_strings</code>.</p>
+<p>Records: <a href="../../reference/records/#scheduleresult"><code>ScheduleResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>now</code></td>
+<td><code>int</code></td>
+<td>The next runs are counted from here, Unix seconds; 0: the clock</td>
+</tr>
+<tr>
+<td><code>utc</code></td>
+<td><code>bool</code></td>
+<td>Times in UTC instead of local time</td>
+</tr>
+<tr>
+<td><code>next_count</code></td>
+<td><code>int</code></td>
+<td>Runs listed, default 3, 0 hides them</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cron_describe"><code>cron_describe</code><a class="headerlink" href="#cron_describe" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">cron_describe</span><span class="p">(</span><span class="n">cron</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+</code></pre></div>
+<p>"Every weekday at 09:30", in frame memory; None when invalid.</p>
+<h2 id="stack-trace">Stack trace<a class="headerlink" href="#stack-trace" title="Permanent link">&para;</a></h2>
+<p>An exception with its call stack.</p>
+<p><img alt="Stack trace" loading="lazy" src="../img/stack-trace-light.png#only-light" /><img alt="Stack trace" loading="lazy" src="../img/stack-trace-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">frames</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">StackFrame</span><span class="p">(</span>
+        <span class="s2">"area"</span><span class="p">,</span>
+        <span class="s2">"src/shapes.py"</span><span class="p">,</span>
+        <span class="mi">4</span><span class="p">,</span>
+        <span class="mi">12</span><span class="p">,</span>
+        <span class="n">source</span><span class="o">=</span><span class="p">[</span>
+            <span class="s2">"def area(r):"</span><span class="p">,</span>
+            <span class="s2">"    if r is None:"</span><span class="p">,</span>
+            <span class="s2">"        print(r)"</span><span class="p">,</span>
+            <span class="s2">"    return math.pi * r**2"</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="n">source_first</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">StackFrame</span><span class="p">(</span><span class="s2">"main"</span><span class="p">,</span> <span class="s2">"src/main.py"</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">StackFrame</span><span class="p">(</span><span class="s2">"run"</span><span class="p">,</span> <span class="s2">"lib/runner.py"</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">external</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">stack_trace</span><span class="p">(</span>
+            <span class="s2">"crash"</span><span class="p">,</span>
+            <span class="n">frames</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"TypeError"</span><span class="p">,</span>
+            <span class="n">message</span><span class="o">=</span><span class="s2">"unsupported operand type(s) for **"</span><span class="p">,</span>
+            <span class="n">lang</span><span class="o">=</span><span class="s2">"python"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Stack trace"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">330</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/stack-trace">Live demo of the C version</a></p>
+<h3 id="stack_trace"><code>stack_trace</code><a class="headerlink" href="#stack_trace" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">stack_trace</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">frames</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">StackFrame</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StackTraceResult</span>
+</code></pre></div>
+<p>An exception with its call stack.</p>
+<p>Records: <a href="../../reference/records/#stackframe"><code>StackFrame</code></a>, <a href="../../reference/records/#stacktraceresult"><code>StackTraceResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>str</code></td>
+<td>"TypeError"</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>str</code></td>
+<td>"Cannot read properties of undefined"</td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td><code>str</code></td>
+<td>Highlights the source, as the code block</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-explorer">Test explorer<a class="headerlink" href="#test-explorer" title="Permanent link">&para;</a></h2>
+<p>Test results as a tree of suites and tests, each with its status and time.</p>
+<p><img alt="Test explorer" loading="lazy" src="../img/test-explorer-light.png#only-light" /><img alt="Test explorer" loading="lazy" src="../img/test-explorer-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">tests</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TestItem</span><span class="p">(</span><span class="s2">"test_shapes.py"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TestItem</span><span class="p">(</span><span class="s2">"test_area"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_PASSED</span><span class="p">,</span> <span class="mf">0.012</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TestItem</span><span class="p">(</span><span class="s2">"test_negative"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_FAILED</span><span class="p">,</span> <span class="mf">0.031</span><span class="p">,</span> <span class="s2">"assert -1 == 0"</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TestItem</span><span class="p">(</span><span class="s2">"test_main.py"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TestItem</span><span class="p">(</span><span class="s2">"test_start"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cui</span><span class="o">.</span><span class="n">JOB_PASSED</span><span class="p">,</span> <span class="mf">0.24</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">test_explorer</span><span class="p">(</span><span class="s2">"tests"</span><span class="p">,</span> <span class="n">tests</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">270</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">run_all</span><span class="p">:</span>
+            <span class="n">ui</span><span class="o">.</span><span class="n">toast</span><span class="p">(</span><span class="s2">"Run all tests"</span><span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Test explorer"</span><span class="p">,</span> <span class="mi">560</span><span class="p">,</span> <span class="mi">320</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/test-explorer">Live demo of the C version</a></p>
+<h3 id="test_explorer"><code>test_explorer</code><a class="headerlink" href="#test_explorer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">test_explorer</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TestItem</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TestExplorerResult</span>
+</code></pre></div>
+<p>Test results as a tree of suites and tests, each with its status and time.</p>
+<p>Records: <a href="../../reference/records/#testexplorerresult"><code>TestExplorerResult</code></a>, <a href="../../reference/records/#testitem"><code>TestItem</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Default 320</td>
+</tr>
+</tbody>
+</table>
+<h2 id="time-histogram">Time histogram<a class="headerlink" href="#time-histogram" title="Permanent link">&para;</a></h2>
+<p>Event counts over time, stacked by series, as above a log search, with a legend that shows each series' total.</p>
+<p><img alt="Time histogram" loading="lazy" src="../img/time-histogram-light.png#only-light" /><img alt="Time histogram" loading="lazy" src="../img/time-histogram-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">HistogramSeries</span><span class="p">(</span><span class="s2">"Info"</span><span class="p">,</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span><span class="p">)])</span>
+<span class="n">errors</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">HistogramSeries</span><span class="p">(</span>
+    <span class="s2">"Error"</span><span class="p">,</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span><span class="p">)],</span> <span class="n">cui</span><span class="o">.</span><span class="n">TONE_DANGER</span>
+<span class="p">)</span>
+<span class="n">start</span> <span class="o">=</span> <span class="mf">1_767_225_600.0</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">900</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1800</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">first</span><span class="p">,</span> <span class="n">last</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">time_histogram</span><span class="p">(</span>
+            <span class="s2">"logs"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="p">[</span><span class="n">info</span><span class="p">,</span> <span class="n">errors</span><span class="p">],</span> <span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">utc</span><span class="o">=</span><span class="kc">True</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Time histogram"</span><span class="p">,</span> <span class="mi">680</span><span class="p">,</span> <span class="mi">230</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/time-histogram">Live demo of the C version</a></p>
+<h3 id="time_histogram"><code>time_histogram</code><a class="headerlink" href="#time_histogram" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">time_histogram</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">bucket_seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">buckets</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">series</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">HistogramSeries</span><span class="p">],</span>
+    <span class="n">sel_start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">sel_end</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TimeHistogramResult</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</code></pre></div>
+<p>Event counts over time, stacked by series, as above a log search, with a legend that shows each series' total.</p>
+<p>Returns <code>(changed, sel_start, sel_end)</code>.</p>
+<p>Records: <a href="../../reference/records/#histogramseries"><code>HistogramSeries</code></a>, <a href="../../reference/records/#timehistogramresult"><code>TimeHistogramResult</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Default 140</td>
+</tr>
+<tr>
+<td><code>utc</code></td>
+<td><code>bool</code></td>
+<td>Label times in UTC instead of local time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trace-viewer">Trace viewer<a class="headerlink" href="#trace-viewer" title="Permanent link">&para;</a></h2>
+<p>A tracing timeline in the manner of a performance panel.</p>
+<p><img alt="Trace viewer" loading="lazy" src="../img/trace-viewer-light.png#only-light" /><img alt="Trace viewer" loading="lazy" src="../img/trace-viewer-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">tracks</span> <span class="o">=</span> <span class="p">[</span><span class="n">cui</span><span class="o">.</span><span class="n">TraceTrack</span><span class="p">(</span><span class="s2">"Main thread"</span><span class="p">),</span> <span class="n">cui</span><span class="o">.</span><span class="n">TraceTrack</span><span class="p">(</span><span class="s2">"Worker"</span><span class="p">)]</span>
+<span class="n">spans</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TraceSpan</span><span class="p">(</span><span class="s2">"frame"</span><span class="p">,</span> <span class="mf">0.000</span><span class="p">,</span> <span class="mf">0.016</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TraceSpan</span><span class="p">(</span><span class="s2">"layout"</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.006</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TraceSpan</span><span class="p">(</span><span class="s2">"draw"</span><span class="p">,</span> <span class="mf">0.007</span><span class="p">,</span> <span class="mf">0.015</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">TraceSpan</span><span class="p">(</span><span class="s2">"decode image"</span><span class="p">,</span> <span class="mf">0.003</span><span class="p">,</span> <span class="mf">0.012</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">cui</span><span class="o">.</span><span class="n">TraceView</span><span class="p">()</span>
+<span class="n">selected</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">global</span> <span class="n">tracks</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">selected</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">tracks</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">selected</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">trace_view</span><span class="p">(</span>
+            <span class="s2">"trace"</span><span class="p">,</span> <span class="n">tracks</span><span class="p">,</span> <span class="n">spans</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">selected</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">230</span>
+        <span class="p">)</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Trace viewer"</span><span class="p">,</span> <span class="mi">720</span><span class="p">,</span> <span class="mi">280</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/trace-viewer">Live demo of the C version</a></p>
+<h3 id="trace_view"><code>trace_view</code><a class="headerlink" href="#trace_view" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">trace_view</span><span class="p">(</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">tracks</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TraceTrack</span><span class="p">],</span>
+    <span class="n">spans</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TraceSpan</span><span class="p">],</span>
+    <span class="n">view</span><span class="p">:</span> <span class="n">TraceView</span><span class="p">,</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="o">...</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TraceResult</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">TraceTrack</span><span class="p">],</span> <span class="n">TraceView</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</code></pre></div>
+<p>Spans of time on tracks, to zoom and pan.</p>
+<p>Returns <code>(changed, tracks, view, selected)</code>.</p>
+<p>Records: <a href="../../reference/records/#tracelink"><code>TraceLink</code></a>, <a href="../../reference/records/#tracemarker"><code>TraceMarker</code></a>, <a href="../../reference/records/#traceresult"><code>TraceResult</code></a>, <a href="../../reference/records/#tracespan"><code>TraceSpan</code></a>, <a href="../../reference/records/#tracetrack"><code>TraceTrack</code></a>, <a href="../../reference/records/#traceview"><code>TraceView</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td>Default 320</td>
+</tr>
+<tr>
+<td><code>row_height</code></td>
+<td><code>float</code></td>
+<td>Default 20</td>
+</tr>
+<tr>
+<td><code>markers</code></td>
+<td><code>Sequence[TraceMarker]</code></td>
+<td>Moments drawn as lines across every lane, named in a strip under the ruler</td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td><code>Sequence[TraceLink]</code></td>
+<td>Dependencies drawn as curves between spans</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td><code>Sequence[ColorLike]</code></td>
+<td>Span colors, as in cui_flame_opts; <code>None</code>: the six series colors</td>
+</tr>
+<tr>
+<td><code>clock_epoch</code></td>
+<td><code>float</code></td>
+<td>Nonzero: span time 0 is this Unix time (seconds) and the ruler reads the local clock - "14:00", "Sat, Nov 15" - on whole clock steps, where it counts durations otherwise</td>
+</tr>
+<tr>
+<td><code>utc</code></td>
+<td><code>bool</code></td>
+<td>With <code>clock_epoch</code>: the ruler reads UTC instead of local time</td>
+</tr>
+<tr>
+<td><code>gutter_width</code></td>
+<td><code>float</code></td>
+<td>Lane-name column width in points; 0: 150 (96 below 560 wide), clamped to leave room for the plot</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trace_span_rect"><code>trace_span_rect</code><a class="headerlink" href="#trace_span_rect" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">trace_span_rect</span><span class="p">(</span><span class="n">trace</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">span</span><span class="p">:</span> <span class="n">TraceSpan</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rect</span>
+</code></pre></div>
+<p>Where a span is drawn, in points, or zero size when out of view or folded. <code>trace</code> is <code>last_id()</code> right after <code>trace_view</code>.</p>
+<p>Records: <a href="../../reference/records/#rect"><code>Rect</code></a>, <a href="../../reference/records/#tracespan"><code>TraceSpan</code></a></p>
+<h2 id="uptime-bars">Uptime bars<a class="headerlink" href="#uptime-bars" title="Permanent link">&para;</a></h2>
+<p>A status page: each service's current state and a bar for each day of its history.</p>
+<p><img alt="Uptime bars" loading="lazy" src="../img/uptime-bars-light.png#only-light" /><img alt="Uptime bars" loading="lazy" src="../img/uptime-bars-dark.png#only-dark" /></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">cui</span>
+
+<span class="n">services</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">UptimeService</span><span class="p">(</span><span class="s2">"Website"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.97</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">29</span><span class="p">),</span>
+    <span class="n">cui</span><span class="o">.</span><span class="n">UptimeService</span><span class="p">(</span><span class="s2">"Database"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">80</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.62</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">9</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">ui</span><span class="p">:</span> <span class="n">cui</span><span class="o">.</span><span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">ui</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">uptime</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="n">services</span><span class="p">,</span> <span class="n">last_day</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span>
+
+
+<span class="n">cui</span><span class="o">.</span><span class="n">App</span><span class="p">(</span><span class="s2">"Uptime bars"</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">210</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">)</span>
+</code></pre></div>
+<p><a href="https://yappologistic.github.io/CUI/#/c/uptime-bars">Live demo of the C version</a></p>
+<h3 id="uptime"><code>uptime</code><a class="headerlink" href="#uptime" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ui</span><span class="o">.</span><span class="n">uptime</span><span class="p">(</span><span class="nb">id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">services</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">UptimeService</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UptimeResult</span>
+</code></pre></div>
+<p>A status page: each service's current state and a bar for each day of its history.</p>
+<p>Records: <a href="../../reference/records/#uptimeresult"><code>UptimeResult</code></a>, <a href="../../reference/records/#uptimeservice"><code>UptimeService</code></a></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code></td>
+<td><code>SizeLike</code></td>
+<td>Width: <code>cui.FILL</code>, <code>cui.FIT</code>, <code>cui.px(n)</code> or <code>cui.pct(n)</code>; unset uses the component's own.</td>
+</tr>
+<tr>
+<td><code>last_day</code></td>
+<td><code>DateLike</code></td>
+<td>The date of the last value, for the tooltips</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.indexes", "navigation.sections", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
