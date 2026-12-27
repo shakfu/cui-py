@@ -8,6 +8,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CUI_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(CUI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(CUI_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+# Experimental, on this branch only. Not a cache entry: main shares the build directories.
+set(CUI_TEXT_SHAPING ON)
 add_subdirectory(thirdparty/cui EXCLUDE_FROM_ALL)
 
 find_package(Python REQUIRED COMPONENTS Interpreter Development.Module ${SKBUILD_SABI_COMPONENT})

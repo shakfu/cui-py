@@ -54,11 +54,11 @@ To keep Inter and add letters it lacks, use `ui.font_add_fallback(cui.FONT_BODY,
 
 - **Emoji:** `ui.emoji_font_load_system()` loads the system's emoji.
 
-- **Arabic, Persian and Hebrew:** not supported yet. Letters appear in the wrong order and Arabic letters do not join.
+- **Arabic, Persian and Hebrew:** experimental, on the `text-shaping` branch only. Load a font that has the letters. Letters join and read in the right order in labels, buttons and single-line fields. Text areas, password fields, the code editor and IME composition do not support them yet.
 
 ## Reading direction
 
-`direction=cui.DIRECTION_RTL` on a container places its children from right to left. It does not change the order of letters in a text.
+`direction=cui.DIRECTION_RTL` on a container places its children from right to left. Text in it starts at the right edge. A single-line field also takes the direction of its first letter.
 
 ## Text inside components
 
