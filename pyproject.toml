@@ -1,6 +1,6 @@
 [project]
 name = "cui-py"
-version = "0.4.0"
+version = "0.4.1"
 description = "Cython bindings for the cui UI framework"
 readme = "README.md"
 # The extension embeds CUI (MIT) and its fonts: Inter and Geist (OFL-1.1), Lucide (ISC).

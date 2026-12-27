@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.1]
+
 ### Added
 
 - A documentation site, built with MkDocs: guides, a page per kind of component, and an API reference. `make docs` writes it to `site/`, `make docs-serve` serves it, and `make docs-deploy` pushes it to the `gh-pages` branch. The component pages, reference and screenshots are generated from the type stub and CUI's `cui-api.json`, and are in git so that they can be read on GitHub.
