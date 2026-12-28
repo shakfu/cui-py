@@ -4,7 +4,7 @@
 
 - [ ] At the first CUI release after 1.6.0, drop all three patches in `thirdparty/patches/`. CUI master has them, with follow-up fixes: [#251](https://github.com/yappologistic/CUI/issues/251), [#252](https://github.com/yappologistic/CUI/issues/252), [#253](https://github.com/yappologistic/CUI/issues/253). Update `VENDORED` and `docs/dev/known-issues.md` too.
 
-- [ ] `cui.Pty`: use each key's own modifiers. `handle_keys` in `csrc/term/term_view.c` reads `cui_key_mods`, one value per frame. CUI's fix for [#253](https://github.com/yappologistic/CUI/issues/253) stores them per key in the internal `kmods`, which only `cui_shortcut` reads. The loop also loses the order of keys and text, and repeats. `docs/dev/issues/cui-frame-input.md` drafts a request to CUI.
+- [ ] `cui.Pty`: use each key's own modifiers. `handle_keys` in `csrc/term/term_view.c` reads `cui_key_mods`, one value per frame. CUI's fix for [#253](https://github.com/yappologistic/CUI/issues/253) stores them per key in the internal `kmods`, which only `cui_shortcut` reads. The loop also loses the order of keys and text, and repeats. [#353](https://github.com/yappologistic/CUI/issues/353) asks CUI for an ordered list of both (`docs/dev/issues/cui-frame-input.md`).
 
 - [ ] Positional string parameters accept `None` only where CUI documents NULL. Today every positional string rejects `None`.
 

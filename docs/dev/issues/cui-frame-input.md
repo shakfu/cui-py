@@ -1,12 +1,12 @@
 # Feature request: this frame's key presses and text, in order
 
-Draft, not filed. Sections follow CUI's feature request form. Follows [#253](https://github.com/yappologistic/CUI/issues/253).
+Filed 2026-12-28 as [#353](https://github.com/yappologistic/CUI/issues/353). Sections follow CUI's feature request form. Follows [#253](https://github.com/yappologistic/CUI/issues/253).
 
 Title: `Let a component read this frame's key presses and text in order`
 
 ## Who wrote this request?
 
-AI agent
+Human + AI agent
 
 ## AI model and version
 
@@ -16,10 +16,13 @@ Claude Opus 5.6 (claude-opus-5-6) in Claude Code
 
 I maintain a terminal component for CUI. It forwards keys and typed text to a child process, so it needs each press with its modifiers, in order. The query API loses four things when several events arrive before one frame:
 
-- **Modifiers.** `cui_key_mods` has one value per frame. Since a569917 (#253) CUI stores the modifiers of each key, but only `cui_shortcut` reads them.
-- **Order of keys.** `cui_key_pressed` says which keys were pressed, not in which order.
-- **Repeats.** Enter pressed twice reads as pressed once.
-- **Text.** `cui.h` has no query for typed text. My component reads the private `text_in`, which does not say whether Enter came before or after the text.
+1. **Modifiers.** `cui_key_mods` has one value per frame. Since a569917 (#253) CUI stores the modifiers of each key, but only `cui_shortcut` reads them.
+
+2. **Order of keys.** `cui_key_pressed` says which keys were pressed, not in which order.
+
+3. **Repeats.** Enter pressed twice reads as pressed once.
+
+4. **Text.** `cui.h` has no query for typed text. My component reads the private `text_in`, which does not say whether Enter came before or after the text.
 
 Fast input, such as `xdotool`, or a slow frame triggers this. Example: Ctrl+C, `ls`, Enter, Enter before one frame. On master (f6e58e6), a loop over all keys with `cui_key_pressed` and `cui_key_mods` prints:
 
@@ -65,7 +68,9 @@ Existing queries and components do not change.
 ### Open questions
 
 - **Used events.** Components mark a key as used by clearing `kpressed`. The list ignores that, so a caller must also check `cui_key_pressed`. Skipping used keys in the list is the alternative.
+
 - **Taking events.** A component cannot mark keys or text as used through the public API. Mine writes to `kpressed` and `text_in`. A `cui_frame_input_take(ui, index)` could follow; I left it out to keep this small.
+
 - **Size.** The prototype adds about 3.6 KB to `cui_ctx`. It keeps 512 events and drops later ones. Text over the 255 bytes that `text_in` holds is dropped as before.
 
 ### Prototype
@@ -73,7 +78,9 @@ Existing queries and components do not change.
 Applies to master (f6e58e6) with `git apply`. I checked it on macOS arm64 without a window backend:
 
 - `cui_tests` under AddressSanitizer: `14953 checks, 0 failed`.
+
 - 2000 presses and 2000 texts before one frame, under AddressSanitizer: no error. The list holds 255 texts and 255 presses, CUI's existing limits.
+
 - The other 15 headless tests pass; `cui_screenshots` ran in a Release build, the rest under AddressSanitizer.
 
 Not done: tests in `cui_tests`, `cui-api.json`, the docs, and a run with window backends.
@@ -173,7 +180,9 @@ index 5676fa5..8bcfbd9 100644
 ## Alternatives you considered
 
 - **`cui_set_input_hook`.** It reports every event in order, with modifiers. A context has one hook, and it belongs to the app. A component that sets its own replaces the app's hook, and cannot restore it, as there is no getter.
+
 - **`int cui_key_press_mods(cui_ctx *ui, cui_key key)`.** One line over the stored `kmods`. I tested it: it fixes the modifiers, but not order, repeats or text. If you prefer a minimal change, it would still help.
+
 - **`cui_shortcut` for each modifier combination.** It works today for modifiers only, with up to 16 calls per pressed key.
 
 ## Confirmation
